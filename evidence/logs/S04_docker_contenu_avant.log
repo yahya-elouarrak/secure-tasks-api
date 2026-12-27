@@ -1,0 +1,31 @@
+# commande : docker run --rm --entrypoint sh secure-tasks-api:initial -c id; ls -A /app; command -v javac apt-get unzip
+# date     : 2026-12-27T19:06:19Z
+# commit   : 1e5537d6d2f97933776cf1088ede0cfac5094578
+# retour   : 0
+# ----------------------------------------
+uid=0(root) gid=0(root) groups=0(root)
+.git
+.gitattributes
+.github
+.gitignore
+.gitleaks.toml
+.mvn
+.semgrep
+.semgrepignore
+.trivyignore.yaml
+Dockerfile
+Dockerfile.initial
+README.md
+compose.yaml
+docs
+evidence
+mvnw
+mvnw.cmd
+pom.xml
+reports
+scripts
+security
+src
+target
+trivy.yaml
+/opt/java/openjdk/bin/javac
