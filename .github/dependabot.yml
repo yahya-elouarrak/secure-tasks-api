@@ -15,3 +15,6 @@ updates:
     schedule: {interval: weekly}
     cooldown: {default-days: 7}
     open-pull-requests-limit: 3
+    ignore:   # rester sur Java 21 LTS : Dependabot proposait Java 24, qui n'est plus maintenu
+      - dependency-name: eclipse-temurin
+        update-types: ["version-update:semver-major"]
