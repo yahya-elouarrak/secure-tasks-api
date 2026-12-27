@@ -1,0 +1,27 @@
+# commande : ./mvnw -B -ntp dependency:tree -Dincludes=org.apache.logging.log4j
+# date     : 2026-12-27T19:05:31Z
+# commit   : 35d085ec086422f0c70776ce3c37ac8be842ffd8
+# retour   : 0
+# ----------------------------------------
+[INFO] Scanning for projects...
+[INFO] Loaded 25089 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< ma.enset:secure-tasks-api >----------------------
+[INFO] Building secure-tasks-api 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.11.0:tree (default-cli) @ secure-tasks-api ---
+[INFO] ma.enset:secure-tasks-api:jar:1.0.0
+[INFO] +- org.springframework.boot:spring-boot-starter-webmvc:jar:4.2.1:compile
+[INFO] |  \- org.springframework.boot:spring-boot-starter:jar:4.2.1:compile
+[INFO] |     \- org.springframework.boot:spring-boot-starter-logging:jar:4.2.1:compile
+[INFO] |        \- org.apache.logging.log4j:log4j-to-slf4j:jar:2.26.1:compile
+[INFO] \- org.apache.logging.log4j:log4j-core:jar:2.26.1:compile
+[INFO]    \- org.apache.logging.log4j:log4j-api:jar:2.26.1:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.019 s
+[INFO] Finished at: 2026-12-27T19:05:30Z
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,110 @@
+# commande : ./mvnw -B -ntp verify
+# date     : 2026-12-27T19:07:20Z
+# commit   : 06004456d9fe57eaadce9a2f2d73c13e429076fc
+# retour   : 0
+# ----------------------------------------
+[INFO] Scanning for projects...
+[INFO] Loaded 25089 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< ma.enset:secure-tasks-api >----------------------
+[INFO] Building secure-tasks-api 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (default) @ secure-tasks-api ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 88 component(s)
+[INFO] CycloneDX: Writing and validating BOM (JSON): ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\classes\META-INF\sbom\application.cdx.json
+[WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[INFO]            attaching as secure-tasks-api-1.0.0-cyclonedx.json
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ secure-tasks-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ secure-tasks-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ secure-tasks-api ---
+[INFO] skip non existing resourceDirectory ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ secure-tasks-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ secure-tasks-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ma.enset.securetasks.TaskApiTest
+19:07:12.244 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ma.enset.securetasks.TaskApiTest]: TaskApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:07:12.423 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ma.enset.securetasks.SecureTasksApiApplication for test class ma.enset.securetasks.TaskApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-27T19:07:12.862Z  INFO 5528 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Starting TaskApiTest using Java 21.0.13.1 with PID 5528 (started by utilisateur in ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests)
+2026-12-27T19:07:12.864Z  INFO 5528 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-27T19:07:13.721Z  INFO 5528 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-27T19:07:13.780Z  INFO 5528 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 43 ms. Found 1 JPA repository interface.
+2026-12-27T19:07:14.606Z  INFO 5528 --- [secure-tasks-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-27T19:07:14.740Z  INFO 5528 --- [secure-tasks-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-27T19:07:15.442Z  INFO 5528 --- [secure-tasks-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-27T19:07:15.483Z  INFO 5528 --- [secure-tasks-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-27T19:07:15.683Z  INFO 5528 --- [secure-tasks-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:tasks user=SA
+2026-12-27T19:07:15.686Z  INFO 5528 --- [secure-tasks-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-27T19:07:15.757Z  INFO 5528 --- [secure-tasks-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:tasks]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: TASKS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-27T19:07:16.711Z  INFO 5528 --- [secure-tasks-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-27T19:07:16.745Z  INFO 5528 --- [secure-tasks-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-27T19:07:16.842Z  INFO 5528 --- [secure-tasks-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-27T19:07:18.090Z  INFO 5528 --- [secure-tasks-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-27T19:07:18.090Z  INFO 5528 --- [secure-tasks-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-27T19:07:18.103Z  INFO 5528 --- [secure-tasks-api] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-27T19:07:18.115Z  INFO 5528 --- [secure-tasks-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 24 ms
+2026-12-27T19:07:18.190Z  INFO 5528 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Started TaskApiTest in 5.619 seconds (process running for 6.944)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (~\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.730 s -- in ma.enset.securetasks.TaskApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ secure-tasks-api ---
+[INFO] Building jar: ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\secure-tasks-api.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ secure-tasks-api ---
+[INFO] Replacing main artifact ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\secure-tasks-api.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\secure-tasks-api.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.175 s
+[INFO] Finished at: 2026-12-27T19:07:20Z
+[INFO] ------------------------------------------------------------------------

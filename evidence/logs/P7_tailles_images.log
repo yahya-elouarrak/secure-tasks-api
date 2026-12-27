@@ -1,0 +1,7 @@
+# commande : docker images secure-tasks-api --format {{.Repository}}:{{.Tag}} {{.Size}}
+# date     : 2026-12-27T19:07:21Z
+# commit   : 6e81be1c3a95a923d1bc86ed6082a1accbdaab9f
+# retour   : 0
+# ----------------------------------------
+secure-tasks-api:initial 1.16GB
+secure-tasks-api:hardened 411MB

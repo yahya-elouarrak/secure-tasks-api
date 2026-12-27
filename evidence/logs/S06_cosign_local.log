@@ -1,0 +1,27 @@
+# commande : bash sign.sh
+# date     : 2026-12-27T19:06:43Z
+# commit   : 6e81be1c3a95a923d1bc86ed6082a1accbdaab9f
+# retour   : 0
+# ----------------------------------------
+--- signature locale par cle, sans journal public
+Flag --use-signing-config has been deprecated, an offline signing flag will be added in the future; TUF will continue to provide a signing config by default if one is not provided manually
+Flag --tlog-upload has been deprecated, prefer using a --signing-config file with no transparency log services
+Using payload from: secure-tasks-api.jar
+Signing artifact...
+Wrote bundle to file jar.bundle.json
+code=0
+--- verification du JAR original
+Flag --insecure-ignore-tlog has been deprecated, replace --insecure-ignore-tlog=true with --rekor-threshold=0, or remove --insecure-ignore-tlog=false
+WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob.
+Verified OK
+code=0
+--- copie avec un octet modifie
+avant : 1a4648470260413bc8eec9d6476d32151f647600a3d348012877d8edbb3164f4
+apres : 9d4015c7d502bceac14f87898128ce2c8636ddfa83a6fbe21d4b5035e7648168
+octet 28471340 : 0xc1 -> 0xc0
+--- verification de la copie modifiee
+Flag --insecure-ignore-tlog has been deprecated, replace --insecure-ignore-tlog=true with --rekor-threshold=0, or remove --insecure-ignore-tlog=false
+WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob.
+Error: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature
+error during command execution: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature
+code=1

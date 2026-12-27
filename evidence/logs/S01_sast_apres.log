@@ -1,0 +1,14 @@
+# commande : bash scripts/scan.sh sast
+# date     : 2026-12-27T19:05:14Z
+# commit   : 24f514bdcd22b0ed4ba1d00573f747ec4e248404
+# retour   : 0
+# ----------------------------------------
+
+┌──── ○○○ ────┐
+│ Semgrep CLI │
+└─────────────┘
+
+Fichiers analyses : 45
+Resultats par gravite : {'WARNING': 1}
+WARNING  scripts\fetch_tools.py:16 python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+G3 : OK (0 resultat(s) bloquant(s))

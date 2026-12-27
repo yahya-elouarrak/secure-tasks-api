@@ -1,0 +1,29 @@
+# commande : bash scripts/scan.sh image secure-tasks-api:initial
+# date     : 2026-12-27T19:06:17Z
+# commit   : 1e5537d6d2f97933776cf1088ede0cfac5094578
+# retour   : 0
+# ----------------------------------------
+CVE par gravite : {'MEDIUM': 314, 'LOW': 12, 'HIGH': 22}
+visible HIGH     CVE-2025-64518       org.cyclonedx:cyclonedx-core-java 9.0.5 -> 11.0.1 
+visible HIGH     CVE-2025-67030       org.codehaus.plexus:plexus-utils 3.5.1 -> 4.0.3, 3.6.1 
+visible HIGH     CVE-2025-67030       org.codehaus.plexus:plexus-utils 3.6.0 -> 4.0.3, 3.6.1 
+visible HIGH     CVE-2026-136270      libc-bin 2.43-2ubuntu2.7 -> 2.43-2ubuntu2.8 
+visible HIGH     CVE-2026-136270      libc-gconv-modules-extra 2.43-2ubuntu2.7 -> 2.43-2ubuntu2.8 
+visible HIGH     CVE-2026-136270      libc6 2.43-2ubuntu2.7 -> 2.43-2ubuntu2.8 
+visible HIGH     CVE-2026-136270      locales 2.43-2ubuntu2.7 -> 2.43-2ubuntu2.8 
+visible HIGH     CVE-2026-150246      login.defs 1:4.17.4-2ubuntu3 -> 1:4.17.4-2ubuntu3.2 
+visible HIGH     CVE-2026-150246      passwd 1:4.17.4-2ubuntu3 -> 1:4.17.4-2ubuntu3.2 
+visible HIGH     CVE-2026-54512       com.fasterxml.jackson.core:jackson-databind 2.17.2 -> 2.18.8, 3.1.4, 2.21.4 
+visible HIGH     CVE-2026-54513       com.fasterxml.jackson.core:jackson-databind 2.17.2 -> 2.18.8, 2.21.4, 3.1.4 
+visible HIGH     CVE-2026-68494       com.fasterxml.jackson.core:jackson-core 2.17.2 -> 2.18.8, 2.21.4 
+visible HIGH     CVE-2026-68497       com.fasterxml.jackson.core:jackson-databind 2.17.2 -> 2.18.10, 2.21.6, 2.22.2 
+visible HIGH     CVE-2026-89407       com.fasterxml.jackson.core:jackson-core 2.17.2 -> 2.18.11, 2.21.7, 2.22.3 
+visible HIGH     CVE-2026-89425       com.fasterxml.jackson.core:jackson-core 2.17.2 -> 2.21.7, 2.22.3, 2.18.11 
+visible HIGH     CVE-2026-91776       com.fasterxml.jackson.core:jackson-databind 2.17.2 -> 2.18.11, 2.21.7, 2.22.3 
+visible HIGH     CVE-2026-91777       com.fasterxml.jackson.core:jackson-databind 2.17.2 -> 2.21.7, 2.18.11, 2.22.3 
+visible HIGH     CVE-2026-97044       stdlib v1.27.3 -> 1.26.12, 1.27.5 
+visible HIGH     CVE-2026-97048       stdlib v1.27.3 -> 1.26.12, 1.27.5 
+visible HIGH     CVE-2026-97049       stdlib v1.27.3 -> 1.26.12, 1.27.5 
+visible HIGH     CVE-2026-97050       stdlib v1.27.3 -> 1.27.5 
+visible HIGH     CVE-2026-97053       stdlib v1.27.3 -> 1.26.12, 1.27.5 
+G4 : OK (0 resultat(s) bloquant(s))

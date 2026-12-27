@@ -1,0 +1,10 @@
+# commande : bash scripts/scan.sh sca
+# date     : 2026-12-27T19:04:13Z
+# commit   : dfc6b4c3742c7da39288e55fca3195b2305a9544
+# retour   : 1
+# ----------------------------------------
+CVE par gravite : {'CRITICAL': 2, 'HIGH': 1, 'MEDIUM': 5}
+BLOQUE  CRITICAL CVE-2021-44228       org.apache.logging.log4j:log4j-core 2.14.1 -> 2.15.0, 2.3.1, 2.12.2 CRITICAL avec correctif
+BLOQUE  CRITICAL CVE-2021-45046       org.apache.logging.log4j:log4j-core 2.14.1 -> 2.16.0, 2.12.2, 2.3.1 CRITICAL avec correctif
+visible HIGH     CVE-2021-45105       org.apache.logging.log4j:log4j-core 2.14.1 -> 2.12.3, 2.17.0, 2.3.1 
+G4 : BLOQUE (2 resultat(s) bloquant(s))

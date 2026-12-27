@@ -1,0 +1,18 @@
+# commande : bash scripts/scan.sh sast
+# date     : 2026-12-27T19:04:14Z
+# commit   : 7167fbdebf9c5ba48fccd44a1f153ef473f0aac3
+# retour   : 1
+# ----------------------------------------
+
+┌──── ○○○ ────┐
+│ Semgrep CLI │
+└─────────────┘
+
+Fichiers analyses : 45
+Resultats par gravite : {'WARNING': 1, 'ERROR': 4}
+WARNING  scripts\fetch_tools.py:16 python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+ERROR    src\main\java\ma\enset\securetasks\LabSearchController.java:28 java.lang.security.audit.formatted-sql-string.formatted-sql-string
+ERROR    src\main\java\ma\enset\securetasks\LabSearchController.java:28 semgrep.lab-sql-string-concatenation
+ERROR    src\main\java\ma\enset\securetasks\LabSearchController.java:29 java.spring.security.injection.tainted-sql-string.tainted-sql-string
+ERROR    src\main\java\ma\enset\securetasks\LabSearchController.java:33 semgrep.lab-request-body-without-valid
+G3 : BLOQUE (4 resultat(s) bloquant(s))
