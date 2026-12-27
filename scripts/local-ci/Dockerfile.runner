@@ -1,0 +1,5 @@
+# Runner local gratuit pour act : image publique epinglee par digest, avec Semgrep preinstalle.
+# (Semgrep lance en conteneur ne verrait pas les fichiers du job, qui est lui-meme dans un conteneur.)
+FROM catthehacker/ubuntu@sha256:95b885da040e3b855ae90d548590c3d09d16d36f899f82fd5453c95efe5e3061
+RUN python3 -m venv /opt/semgrep && /opt/semgrep/bin/pip install --no-cache-dir semgrep==1.190.0 \
+  && ln -s /opt/semgrep/bin/semgrep /usr/local/bin/semgrep

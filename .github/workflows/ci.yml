@@ -39,7 +39,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - name: Compiler, tester et construire le JAR
-        run: ./mvnw -B -ntp verify
+        run: sh ./mvnw -B -ntp verify
       - name: Empreinte du JAR
         run: sha256sum target/secure-tasks-api.jar | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Rapports de tests
@@ -68,9 +68,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - run: scripts/ci_install.sh gitleaks
+      - run: bash scripts/ci_install.sh gitleaks
       - name: Analyser l'historique de la reference courante
-        run: OUT=out scripts/scan.sh secrets | tee -a "$GITHUB_STEP_SUMMARY"
+        run: OUT=out bash scripts/scan.sh secrets | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -87,7 +87,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Semgrep
-        run: OUT=out scripts/scan.sh sast | tee -a "$GITHUB_STEP_SUMMARY"
+        run: OUT=out bash scripts/scan.sh sast | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -107,11 +107,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - run: scripts/ci_install.sh trivy
+      - run: bash scripts/ci_install.sh trivy
       - name: Construire le JAR a analyser
-        run: ./mvnw -B -ntp -q package -Dmaven.test.skip=true
+        run: sh ./mvnw -B -ntp -q package -Dmaven.test.skip=true
       - name: Trivy sur le pom.xml et sur le JAR
-        run: OUT=out scripts/scan.sh sca | tee -a "$GITHUB_STEP_SUMMARY"
+        run: OUT=out bash scripts/scan.sh sca | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -131,20 +131,20 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - run: scripts/ci_install.sh trivy syft
+      - run: bash scripts/ci_install.sh trivy syft
       - name: Construire l'image
         run: docker build -t secure-tasks-api:ci .
       - name: Trivy sur l'image
-        run: OUT=out scripts/scan.sh image secure-tasks-api:ci | tee -a "$GITHUB_STEP_SUMMARY"
+        run: OUT=out bash scripts/scan.sh image secure-tasks-api:ci | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Verifier l'API dans le conteneur durci
         run: |
           docker run -d --name api --read-only --tmpfs /tmp --cap-drop ALL \
             --security-opt no-new-privileges -p 127.0.0.1:8080:8080 secure-tasks-api:ci
-          scripts/smoke.sh http://127.0.0.1:8080
+          bash scripts/smoke.sh http://127.0.0.1:8080
       - name: Generer les SBOM CycloneDX
         run: |
-          ./mvnw -B -ntp -q generate-resources
-          OUT=sbom scripts/scan.sh sbom secure-tasks-api:ci | tee -a "$GITHUB_STEP_SUMMARY"
+          sh ./mvnw -B -ntp -q generate-resources
+          OUT=sbom bash scripts/scan.sh sbom secure-tasks-api:ci | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -166,8 +166,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: scripts/ci_install.sh trivy
-      - run: OUT=out scripts/scan.sh config | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: bash scripts/ci_install.sh trivy
+      - run: OUT=out bash scripts/scan.sh config | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -211,7 +211,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: scripts/ci_install.sh gh
+      - run: bash scripts/ci_install.sh gh
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: application-jar
@@ -226,11 +226,11 @@ jobs:
           path: livraison
       - name: "Laboratoire : alterer le JAR"
         if: ${{ inputs.simulate_tampering }}
-        run: scripts/tamper.sh livraison/secure-tasks-api.jar livraison/secure-tasks-api.jar
+        run: bash scripts/tamper.sh livraison/secure-tasks-api.jar livraison/secure-tasks-api.jar
       - name: Verifier la provenance avant livraison
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/verify_provenance.sh livraison/secure-tasks-api.jar "$GITHUB_REPOSITORY" "$GITHUB_REF" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: bash scripts/verify_provenance.sh livraison/secure-tasks-api.jar "$GITHUB_REPOSITORY" "$GITHUB_REF" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Livrer le paquet verifie
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
