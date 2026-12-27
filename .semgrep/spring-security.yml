@@ -1,0 +1,49 @@
+rules:
+  - id: lab-sql-string-concatenation
+    languages: [java]
+    severity: ERROR
+    message: >-
+      Requete SQL ou JPQL construite par concatenation. Utiliser un parametre lie
+      (setParameter, "?" de JdbcTemplate) ou une requete derivee Spring Data.
+    metadata:
+      category: security
+      cwe: "CWE-89: SQL Injection"
+      owasp: "A05:2025 - Injection"
+    patterns:
+      - pattern-either:
+          - pattern: $OBJ.createNativeQuery($Q, ...)
+          - pattern: $OBJ.createQuery($Q, ...)
+          - pattern: $OBJ.query($Q, ...)
+          - pattern: $OBJ.queryForList($Q, ...)
+          - pattern: $OBJ.queryForObject($Q, ...)
+          - pattern: $OBJ.execute($Q)
+      - metavariable-pattern:
+          metavariable: $Q
+          patterns:
+            - pattern: $A + $B
+            - pattern-not: '"..." + "..."'
+
+  - id: lab-request-body-without-valid
+    languages: [java]
+    severity: ERROR
+    message: >-
+      Un corps de requete est accepte sans @Valid : les contraintes Bean Validation
+      du DTO ne sont pas appliquees.
+    metadata:
+      category: security
+      cwe: "CWE-20: Improper Input Validation"
+    patterns:
+      - pattern: |
+          $RET $METHOD(..., @RequestBody $TYPE $PARAM, ...) { ... }
+      - pattern-not: |
+          $RET $METHOD(..., @Valid @RequestBody $TYPE $PARAM, ...) { ... }
+      - focus-metavariable: $PARAM
+
+  - id: lab-stack-trace-disclosure
+    languages: [java]
+    severity: WARNING
+    message: Trace d'exception ecrite hors du systeme de journalisation.
+    metadata:
+      category: security
+      cwe: "CWE-209: Error Message Containing Sensitive Information"
+    pattern: $E.printStackTrace(...)

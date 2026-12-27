@@ -1,0 +1,8 @@
+# Configuration commune a tous les scans Trivy (locaux et CI).
+timeout: 10m
+ignorefile: .trivyignore.yaml
+scan:
+  skip-dirs:
+    - target
+    - reports
+    - evidence

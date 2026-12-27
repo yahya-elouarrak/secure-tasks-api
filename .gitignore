@@ -12,3 +12,4 @@ target/
 *.db
 .DS_Store
 Thumbs.db
+reports/local/

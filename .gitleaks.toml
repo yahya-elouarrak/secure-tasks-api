@@ -1,0 +1,12 @@
+title = "Configuration Gitleaks de secure-tasks-api"
+
+# Conserve toutes les regles officielles.
+[extend]
+useDefault = true
+
+# Format fictif reserve au laboratoire : aucun fournisseur reel ne l'utilise.
+[[rules]]
+id = "lab-secret"
+description = "Secret fictif de laboratoire (LAB_SECRET)"
+regex = '''LAB_SECRET_[A-Z0-9]{32}'''
+keywords = ["lab_secret_"]

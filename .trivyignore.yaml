@@ -1,0 +1,6 @@
+# Exceptions acceptees. Chaque entree doit contenir :
+#   id         : identifiant exact (jamais de joker)
+#   statement  : justification et responsable
+#   expired_at : date de fin ; apres cette date, Trivy signale de nouveau la CVE
+vulnerabilities: []
+misconfigurations: []
