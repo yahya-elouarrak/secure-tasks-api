@@ -1,7 +1,0 @@
-# Tout est exclu, puis seul le necessaire est autorise.
-*
-!.mvn/
-!mvnw
-!pom.xml
-!src/
-src/test/
