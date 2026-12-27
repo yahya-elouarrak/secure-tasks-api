@@ -1,0 +1,38 @@
+# commande : bash scripts/verify_tools.sh ~/AppData/Local/Temp/claude/s/785984147279/scratchpad/dl
+# date     : 2026-12-27T17:05:47Z
+# commit   : aucun (avant le premier commit)
+# retour   : 0
+# ----------------------------------------
+== cosign : checksum
+cosign-windows-amd64.exe: OK
+code=0
+== cosign : signature
+Verified OK
+code=0
+== trivy : checksum
+trivy_0.77.0_windows-64bit.zip: OK
+code=0
+== trivy : signature
+Verified OK
+code=0
+== syft : signature du fichier de checksums
+Verified OK
+code=0
+== syft : checksum
+syft_1.58.0_windows_amd64.zip: OK
+code=0
+== gitleaks : checksum
+gitleaks_8.30.1_windows_x64.zip: OK
+code=0
+== gh : checksum
+gh_2.108.0_windows_amd64.zip: OK
+code=0
+== temurin : signature GPG
+gpg: Signature made Wed Nov 18 00:13:43 2026 MST
+gpg:                using RSA key 3B04D753C9050D9A5D343F39843C48A565F8F04B
+gpg: Good signature from "Adoptium GPG Key (DEB/RPM Signing Key) <temurin-dev@eclipse.org>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 3B04 D753 C905 0D9A 5D34  3F39 843C 48A5 65F8 F04B
+code=0
+RESULTAT : toutes les verifications ont reussi
