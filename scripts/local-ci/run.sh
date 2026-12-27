@@ -13,6 +13,9 @@ if ! git merge-base --is-ancestor "$sha" HEAD; then
   git -c user.name=local -c user.email=local@localhost merge -q --no-edit -m "Fusion de test" "$sha" || exit 2
 fi
 head="${ref#origin/}"; head="${head%%[~^@]*}"
+# Seule difference avec la CI : le stockage d'artefacts d'act ne lit pas encore upload-artifact v7,
+# la version officielle v4.6.2 est donc utilisee dans ce clone jetable (l'action ne participe a aucun gate).
+sed -i -E 's|actions/upload-artifact@[0-9a-f]{40}.*|actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2|' .github/workflows/ci.yml
 printf '{"pull_request":{"head":{"ref":"%s"},"base":{"ref":"main"}}}' "$head" > "$work/event.json"
 echo "Reference testee : $ref ($(git rev-parse --short "$sha")), fusionnee dans main $(git rev-parse --short origin/publish 2>/dev/null || git rev-parse --short HEAD)"
 "${ACT:-$HOME/.local/devsecops/act/act.exe}" pull_request -e "$work/event.json" -W .github/workflows/ci.yml ${job:+-j "$job"} \
