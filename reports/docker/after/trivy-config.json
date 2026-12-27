@@ -1,0 +1,29 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2b8e0-d7ac-7823-8e46-8b048e6e05c6",
+  "CreatedAt": "2026-12-27T19:01:12.7485335Z",
+  "ArtifactID": "sha256:f439f10eb690bab15543fad97404d4c08d738b67e8ccc73d9c0457ceb286d936",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "Branch": "publish",
+    "Commit": "a8a5795d123cc7989c11902872bae0797855ddd7",
+    "CommitMsg": "docs: preuves de construction et d'execution de l'API",
+    "Author": "yahya-elouarrak \u003c206937265+yahya-elouarrak@users.noreply.github.com\u003e",
+    "Committer": "yahya-elouarrak \u003c206937265+yahya-elouarrak@users.noreply.github.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": "Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      }
+    }
+  ]
+}

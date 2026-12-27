@@ -1,0 +1,9 @@
+# commande : docker exec sta-check sh -c id; ls -l /app; touch /app/x
+# date     : 2026-12-27T19:01:12Z
+# commit   : a8a5795d123cc7989c11902872bae0797855ddd7
+# retour   : 1
+# ----------------------------------------
+uid=10001(app) gid=10001(app) groups=10001(app)
+total 55612
+-r--r--r-- 1 root root 56942702 Dec 27 00:00 app.jar
+touch: cannot touch '/app/x': Read-only file system

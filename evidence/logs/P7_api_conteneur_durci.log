@@ -1,0 +1,33 @@
+# commande : bash scripts/smoke.sh http://127.0.0.1:18081
+# date     : 2026-12-27T19:01:11Z
+# commit   : a8a5795d123cc7989c11902872bae0797855ddd7
+# retour   : 0
+# ----------------------------------------
+--- etat de sante
+{"groups":["liveness","readiness"],"status":"UP"}
+HTTP 200 (attendu 200)
+--- POST creation
+{"id":1,"title":"Rediger le rapport","description":"17 sections","status":"TODO"}
+HTTP 201 (attendu 201)
+--- GET liste
+[{"id":1,"title":"Rediger le rapport","description":"17 sections","status":"TODO"}]
+HTTP 200 (attendu 200)
+--- GET detail
+{"id":1,"title":"Rediger le rapport","description":"17 sections","status":"TODO"}
+HTTP 200 (attendu 200)
+--- PUT modification
+{"id":1,"title":"Rediger le rapport","description":"termine","status":"DONE"}
+HTTP 200 (attendu 200)
+--- POST titre vide
+{"detail":"Donnees invalides","status":400,"title":"Bad Request","errors":{"title":"must not be blank"}}
+HTTP 400 (attendu 400)
+--- GET recherche avec injection SQL (resultat attendu : liste vide)
+[]
+HTTP 200 (attendu 200)
+--- DELETE suppression
+
+HTTP 204 (attendu 204)
+--- GET apres suppression
+{"detail":"Tache introuvable : 1","status":404,"title":"Not Found"}
+HTTP 404 (attendu 404)
+RESULTAT : OK

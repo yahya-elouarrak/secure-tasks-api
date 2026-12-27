@@ -1,0 +1,2708 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a2b8e0-f765-7f33-bcdd-5dd6352b6972",
+  "CreatedAt": "2026-12-27T19:01:20.8699961Z",
+  "ArtifactName": "reports\\sbom\\after\\sbom-image.cdx.json",
+  "ArtifactType": "cyclonedx",
+  "Metadata": {
+    "OS": {
+      "Family": "alpine",
+      "Name": "3.23.8"
+    }
+  },
+  "Results": [
+    {
+      "Target": "reports\\sbom\\after\\sbom-image.cdx.json (alpine 3.23.8)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Packages": [
+        {
+          "ID": "acl-libs@2.3.2-r1",
+          "Name": "acl-libs",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/acl-libs@2.3.2-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=acl",
+            "UID": "670d9b61554ced7c",
+            "BOMRef": "pkg:apk/alpine/acl-libs@2.3.2-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=383eda6ed3c2ee53\u0026upstream=acl"
+          },
+          "Version": "2.3.2-r1",
+          "Arch": "x86_64",
+          "SrcName": "acl-libs",
+          "SrcVersion": "2.3.2-r1",
+          "Licenses": [
+            "LGPL-2.1-or-later AND GPL-2.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "alpine-baselayout@3.7.2-r0",
+          "Name": "alpine-baselayout",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "927a47f3ad4fda06",
+            "BOMRef": "pkg:apk/alpine/alpine-baselayout@3.7.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=307598d85e573e0f"
+          },
+          "Version": "3.7.2-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-baselayout",
+          "SrcVersion": "3.7.2-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "alpine-baselayout-data@3.7.2-r0",
+            "busybox-binsh@1.37.0-r34"
+          ]
+        },
+        {
+          "ID": "alpine-baselayout-data@3.7.2-r0",
+          "Name": "alpine-baselayout-data",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=alpine-baselayout",
+            "UID": "ffddabe591b72740",
+            "BOMRef": "pkg:apk/alpine/alpine-baselayout-data@3.7.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=1c56775a8069ec5f\u0026upstream=alpine-baselayout"
+          },
+          "Version": "3.7.2-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-baselayout-data",
+          "SrcVersion": "3.7.2-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ]
+        },
+        {
+          "ID": "alpine-keys@2.6-r0",
+          "Name": "alpine-keys",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "93826d409c218e59",
+            "BOMRef": "pkg:apk/alpine/alpine-keys@2.6-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=afad29d3ea43d3cb"
+          },
+          "Version": "2.6-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-keys",
+          "SrcVersion": "2.6-r0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "alpine-release@3.23.8-r0",
+          "Name": "alpine-release",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/alpine-release@3.23.8-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=alpine-base",
+            "UID": "d9170a007dba70c4",
+            "BOMRef": "pkg:apk/alpine/alpine-release@3.23.8-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=ab8eec63e8ec29a8\u0026upstream=alpine-base"
+          },
+          "Version": "3.23.8-r0",
+          "Arch": "x86_64",
+          "SrcName": "alpine-release",
+          "SrcVersion": "3.23.8-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "alpine-keys@2.6-r0"
+          ]
+        },
+        {
+          "ID": "apk-tools@3.0.15-r0",
+          "Name": "apk-tools",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/apk-tools@3.0.15-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "97162d1af2fb88cd",
+            "BOMRef": "pkg:apk/alpine/apk-tools@3.0.15-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=39b7ab1c4f14a3ef"
+          },
+          "Version": "3.0.15-r0",
+          "Arch": "x86_64",
+          "SrcName": "apk-tools",
+          "SrcVersion": "3.0.15-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "ca-certificates-bundle@20261020-r0",
+            "libapk@3.0.15-r0",
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.5-r24",
+            "zlib@1.4-r0"
+          ]
+        },
+        {
+          "ID": "brotli-libs@1.2.1-r0",
+          "Name": "brotli-libs",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/brotli-libs@1.2.1-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=brotli",
+            "UID": "546bab45d2e80460",
+            "BOMRef": "pkg:apk/alpine/brotli-libs@1.2.1-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=c262f41d249bb9d9\u0026upstream=brotli"
+          },
+          "Version": "1.2.1-r0",
+          "Arch": "x86_64",
+          "SrcName": "brotli-libs",
+          "SrcVersion": "1.2.1-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "busybox@1.37.0-r34",
+          "Name": "busybox",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/busybox@1.37.0-r34?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "38599fd2c7dcd62f",
+            "BOMRef": "pkg:apk/alpine/busybox@1.37.0-r34?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=7e62ab2ebbddd6a9"
+          },
+          "Version": "1.37.0-r34",
+          "Arch": "x86_64",
+          "SrcName": "busybox",
+          "SrcVersion": "1.37.0-r34",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "busybox-binsh@1.37.0-r34",
+          "Name": "busybox-binsh",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/busybox-binsh@1.37.0-r34?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=busybox",
+            "UID": "ed917280d15cad0b",
+            "BOMRef": "pkg:apk/alpine/busybox-binsh@1.37.0-r34?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=70a554b2d1d1236d\u0026upstream=busybox"
+          },
+          "Version": "1.37.0-r34",
+          "Arch": "x86_64",
+          "SrcName": "busybox-binsh",
+          "SrcVersion": "1.37.0-r34",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "busybox@1.37.0-r34"
+          ]
+        },
+        {
+          "ID": "ca-certificates@20261020-r0",
+          "Name": "ca-certificates",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "c4dfb194ecc142ca",
+            "BOMRef": "pkg:apk/alpine/ca-certificates@20261020-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=3dd3da96ae30aded"
+          },
+          "Version": "20261020-r0",
+          "Arch": "x86_64",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20261020-r0",
+          "Licenses": [
+            "MPL-2.0 AND MIT"
+          ],
+          "DependsOn": [
+            "busybox-binsh@1.37.0-r34",
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "ca-certificates-bundle@20261020-r0",
+          "Name": "ca-certificates-bundle",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ca-certificates-bundle@20261020-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=ca-certificates",
+            "UID": "dfcfde231ac316e4",
+            "BOMRef": "pkg:apk/alpine/ca-certificates-bundle@20261020-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=e550a8574e0c5877\u0026upstream=ca-certificates"
+          },
+          "Version": "20261020-r0",
+          "Arch": "x86_64",
+          "SrcName": "ca-certificates-bundle",
+          "SrcVersion": "20261020-r0",
+          "Licenses": [
+            "MPL-2.0 AND MIT"
+          ]
+        },
+        {
+          "ID": "coreutils@9.8-r1",
+          "Name": "coreutils",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/coreutils@9.8-r1?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "c913a3d8f0659cb0",
+            "BOMRef": "pkg:apk/alpine/coreutils@9.8-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=746a5398c68762fd"
+          },
+          "Version": "9.8-r1",
+          "Arch": "x86_64",
+          "SrcName": "coreutils",
+          "SrcVersion": "9.8-r1",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "acl-libs@2.3.2-r1",
+            "busybox-binsh@1.37.0-r34",
+            "coreutils-env@9.8-r1",
+            "coreutils-fmt@9.8-r1",
+            "coreutils-sha512sum@9.8-r1",
+            "libattr@2.5.2-r2",
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.5-r24",
+            "utmps-libs@0.1.3.1-r0"
+          ]
+        },
+        {
+          "ID": "coreutils-env@9.8-r1",
+          "Name": "coreutils-env",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/coreutils-env@9.8-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=coreutils",
+            "UID": "85983e8142b8dc76",
+            "BOMRef": "pkg:apk/alpine/coreutils-env@9.8-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=80fc7e85cd2608c5\u0026upstream=coreutils"
+          },
+          "Version": "9.8-r1",
+          "Arch": "x86_64",
+          "SrcName": "coreutils-env",
+          "SrcVersion": "9.8-r1",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "coreutils-fmt@9.8-r1",
+          "Name": "coreutils-fmt",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/coreutils-fmt@9.8-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=coreutils",
+            "UID": "b104e00287170ece",
+            "BOMRef": "pkg:apk/alpine/coreutils-fmt@9.8-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=68b3fbeb4ac465f1\u0026upstream=coreutils"
+          },
+          "Version": "9.8-r1",
+          "Arch": "x86_64",
+          "SrcName": "coreutils-fmt",
+          "SrcVersion": "9.8-r1",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "coreutils-sha512sum@9.8-r1",
+          "Name": "coreutils-sha512sum",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/coreutils-sha512sum@9.8-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=coreutils",
+            "UID": "70bf063c41d9fa06",
+            "BOMRef": "pkg:apk/alpine/coreutils-sha512sum@9.8-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=b7fbe9298b523216\u0026upstream=coreutils"
+          },
+          "Version": "9.8-r1",
+          "Arch": "x86_64",
+          "SrcName": "coreutils-sha512sum",
+          "SrcVersion": "9.8-r1",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "encodings@1.1.0-r0",
+          "Name": "encodings",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/encodings@1.1.0-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "d31cdc06114f7e55",
+            "BOMRef": "pkg:apk/alpine/encodings@1.1.0-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=b1e5bfe0e72ec71b"
+          },
+          "Version": "1.1.0-r0",
+          "Arch": "x86_64",
+          "SrcName": "encodings",
+          "SrcVersion": "1.1.0-r0",
+          "Licenses": [
+            "Domain",
+            "Public"
+          ]
+        },
+        {
+          "ID": "font-dejavu@2.37-r6",
+          "Name": "font-dejavu",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/font-dejavu@2.37-r6?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "a7b42a58916cb84e",
+            "BOMRef": "pkg:apk/alpine/font-dejavu@2.37-r6?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=0a90abff2e5b75e0"
+          },
+          "Version": "2.37-r6",
+          "Arch": "x86_64",
+          "SrcName": "font-dejavu",
+          "SrcVersion": "2.37-r6",
+          "Licenses": [
+            "Bitstream-Vera"
+          ],
+          "DependsOn": [
+            "encodings@1.1.0-r0",
+            "fontconfig@2.17.1-r0",
+            "mkfontscale@1.2.3-r1"
+          ]
+        },
+        {
+          "ID": "fontconfig@2.17.1-r0",
+          "Name": "fontconfig",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "8e12aabad5edfe6e",
+            "BOMRef": "pkg:apk/alpine/fontconfig@2.17.1-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=f9691b73da6c3b5f"
+          },
+          "Version": "2.17.1-r0",
+          "Arch": "x86_64",
+          "SrcName": "fontconfig",
+          "SrcVersion": "2.17.1-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "busybox-binsh@1.37.0-r34",
+            "freetype@2.14.3-r0",
+            "libexpat@2.11.0-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "freetype@2.14.3-r0",
+          "Name": "freetype",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/freetype@2.14.3-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "f93dfd3cec8d442a",
+            "BOMRef": "pkg:apk/alpine/freetype@2.14.3-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=ce509bb6b77de8d3"
+          },
+          "Version": "2.14.3-r0",
+          "Arch": "x86_64",
+          "SrcName": "freetype",
+          "SrcVersion": "2.14.3-r0",
+          "Licenses": [
+            "FTL OR GPL-2.0-or-later"
+          ],
+          "DependsOn": [
+            "brotli-libs@1.2.1-r0",
+            "libbz2@1.0.8-r6",
+            "libpng@1.6.59-r0",
+            "musl@1.2.5-r24",
+            "zlib@1.4-r0"
+          ]
+        },
+        {
+          "ID": "gdbm@1.26-r0",
+          "Name": "gdbm",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gdbm@1.26-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "77a3944892c7d021",
+            "BOMRef": "pkg:apk/alpine/gdbm@1.26-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=424885e2d2e99911"
+          },
+          "Version": "1.26-r0",
+          "Arch": "x86_64",
+          "SrcName": "gdbm",
+          "SrcVersion": "1.26-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "gmp@6.3.0-r4",
+          "Name": "gmp",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gmp@6.3.0-r4?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "e5a5b335c34123db",
+            "BOMRef": "pkg:apk/alpine/gmp@6.3.0-r4?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=5bd5b98e79f1e34f"
+          },
+          "Version": "6.3.0-r4",
+          "Arch": "x86_64",
+          "SrcName": "gmp",
+          "SrcVersion": "6.3.0-r4",
+          "Licenses": [
+            "LGPL-3.0-or-later OR GPL-2.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "gnupg@2.4.9-r0",
+          "Name": "gnupg",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gnupg@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "aa3cf080c64c5c34",
+            "BOMRef": "pkg:apk/alpine/gnupg@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=64c01383e4142633"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gnupg",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "gnupg-dirmngr@2.4.9-r0",
+            "gnupg-utils@2.4.9-r0",
+            "gnupg-wks-client@2.4.9-r0",
+            "gpg-agent@2.4.9-r0",
+            "gpg-wks-server@2.4.9-r0",
+            "gpg@2.4.9-r0",
+            "gpgsm@2.4.9-r0",
+            "gpgv@2.4.9-r0"
+          ]
+        },
+        {
+          "ID": "gnupg-dirmngr@2.4.9-r0",
+          "Name": "gnupg-dirmngr",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gnupg-dirmngr@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "1417d5e05082d166",
+            "BOMRef": "pkg:apk/alpine/gnupg-dirmngr@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=fc79d994f73e1f46\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gnupg-dirmngr",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "gnupg-gpgconf@2.4.9-r0",
+            "gnutls@3.8.14-r0",
+            "libassuan@3.0.2-r0",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "libksba@1.6.7-r0",
+            "libldap@2.6.13-r0",
+            "musl@1.2.5-r24",
+            "npth@1.8-r0"
+          ]
+        },
+        {
+          "ID": "gnupg-gpgconf@2.4.9-r0",
+          "Name": "gnupg-gpgconf",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gnupg-gpgconf@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "1876f1a81702d2b",
+            "BOMRef": "pkg:apk/alpine/gnupg-gpgconf@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=7f00b6a16bf51673\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gnupg-gpgconf",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "libassuan@3.0.2-r0",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "musl@1.2.5-r24",
+            "pinentry@1.3.2-r0"
+          ]
+        },
+        {
+          "ID": "gnupg-keyboxd@2.4.9-r0",
+          "Name": "gnupg-keyboxd",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gnupg-keyboxd@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "ddb0576dd98b9b2e",
+            "BOMRef": "pkg:apk/alpine/gnupg-keyboxd@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=3145ec24153fa16c\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gnupg-keyboxd",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "libassuan@3.0.2-r0",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "libksba@1.6.7-r0",
+            "musl@1.2.5-r24",
+            "npth@1.8-r0",
+            "sqlite-libs@3.54.1-r1"
+          ]
+        },
+        {
+          "ID": "gnupg-utils@2.4.9-r0",
+          "Name": "gnupg-utils",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gnupg-utils@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "a8069dca253102a4",
+            "BOMRef": "pkg:apk/alpine/gnupg-utils@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=dcc929c179f7270d\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gnupg-utils",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "libassuan@3.0.2-r0",
+            "libbz2@1.0.8-r6",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "libksba@1.6.7-r0",
+            "musl@1.2.5-r24",
+            "zlib@1.4-r0"
+          ]
+        },
+        {
+          "ID": "gnupg-wks-client@2.4.9-r0",
+          "Name": "gnupg-wks-client",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gnupg-wks-client@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "bf774852aff331ee",
+            "BOMRef": "pkg:apk/alpine/gnupg-wks-client@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=c97a616f0ddfc9b6\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gnupg-wks-client",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "gnupg-dirmngr@2.4.9-r0",
+            "gpg-agent@2.4.9-r0",
+            "gpg@2.4.9-r0",
+            "libassuan@3.0.2-r0",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "gnutls@3.8.14-r0",
+          "Name": "gnutls",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gnutls@3.8.14-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "e8b9d2614b8f6cbf",
+            "BOMRef": "pkg:apk/alpine/gnutls@3.8.14-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=ee215ceaa4cd7a73"
+          },
+          "Version": "3.8.14-r0",
+          "Arch": "x86_64",
+          "SrcName": "gnutls",
+          "SrcVersion": "3.8.14-r0",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "DependsOn": [
+            "brotli-libs@1.2.1-r0",
+            "gmp@6.3.0-r4",
+            "libidn2@2.3.8-r0",
+            "libtasn1@4.21.0-r0",
+            "libunistring@1.4.1-r0",
+            "musl@1.2.5-r24",
+            "nettle@3.10.2-r0",
+            "p11-kit@0.26.2-r0",
+            "zlib@1.4-r0",
+            "zstd-libs@1.6.0-r1"
+          ]
+        },
+        {
+          "ID": "gpg@2.4.9-r0",
+          "Name": "gpg",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gpg@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "22a8bcad93540228",
+            "BOMRef": "pkg:apk/alpine/gpg@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=d9cab70d38fe346f\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gpg",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "gnupg-dirmngr@2.4.9-r0",
+            "gnupg-gpgconf@2.4.9-r0",
+            "gnupg-keyboxd@2.4.9-r0",
+            "libassuan@3.0.2-r0",
+            "libbz2@1.0.8-r6",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "musl@1.2.5-r24",
+            "npth@1.8-r0",
+            "sqlite-libs@3.54.1-r1",
+            "zlib@1.4-r0"
+          ]
+        },
+        {
+          "ID": "gpg-agent@2.4.9-r0",
+          "Name": "gpg-agent",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gpg-agent@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "897e8decfed42802",
+            "BOMRef": "pkg:apk/alpine/gpg-agent@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=0dcce370d14c0626\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gpg-agent",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "gnupg-gpgconf@2.4.9-r0",
+            "libassuan@3.0.2-r0",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "musl@1.2.5-r24",
+            "npth@1.8-r0"
+          ]
+        },
+        {
+          "ID": "gpg-wks-server@2.4.9-r0",
+          "Name": "gpg-wks-server",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gpg-wks-server@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "43a511a275df8144",
+            "BOMRef": "pkg:apk/alpine/gpg-wks-server@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=f8a73d6e07c3910e\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gpg-wks-server",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "gpg-agent@2.4.9-r0",
+            "gpg@2.4.9-r0",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "gpgsm@2.4.9-r0",
+          "Name": "gpgsm",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gpgsm@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "f4afbe2962ae5da5",
+            "BOMRef": "pkg:apk/alpine/gpgsm@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=625e1958e74378f4\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gpgsm",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "gnupg-gpgconf@2.4.9-r0",
+            "libassuan@3.0.2-r0",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "libksba@1.6.7-r0",
+            "musl@1.2.5-r24",
+            "npth@1.8-r0"
+          ]
+        },
+        {
+          "ID": "gpgv@2.4.9-r0",
+          "Name": "gpgv",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/gpgv@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gnupg",
+            "UID": "64ab4a3a19cff42a",
+            "BOMRef": "pkg:apk/alpine/gpgv@2.4.9-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=28aba7077de6f503\u0026upstream=gnupg"
+          },
+          "Version": "2.4.9-r0",
+          "Arch": "x86_64",
+          "SrcName": "gpgv",
+          "SrcVersion": "2.4.9-r0",
+          "Licenses": [
+            "GPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "libassuan@3.0.2-r0",
+            "libbz2@1.0.8-r6",
+            "libgcrypt@1.11.2-r0",
+            "libgpg-error@1.55-r0",
+            "musl@1.2.5-r24",
+            "npth@1.8-r0",
+            "zlib@1.4-r0"
+          ]
+        },
+        {
+          "ID": "libapk@3.0.15-r0",
+          "Name": "libapk",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libapk@3.0.15-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=apk-tools",
+            "UID": "81f6191769338abf",
+            "BOMRef": "pkg:apk/alpine/libapk@3.0.15-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=9f7743e0d2ae5b88\u0026upstream=apk-tools"
+          },
+          "Version": "3.0.15-r0",
+          "Arch": "x86_64",
+          "SrcName": "libapk",
+          "SrcVersion": "3.0.15-r0",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.5-r24",
+            "zlib@1.4-r0"
+          ]
+        },
+        {
+          "ID": "libassuan@3.0.2-r0",
+          "Name": "libassuan",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libassuan@3.0.2-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "875ae832d7b7e96f",
+            "BOMRef": "pkg:apk/alpine/libassuan@3.0.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=70e2f562603dbb0c"
+          },
+          "Version": "3.0.2-r0",
+          "Arch": "x86_64",
+          "SrcName": "libassuan",
+          "SrcVersion": "3.0.2-r0",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "DependsOn": [
+            "libgpg-error@1.55-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libattr@2.5.2-r2",
+          "Name": "libattr",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libattr@2.5.2-r2?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=attr",
+            "UID": "a1f136fbf4b940b6",
+            "BOMRef": "pkg:apk/alpine/libattr@2.5.2-r2?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=eb70dd6e3c514e4e\u0026upstream=attr"
+          },
+          "Version": "2.5.2-r2",
+          "Arch": "x86_64",
+          "SrcName": "libattr",
+          "SrcVersion": "2.5.2-r2",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libbz2@1.0.8-r6",
+          "Name": "libbz2",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=bzip2",
+            "UID": "9ef3c4e9db97a6fc",
+            "BOMRef": "pkg:apk/alpine/libbz2@1.0.8-r6?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=4c31d5412d1a6eee\u0026upstream=bzip2"
+          },
+          "Version": "1.0.8-r6",
+          "Arch": "x86_64",
+          "SrcName": "libbz2",
+          "SrcVersion": "1.0.8-r6",
+          "Licenses": [
+            "bzip2-1.0.6"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libcrypto3@3.5.10-r0",
+          "Name": "libcrypto3",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=openssl",
+            "UID": "d1ff07dd8e5c93e6",
+            "BOMRef": "pkg:apk/alpine/libcrypto3@3.5.10-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=3cd4c8e275c6d71d\u0026upstream=openssl"
+          },
+          "Version": "3.5.10-r0",
+          "Arch": "x86_64",
+          "SrcName": "libcrypto3",
+          "SrcVersion": "3.5.10-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libexpat@2.11.0-r0",
+          "Name": "libexpat",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libexpat@2.11.0-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=expat",
+            "UID": "aece145909c8eb77",
+            "BOMRef": "pkg:apk/alpine/libexpat@2.11.0-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=46f193c8690b8d2f\u0026upstream=expat"
+          },
+          "Version": "2.11.0-r0",
+          "Arch": "x86_64",
+          "SrcName": "libexpat",
+          "SrcVersion": "2.11.0-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libffi@3.8.3-r0",
+          "Name": "libffi",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libffi@3.8.3-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "4f3587d1ed0ec542",
+            "BOMRef": "pkg:apk/alpine/libffi@3.8.3-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=5d9763236e65c95a"
+          },
+          "Version": "3.8.3-r0",
+          "Arch": "x86_64",
+          "SrcName": "libffi",
+          "SrcVersion": "3.8.3-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libfontenc@1.1.10-r0",
+          "Name": "libfontenc",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libfontenc@1.1.10-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "6c7aa0be5e62cf95",
+            "BOMRef": "pkg:apk/alpine/libfontenc@1.1.10-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=075858d297311497"
+          },
+          "Version": "1.1.10-r0",
+          "Arch": "x86_64",
+          "SrcName": "libfontenc",
+          "SrcVersion": "1.1.10-r0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24",
+            "zlib@1.4-r0"
+          ]
+        },
+        {
+          "ID": "libgcrypt@1.11.2-r0",
+          "Name": "libgcrypt",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libgcrypt@1.11.2-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "6b12a540b2891045",
+            "BOMRef": "pkg:apk/alpine/libgcrypt@1.11.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=5cad28c1ee983acb"
+          },
+          "Version": "1.11.2-r0",
+          "Arch": "x86_64",
+          "SrcName": "libgcrypt",
+          "SrcVersion": "1.11.2-r0",
+          "Licenses": [
+            "LGPL-2.1-or-later AND GPL-2.0-or-later"
+          ],
+          "DependsOn": [
+            "libgpg-error@1.55-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libgpg-error@1.55-r0",
+          "Name": "libgpg-error",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libgpg-error@1.55-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "46422bda3d3f81b2",
+            "BOMRef": "pkg:apk/alpine/libgpg-error@1.55-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=a68dd459e7d8212f"
+          },
+          "Version": "1.55-r0",
+          "Arch": "x86_64",
+          "SrcName": "libgpg-error",
+          "SrcVersion": "1.55-r0",
+          "Licenses": [
+            "GPL-2.0-or-later AND LGPL-2.1-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libidn2@2.3.8-r0",
+          "Name": "libidn2",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "9e653d490cb1197d",
+            "BOMRef": "pkg:apk/alpine/libidn2@2.3.8-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=7b863e6ddaa3908e"
+          },
+          "Version": "2.3.8-r0",
+          "Arch": "x86_64",
+          "SrcName": "libidn2",
+          "SrcVersion": "2.3.8-r0",
+          "Licenses": [
+            "GPL-2.0-or-later OR LGPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "libunistring@1.4.1-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libintl@0.24.1-r1",
+          "Name": "libintl",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=gettext",
+            "UID": "4bd896b578662b6b",
+            "BOMRef": "pkg:apk/alpine/libintl@0.24.1-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=d50b2f33e5f98df2\u0026upstream=gettext"
+          },
+          "Version": "0.24.1-r1",
+          "Arch": "x86_64",
+          "SrcName": "libintl",
+          "SrcVersion": "0.24.1-r1",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libksba@1.6.7-r0",
+          "Name": "libksba",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libksba@1.6.7-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "f57cf50a6ce6daf2",
+            "BOMRef": "pkg:apk/alpine/libksba@1.6.7-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=94c1eff16a180e78"
+          },
+          "Version": "1.6.7-r0",
+          "Arch": "x86_64",
+          "SrcName": "libksba",
+          "SrcVersion": "1.6.7-r0",
+          "Licenses": [
+            "LGPL-3.0-only AND GPL-2.0-only AND GPL-3.0-only"
+          ],
+          "DependsOn": [
+            "libgpg-error@1.55-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libldap@2.6.13-r0",
+          "Name": "libldap",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libldap@2.6.13-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=openldap",
+            "UID": "93d9d19861a5d26c",
+            "BOMRef": "pkg:apk/alpine/libldap@2.6.13-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=71fdf06a82921a3b\u0026upstream=openldap"
+          },
+          "Version": "2.6.13-r0",
+          "Arch": "x86_64",
+          "SrcName": "libldap",
+          "SrcVersion": "2.6.13-r0",
+          "Licenses": [
+            "OLDAP-2.8"
+          ],
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libsasl@2.1.28-r9",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libncursesw@6.5_p20251123-r0",
+          "Name": "libncursesw",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=ncurses",
+            "UID": "9affb8f66a89cb64",
+            "BOMRef": "pkg:apk/alpine/libncursesw@6.5_p20251123-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=a03eb9a8494c5da1\u0026upstream=ncurses"
+          },
+          "Version": "6.5_p20251123-r0",
+          "Arch": "x86_64",
+          "SrcName": "libncursesw",
+          "SrcVersion": "6.5_p20251123-r0",
+          "Licenses": [
+            "X11"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24",
+            "ncurses-terminfo-base@6.5_p20251123-r0"
+          ]
+        },
+        {
+          "ID": "libpng@1.6.59-r0",
+          "Name": "libpng",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libpng@1.6.59-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "7c326ca0274a9df1",
+            "BOMRef": "pkg:apk/alpine/libpng@1.6.59-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=3fa871af4adac326"
+          },
+          "Version": "1.6.59-r0",
+          "Arch": "x86_64",
+          "SrcName": "libpng",
+          "SrcVersion": "1.6.59-r0",
+          "Licenses": [
+            "Libpng"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24",
+            "zlib@1.4-r0"
+          ]
+        },
+        {
+          "ID": "libsasl@2.1.28-r9",
+          "Name": "libsasl",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libsasl@2.1.28-r9?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=cyrus-sasl",
+            "UID": "b06a02284d75f2fb",
+            "BOMRef": "pkg:apk/alpine/libsasl@2.1.28-r9?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=442edaef428f061c\u0026upstream=cyrus-sasl"
+          },
+          "Version": "2.1.28-r9",
+          "Arch": "x86_64",
+          "SrcName": "libsasl",
+          "SrcVersion": "2.1.28-r9",
+          "Licenses": [
+            "BSD-3-Clause-Attribution AND BSD-4-Clause"
+          ],
+          "DependsOn": [
+            "gdbm@1.26-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libssl3@3.5.10-r0",
+          "Name": "libssl3",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=openssl",
+            "UID": "d356595bf2d93862",
+            "BOMRef": "pkg:apk/alpine/libssl3@3.5.10-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=78b6506ae5faa22e\u0026upstream=openssl"
+          },
+          "Version": "3.5.10-r0",
+          "Arch": "x86_64",
+          "SrcName": "libssl3",
+          "SrcVersion": "3.5.10-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libtasn1@4.21.0-r0",
+          "Name": "libtasn1",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libtasn1@4.21.0-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "c163f587a6a18494",
+            "BOMRef": "pkg:apk/alpine/libtasn1@4.21.0-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=1522ce4798bcf7f3"
+          },
+          "Version": "4.21.0-r0",
+          "Arch": "x86_64",
+          "SrcName": "libtasn1",
+          "SrcVersion": "4.21.0-r0",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "libunistring@1.4.1-r0",
+          "Name": "libunistring",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "e0e3971202ad30c",
+            "BOMRef": "pkg:apk/alpine/libunistring@1.4.1-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=ecc8c9edc15da9d0"
+          },
+          "Version": "1.4.1-r0",
+          "Arch": "x86_64",
+          "SrcName": "libunistring",
+          "SrcVersion": "1.4.1-r0",
+          "Licenses": [
+            "GPL-2.0-or-later OR LGPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "mkfontscale@1.2.3-r1",
+          "Name": "mkfontscale",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/mkfontscale@1.2.3-r1?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "ab7a850567310445",
+            "BOMRef": "pkg:apk/alpine/mkfontscale@1.2.3-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=bbc40340212c6ed5"
+          },
+          "Version": "1.2.3-r1",
+          "Arch": "x86_64",
+          "SrcName": "mkfontscale",
+          "SrcVersion": "1.2.3-r1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "busybox-binsh@1.37.0-r34",
+            "freetype@2.14.3-r0",
+            "libfontenc@1.1.10-r0",
+            "musl@1.2.5-r24",
+            "zlib@1.4-r0"
+          ]
+        },
+        {
+          "ID": "musl@1.2.5-r24",
+          "Name": "musl",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl@1.2.5-r24?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "52eca84639949fb5",
+            "BOMRef": "pkg:apk/alpine/musl@1.2.5-r24?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=0cd9c9c664b44d9b"
+          },
+          "Version": "1.2.5-r24",
+          "Arch": "x86_64",
+          "SrcName": "musl",
+          "SrcVersion": "1.2.5-r24",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "musl-locales@0.1.0-r1",
+          "Name": "musl-locales",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl-locales@0.1.0-r1?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "a106c6caf944692f",
+            "BOMRef": "pkg:apk/alpine/musl-locales@0.1.0-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=4a4090bf9629081e"
+          },
+          "Version": "0.1.0-r1",
+          "Arch": "x86_64",
+          "SrcName": "musl-locales",
+          "SrcVersion": "0.1.0-r1",
+          "Licenses": [
+            "LGPL-3.0-only"
+          ],
+          "DependsOn": [
+            "libintl@0.24.1-r1",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "musl-locales-lang@0.1.0-r1",
+          "Name": "musl-locales-lang",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl-locales-lang@0.1.0-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=musl-locales",
+            "UID": "9a027d15b8a6afc8",
+            "BOMRef": "pkg:apk/alpine/musl-locales-lang@0.1.0-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=b9925eafdf6ee6e1\u0026upstream=musl-locales"
+          },
+          "Version": "0.1.0-r1",
+          "Arch": "x86_64",
+          "SrcName": "musl-locales-lang",
+          "SrcVersion": "0.1.0-r1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "musl-utils@1.2.5-r24",
+          "Name": "musl-utils",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/musl-utils@1.2.5-r24?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=musl",
+            "UID": "4e3eddca624c0605",
+            "BOMRef": "pkg:apk/alpine/musl-utils@1.2.5-r24?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=0d19e6ed52ceb4db\u0026upstream=musl"
+          },
+          "Version": "1.2.5-r24",
+          "Arch": "x86_64",
+          "SrcName": "musl-utils",
+          "SrcVersion": "1.2.5-r24",
+          "Licenses": [
+            "MIT AND BSD-2-Clause AND GPL-2.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24",
+            "scanelf@1.3.8-r2"
+          ]
+        },
+        {
+          "ID": "ncurses-terminfo-base@6.5_p20251123-r0",
+          "Name": "ncurses-terminfo-base",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=ncurses",
+            "UID": "5544ac3a757be5de",
+            "BOMRef": "pkg:apk/alpine/ncurses-terminfo-base@6.5_p20251123-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=3774e00a611ea8fe\u0026upstream=ncurses"
+          },
+          "Version": "6.5_p20251123-r0",
+          "Arch": "x86_64",
+          "SrcName": "ncurses-terminfo-base",
+          "SrcVersion": "6.5_p20251123-r0",
+          "Licenses": [
+            "X11"
+          ]
+        },
+        {
+          "ID": "nettle@3.10.2-r0",
+          "Name": "nettle",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/nettle@3.10.2-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "e5d5284df98a69b3",
+            "BOMRef": "pkg:apk/alpine/nettle@3.10.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=c224b9803732b12f"
+          },
+          "Version": "3.10.2-r0",
+          "Arch": "x86_64",
+          "SrcName": "nettle",
+          "SrcVersion": "3.10.2-r0",
+          "Licenses": [
+            "GPL-2.0-or-later OR LGPL-3.0-or-later"
+          ],
+          "DependsOn": [
+            "gmp@6.3.0-r4",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "npth@1.8-r0",
+          "Name": "npth",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/npth@1.8-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "a19deafa1b32bc3f",
+            "BOMRef": "pkg:apk/alpine/npth@1.8-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=e6d5c31af55f32ff"
+          },
+          "Version": "1.8-r0",
+          "Arch": "x86_64",
+          "SrcName": "npth",
+          "SrcVersion": "1.8-r0",
+          "Licenses": [
+            "LGPL-2.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "openssl@3.5.10-r0",
+          "Name": "openssl",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/openssl@3.5.10-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "fb48f31f8a73f770",
+            "BOMRef": "pkg:apk/alpine/openssl@3.5.10-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=8f49dfa69d9d8f96"
+          },
+          "Version": "3.5.10-r0",
+          "Arch": "x86_64",
+          "SrcName": "openssl",
+          "SrcVersion": "3.5.10-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "p11-kit@0.26.2-r0",
+          "Name": "p11-kit",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/p11-kit@0.26.2-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "402384d57f1ddfb2",
+            "BOMRef": "pkg:apk/alpine/p11-kit@0.26.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=0f316cd3c882bbd2"
+          },
+          "Version": "0.26.2-r0",
+          "Arch": "x86_64",
+          "SrcName": "p11-kit",
+          "SrcVersion": "0.26.2-r0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "DependsOn": [
+            "libffi@3.8.3-r0",
+            "libtasn1@4.21.0-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "p11-kit-trust@0.26.2-r0",
+          "Name": "p11-kit-trust",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/p11-kit-trust@0.26.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=p11-kit",
+            "UID": "b72efe99c5012a48",
+            "BOMRef": "pkg:apk/alpine/p11-kit-trust@0.26.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=0bd2cb47a5686217\u0026upstream=p11-kit"
+          },
+          "Version": "0.26.2-r0",
+          "Arch": "x86_64",
+          "SrcName": "p11-kit-trust",
+          "SrcVersion": "0.26.2-r0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "DependsOn": [
+            "libtasn1@4.21.0-r0",
+            "musl@1.2.5-r24",
+            "p11-kit@0.26.2-r0"
+          ]
+        },
+        {
+          "ID": "pinentry@1.3.2-r0",
+          "Name": "pinentry",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/pinentry@1.3.2-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "61b1f0c89064faf9",
+            "BOMRef": "pkg:apk/alpine/pinentry@1.3.2-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=b70a7c40c847f029"
+          },
+          "Version": "1.3.2-r0",
+          "Arch": "x86_64",
+          "SrcName": "pinentry",
+          "SrcVersion": "1.3.2-r0",
+          "Licenses": [
+            "GPL-2.0-or-later"
+          ],
+          "DependsOn": [
+            "busybox-binsh@1.37.0-r34",
+            "libassuan@3.0.2-r0",
+            "libgpg-error@1.55-r0",
+            "libncursesw@6.5_p20251123-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "scanelf@1.3.8-r2",
+          "Name": "scanelf",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=pax-utils",
+            "UID": "911c1c1ef47f042c",
+            "BOMRef": "pkg:apk/alpine/scanelf@1.3.8-r2?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=0d9a599ad23d3b02\u0026upstream=pax-utils"
+          },
+          "Version": "1.3.8-r2",
+          "Arch": "x86_64",
+          "SrcName": "scanelf",
+          "SrcVersion": "1.3.8-r2",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "skalibs-libs@2.14.4.0-r0",
+          "Name": "skalibs-libs",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/skalibs-libs@2.14.4.0-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=skalibs",
+            "UID": "8ce9cd74b675085d",
+            "BOMRef": "pkg:apk/alpine/skalibs-libs@2.14.4.0-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=b234d1315d688a23\u0026upstream=skalibs"
+          },
+          "Version": "2.14.4.0-r0",
+          "Arch": "x86_64",
+          "SrcName": "skalibs-libs",
+          "SrcVersion": "2.14.4.0-r0",
+          "Licenses": [
+            "ISC"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "sqlite-libs@3.54.1-r1",
+          "Name": "sqlite-libs",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/sqlite-libs@3.54.1-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=sqlite",
+            "UID": "4e8aefd35809c2b",
+            "BOMRef": "pkg:apk/alpine/sqlite-libs@3.54.1-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=767929921c16fa25\u0026upstream=sqlite"
+          },
+          "Version": "3.54.1-r1",
+          "Arch": "x86_64",
+          "SrcName": "sqlite-libs",
+          "SrcVersion": "3.54.1-r1",
+          "Licenses": [
+            "blessing"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "ssl_client@1.37.0-r34",
+          "Name": "ssl_client",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/ssl_client@1.37.0-r34?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=busybox",
+            "UID": "f241f1e76a3e53f6",
+            "BOMRef": "pkg:apk/alpine/ssl_client@1.37.0-r34?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=4b7a35fb02b86c4e\u0026upstream=busybox"
+          },
+          "Version": "1.37.0-r34",
+          "Arch": "x86_64",
+          "SrcName": "ssl_client",
+          "SrcVersion": "1.37.0-r34",
+          "Licenses": [
+            "GPL-2.0-only"
+          ],
+          "DependsOn": [
+            "libcrypto3@3.5.10-r0",
+            "libssl3@3.5.10-r0",
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "tzdata@2026f-r0",
+          "Name": "tzdata",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/tzdata@2026f-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "bb5b09d5485b751c",
+            "BOMRef": "pkg:apk/alpine/tzdata@2026f-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=420de5d363f2a5ae"
+          },
+          "Version": "2026f-r0",
+          "Arch": "x86_64",
+          "SrcName": "tzdata",
+          "SrcVersion": "2026f-r0",
+          "Licenses": [
+            "Public-Domain"
+          ]
+        },
+        {
+          "ID": "utmps-libs@0.1.3.1-r0",
+          "Name": "utmps-libs",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/utmps-libs@0.1.3.1-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=utmps",
+            "UID": "99891c029225cbe2",
+            "BOMRef": "pkg:apk/alpine/utmps-libs@0.1.3.1-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=e9f16033660dc350\u0026upstream=utmps"
+          },
+          "Version": "0.1.3.1-r0",
+          "Arch": "x86_64",
+          "SrcName": "utmps-libs",
+          "SrcVersion": "0.1.3.1-r0",
+          "Licenses": [
+            "ISC"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24",
+            "skalibs-libs@2.14.4.0-r0"
+          ]
+        },
+        {
+          "ID": "zlib@1.4-r0",
+          "Name": "zlib",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/zlib@1.4-r0?arch=x86_64\u0026distro=alpine-3.23.8",
+            "UID": "fde11be18a8964fb",
+            "BOMRef": "pkg:apk/alpine/zlib@1.4-r0?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=57de0c79089a1f1b"
+          },
+          "Version": "1.4-r0",
+          "Arch": "x86_64",
+          "SrcName": "zlib",
+          "SrcVersion": "1.4-r0",
+          "Licenses": [
+            "Zlib"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        },
+        {
+          "ID": "zstd-libs@1.6.0-r1",
+          "Name": "zstd-libs",
+          "Identifier": {
+            "PURL": "pkg:apk/alpine/zstd-libs@1.6.0-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026upstream=zstd",
+            "UID": "58cd7fa41c95d7f8",
+            "BOMRef": "pkg:apk/alpine/zstd-libs@1.6.0-r1?arch=x86_64\u0026distro=alpine-3.23.8\u0026package-id=a5fdd10ddb7cb37c\u0026upstream=zstd"
+          },
+          "Version": "1.6.0-r1",
+          "Arch": "x86_64",
+          "SrcName": "zstd-libs",
+          "SrcVersion": "1.6.0-r1",
+          "Licenses": [
+            "BSD-3-Clause OR GPL-2.0-or-later"
+          ],
+          "DependsOn": [
+            "musl@1.2.5-r24"
+          ]
+        }
+      ]
+    },
+    {
+      "Target": "Java",
+      "Class": "lang-pkgs",
+      "Type": "jar",
+      "Packages": [
+        {
+          "ID": "ch.qos.logback:logback-classic:1.6.8",
+          "Name": "ch.qos.logback:logback-classic",
+          "Identifier": {
+            "PURL": "pkg:maven/ch.qos.logback/logback-classic@1.6.8",
+            "UID": "a968283e0bd87c1b",
+            "BOMRef": "pkg:maven/ch.qos.logback/logback-classic@1.6.8?package-id=50ed2cde5aee6b5c"
+          },
+          "Version": "1.6.8",
+          "Licenses": [
+            "EPL-2.0",
+            "LGPL-2.1-or-later"
+          ]
+        },
+        {
+          "ID": "ch.qos.logback:logback-core:1.6.8",
+          "Name": "ch.qos.logback:logback-core",
+          "Identifier": {
+            "PURL": "pkg:maven/ch.qos.logback/logback-core@1.6.8",
+            "UID": "3847f489d51de92b",
+            "BOMRef": "pkg:maven/ch.qos.logback/logback-core@1.6.8?package-id=7d6b6bd1297c4c57"
+          },
+          "Version": "1.6.8",
+          "Licenses": [
+            "EPL-2.0",
+            "LGPL-2.1-or-later"
+          ]
+        },
+        {
+          "ID": "com.fasterxml.jackson.core:jackson-annotations:2.21",
+          "Name": "com.fasterxml.jackson.core:jackson-annotations",
+          "Identifier": {
+            "PURL": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21",
+            "UID": "f2b58406230550a6",
+            "BOMRef": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?package-id=5ea4478d43db88b8"
+          },
+          "Version": "2.21",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "com.fasterxml:classmate:1.8.0",
+          "Name": "com.fasterxml:classmate",
+          "Identifier": {
+            "PURL": "pkg:maven/com.fasterxml/classmate@1.8.0",
+            "UID": "e925b65f73e6e2a6",
+            "BOMRef": "pkg:maven/com.fasterxml/classmate@1.8.0?package-id=2a165240cdc2c4fa"
+          },
+          "Version": "1.8.0",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "com.h2database:h2:2.5.252",
+          "Name": "com.h2database:h2",
+          "Identifier": {
+            "PURL": "pkg:maven/com.h2database/h2@2.5.252",
+            "UID": "8f1b631cb37f2c3a",
+            "BOMRef": "pkg:maven/com.h2database/h2@2.5.252?package-id=c587dee8f37bd8c0"
+          },
+          "Version": "2.5.252",
+          "Licenses": [
+            "https://h2database.com/html/license.html"
+          ]
+        },
+        {
+          "ID": "com.sun.istack:istack-commons-runtime:4.1.2",
+          "Name": "com.sun.istack:istack-commons-runtime",
+          "Identifier": {
+            "PURL": "pkg:maven/com.sun.istack/istack-commons-runtime@4.1.2",
+            "UID": "cbad60be2515d935",
+            "BOMRef": "pkg:maven/com.sun.istack/istack-commons-runtime@4.1.2?package-id=7cae27d7ef115e19"
+          },
+          "Version": "4.1.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "ID": "com.zaxxer:HikariCP:7.1.0",
+          "Name": "com.zaxxer:HikariCP",
+          "Identifier": {
+            "PURL": "pkg:maven/com.zaxxer/HikariCP@7.1.0",
+            "UID": "5f444b6c8275bc5f",
+            "BOMRef": "pkg:maven/com.zaxxer/HikariCP@7.1.0?package-id=4f5b44c9156ae5b9"
+          },
+          "Version": "7.1.0",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "commons-logging:commons-logging:1.4.0",
+          "Name": "commons-logging:commons-logging",
+          "Identifier": {
+            "PURL": "pkg:maven/commons-logging/commons-logging@1.4.0",
+            "UID": "39afb2cfc7a44dcb",
+            "BOMRef": "pkg:maven/commons-logging/commons-logging@1.4.0?package-id=9c973ee038e3a9c5"
+          },
+          "Version": "1.4.0",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "io.micrometer:micrometer-commons:1.18.1",
+          "Name": "io.micrometer:micrometer-commons",
+          "Identifier": {
+            "PURL": "pkg:maven/io.micrometer/micrometer-commons@1.18.1",
+            "UID": "e90f280926bdc098",
+            "BOMRef": "pkg:maven/io.micrometer/micrometer-commons@1.18.1?package-id=e109cb2dea335520"
+          },
+          "Version": "1.18.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "io.micrometer:micrometer-core:1.18.1",
+          "Name": "io.micrometer:micrometer-core",
+          "Identifier": {
+            "PURL": "pkg:maven/io.micrometer/micrometer-core@1.18.1",
+            "UID": "3545d244d04b2b9e",
+            "BOMRef": "pkg:maven/io.micrometer/micrometer-core@1.18.1?package-id=b4e1e06ef243f517"
+          },
+          "Version": "1.18.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "io.micrometer:micrometer-jakarta9:1.18.1",
+          "Name": "io.micrometer:micrometer-jakarta9",
+          "Identifier": {
+            "PURL": "pkg:maven/io.micrometer/micrometer-jakarta9@1.18.1",
+            "UID": "3abc782df959710",
+            "BOMRef": "pkg:maven/io.micrometer/micrometer-jakarta9@1.18.1?package-id=4a57ada677178a4f"
+          },
+          "Version": "1.18.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "io.micrometer:micrometer-observation:1.18.1",
+          "Name": "io.micrometer:micrometer-observation",
+          "Identifier": {
+            "PURL": "pkg:maven/io.micrometer/micrometer-observation@1.18.1",
+            "UID": "d7b88590838de10d",
+            "BOMRef": "pkg:maven/io.micrometer/micrometer-observation@1.18.1?package-id=3fa9e97216520762"
+          },
+          "Version": "1.18.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "jakarta.activation:jakarta.activation-api:2.1.4",
+          "Name": "jakarta.activation:jakarta.activation-api",
+          "Identifier": {
+            "PURL": "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.4",
+            "UID": "aa16959e04abf117",
+            "BOMRef": "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.4?package-id=803f55eb377c5ef4"
+          },
+          "Version": "2.1.4",
+          "Licenses": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "ID": "jakarta.annotation:jakarta.annotation-api:3.0.0",
+          "Name": "jakarta.annotation:jakarta.annotation-api",
+          "Identifier": {
+            "PURL": "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0",
+            "UID": "c144a23019528ad2",
+            "BOMRef": "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?package-id=800b169bc40ca5e1"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0"
+          ]
+        },
+        {
+          "ID": "jakarta.inject:jakarta.inject-api:2.0.1",
+          "Name": "jakarta.inject:jakarta.inject-api",
+          "Identifier": {
+            "PURL": "pkg:maven/jakarta.inject/jakarta.inject-api@2.0.1",
+            "UID": "363bd80538a0d4c3",
+            "BOMRef": "pkg:maven/jakarta.inject/jakarta.inject-api@2.0.1?package-id=f306784771bbea96"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "jakarta.persistence:jakarta.persistence-api:3.2.0",
+          "Name": "jakarta.persistence:jakarta.persistence-api",
+          "Identifier": {
+            "PURL": "pkg:maven/jakarta.persistence/jakarta.persistence-api@3.2.0",
+            "UID": "1b08e67caf78d412",
+            "BOMRef": "pkg:maven/jakarta.persistence/jakarta.persistence-api@3.2.0?package-id=e15fcacec226e821"
+          },
+          "Version": "3.2.0",
+          "Licenses": [
+            "EPL-2.0",
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "ID": "jakarta.transaction:jakarta.transaction-api:2.0.1",
+          "Name": "jakarta.transaction:jakarta.transaction-api",
+          "Identifier": {
+            "PURL": "pkg:maven/jakarta.transaction/jakarta.transaction-api@2.0.1",
+            "UID": "e0973d2f63b22009",
+            "BOMRef": "pkg:maven/jakarta.transaction/jakarta.transaction-api@2.0.1?package-id=0c086400bff5ee52"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "EPL-2.0 OR GPL-2.0-only WITH Classpath-exception-2.0"
+          ]
+        },
+        {
+          "ID": "jakarta.validation:jakarta.validation-api:3.1.1",
+          "Name": "jakarta.validation:jakarta.validation-api",
+          "Identifier": {
+            "PURL": "pkg:maven/jakarta.validation/jakarta.validation-api@3.1.1",
+            "UID": "3bc52dec01067bef",
+            "BOMRef": "pkg:maven/jakarta.validation/jakarta.validation-api@3.1.1?package-id=c805f9ac5300fa95"
+          },
+          "Version": "3.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "jakarta.xml.bind:jakarta.xml.bind-api:4.0.5",
+          "Name": "jakarta.xml.bind:jakarta.xml.bind-api",
+          "Identifier": {
+            "PURL": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5",
+            "UID": "8ab2e70e18f738d3",
+            "BOMRef": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?package-id=7c3892ded4377639"
+          },
+          "Version": "4.0.5",
+          "Licenses": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "ID": "jrt-fs:jrt-fs:21.0.13.1",
+          "Name": "jrt-fs:jrt-fs",
+          "Identifier": {
+            "PURL": "pkg:maven/jrt-fs/jrt-fs@21.0.13.1",
+            "UID": "66bdd1ca982fc10",
+            "BOMRef": "pkg:maven/jrt-fs/jrt-fs@21.0.13.1?package-id=be3e482a6258022c"
+          },
+          "Version": "21.0.13.1"
+        },
+        {
+          "ID": "ma.enset:secure-tasks-api:1.0.0",
+          "Name": "ma.enset:secure-tasks-api",
+          "Identifier": {
+            "PURL": "pkg:maven/ma.enset/secure-tasks-api@1.0.0",
+            "UID": "75ad578e4eccbf1e",
+            "BOMRef": "pkg:maven/ma.enset/secure-tasks-api@1.0.0?package-id=b587adc92e08ea8a"
+          },
+          "Version": "1.0.0"
+        },
+        {
+          "ID": "net.bytebuddy:byte-buddy:1.18.17",
+          "Name": "net.bytebuddy:byte-buddy",
+          "Identifier": {
+            "PURL": "pkg:maven/net.bytebuddy/byte-buddy@1.18.17",
+            "UID": "8ed6fd257a5d830e",
+            "BOMRef": "pkg:maven/net.bytebuddy/byte-buddy@1.18.17?package-id=55be88bca144210e"
+          },
+          "Version": "1.18.17",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.antlr:antlr4-runtime:4.13.2",
+          "Name": "org.antlr:antlr4-runtime",
+          "Identifier": {
+            "PURL": "pkg:maven/org.antlr/antlr4-runtime@4.13.2",
+            "UID": "91f5338e65e636ea",
+            "BOMRef": "pkg:maven/org.antlr/antlr4-runtime@4.13.2?package-id=020e1ef455e66705"
+          },
+          "Version": "4.13.2",
+          "Licenses": [
+            "https://www.antlr.org/license.html"
+          ]
+        },
+        {
+          "ID": "org.apache.logging.log4j:log4j-api:2.26.1",
+          "Name": "org.apache.logging.log4j:log4j-api",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.logging.log4j/log4j-api@2.26.1",
+            "UID": "69199f46920d0633",
+            "BOMRef": "pkg:maven/org.apache.logging.log4j/log4j-api@2.26.1?package-id=e8fb3a99f3417a1f"
+          },
+          "Version": "2.26.1",
+          "Licenses": [
+            "\"Apache-2.0\""
+          ]
+        },
+        {
+          "ID": "org.apache.logging.log4j:log4j-to-slf4j:2.26.1",
+          "Name": "org.apache.logging.log4j:log4j-to-slf4j",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.logging.log4j/log4j-to-slf4j@2.26.1",
+            "UID": "c9c1514bf84f5646",
+            "BOMRef": "pkg:maven/org.apache.logging.log4j/log4j-to-slf4j@2.26.1?package-id=0cbe88d347b23249"
+          },
+          "Version": "2.26.1",
+          "Licenses": [
+            "\"Apache-2.0\""
+          ]
+        },
+        {
+          "ID": "org.apache.tomcat.embed:tomcat-embed-core:11.0.30",
+          "Name": "org.apache.tomcat.embed:tomcat-embed-core",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30",
+            "UID": "fae5acb35fe1f76d",
+            "BOMRef": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30?package-id=26203e751c36d06f"
+          },
+          "Version": "11.0.30",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.apache.tomcat.embed:tomcat-embed-el:11.0.30",
+          "Name": "org.apache.tomcat.embed:tomcat-embed-el",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.30",
+            "UID": "a4a47bdfeb93bee4",
+            "BOMRef": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.30?package-id=44294d06cca4b574"
+          },
+          "Version": "11.0.30",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.apache.tomcat.embed:tomcat-embed-websocket:11.0.30",
+          "Name": "org.apache.tomcat.embed:tomcat-embed-websocket",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.30",
+            "UID": "8a9c26543d773f35",
+            "BOMRef": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.30?package-id=f139d132f1043c92"
+          },
+          "Version": "11.0.30",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.aspectj.weaver:aspectjweaver:1.9.27",
+          "Name": "org.aspectj.weaver:aspectjweaver",
+          "Identifier": {
+            "PURL": "pkg:maven/org.aspectj.weaver/aspectjweaver@1.9.27",
+            "UID": "20957525a6fdf003",
+            "BOMRef": "pkg:maven/org.aspectj.weaver/aspectjweaver@1.9.27?package-id=01e13b07f67ff546"
+          },
+          "Version": "1.9.27",
+          "Licenses": [
+            "sha256:4e2c7d9f5cc62bfe8ca3461be6fd659f744f508af1207bf5d633fd5f4270bb98"
+          ]
+        },
+        {
+          "ID": "org.eclipse.angus:angus-activation:2.0.3",
+          "Name": "org.eclipse.angus:angus-activation",
+          "Identifier": {
+            "PURL": "pkg:maven/org.eclipse.angus/angus-activation@2.0.3",
+            "UID": "f9f4cffb34e75b34",
+            "BOMRef": "pkg:maven/org.eclipse.angus/angus-activation@2.0.3?package-id=8c683aae5247a748"
+          },
+          "Version": "2.0.3",
+          "Licenses": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "ID": "org.glassfish.jaxb:jaxb-core:4.0.9",
+          "Name": "org.glassfish.jaxb:jaxb-core",
+          "Identifier": {
+            "PURL": "pkg:maven/org.glassfish.jaxb/jaxb-core@4.0.9",
+            "UID": "585534c6a910d657",
+            "BOMRef": "pkg:maven/org.glassfish.jaxb/jaxb-core@4.0.9?package-id=527009b692af1cc3"
+          },
+          "Version": "4.0.9",
+          "Licenses": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "ID": "org.glassfish.jaxb:jaxb-runtime:4.0.9",
+          "Name": "org.glassfish.jaxb:jaxb-runtime",
+          "Identifier": {
+            "PURL": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9",
+            "UID": "75691f7faa4b082f",
+            "BOMRef": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9?package-id=2e07b81920fd4320"
+          },
+          "Version": "4.0.9",
+          "Licenses": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "ID": "org.glassfish.jaxb:txw2:4.0.9",
+          "Name": "org.glassfish.jaxb:txw2",
+          "Identifier": {
+            "PURL": "pkg:maven/org.glassfish.jaxb/txw2@4.0.9",
+            "UID": "a012079491705ae7",
+            "BOMRef": "pkg:maven/org.glassfish.jaxb/txw2@4.0.9?package-id=9599cd53d9589f0e"
+          },
+          "Version": "4.0.9",
+          "Licenses": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "ID": "org.hdrhistogram:HdrHistogram:2.2.2",
+          "Name": "org.hdrhistogram:HdrHistogram",
+          "Identifier": {
+            "PURL": "pkg:maven/org.hdrhistogram/HdrHistogram@2.2.2",
+            "UID": "df2aa18de3e90c3a",
+            "BOMRef": "pkg:maven/org.hdrhistogram/HdrHistogram@2.2.2?package-id=41724770710bb85e"
+          },
+          "Version": "2.2.2",
+          "Licenses": [
+            "BSD-2-Clause",
+            "http://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "ID": "org.hibernate.models:hibernate-models:1.1.2",
+          "Name": "org.hibernate.models:hibernate-models",
+          "Identifier": {
+            "PURL": "pkg:maven/org.hibernate.models/hibernate-models@1.1.2",
+            "UID": "332fdf81a58922e3",
+            "BOMRef": "pkg:maven/org.hibernate.models/hibernate-models@1.1.2?package-id=380a3f1fdf8c0fa8"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.hibernate.validator:hibernate-validator:9.1.6.Final",
+          "Name": "org.hibernate.validator:hibernate-validator",
+          "Identifier": {
+            "PURL": "pkg:maven/org.hibernate.validator/hibernate-validator@9.1.6.Final",
+            "UID": "9cebeaf20bbe5281",
+            "BOMRef": "pkg:maven/org.hibernate.validator/hibernate-validator@9.1.6.Final?package-id=f803a0185f1a0d9a"
+          },
+          "Version": "9.1.6.Final",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.hibernate:hibernate-core:7.4.18.Final",
+          "Name": "org.hibernate:hibernate-core",
+          "Identifier": {
+            "PURL": "pkg:maven/org.hibernate/hibernate-core@7.4.18.Final",
+            "UID": "65a7ddf492451d1b",
+            "BOMRef": "pkg:maven/org.hibernate/hibernate-core@7.4.18.Final?package-id=b3039f5f5f788777"
+          },
+          "Version": "7.4.18.Final",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.jboss.logging:jboss-logging:3.6.3.Final",
+          "Name": "org.jboss.logging:jboss-logging",
+          "Identifier": {
+            "PURL": "pkg:maven/org.jboss.logging/jboss-logging@3.6.3.Final",
+            "UID": "a0f198ae0da1cea0",
+            "BOMRef": "pkg:maven/org.jboss.logging/jboss-logging@3.6.3.Final?package-id=6b4e024e4d3b45e4"
+          },
+          "Version": "3.6.3.Final",
+          "Licenses": [
+            "https://repository.jboss.org/licenses/apache-2.0.txt"
+          ]
+        },
+        {
+          "ID": "org.jspecify.jspecify:jspecify:1.0.1",
+          "Name": "org.jspecify.jspecify:jspecify",
+          "Identifier": {
+            "PURL": "pkg:maven/org.jspecify.jspecify/jspecify@1.0.1",
+            "UID": "a1bb66feafb6b5e3",
+            "BOMRef": "pkg:maven/org.jspecify.jspecify/jspecify@1.0.1?package-id=cedae626667efd78"
+          },
+          "Version": "1.0.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.slf4j:jul-to-slf4j:2.0.20",
+          "Name": "org.slf4j:jul-to-slf4j",
+          "Identifier": {
+            "PURL": "pkg:maven/org.slf4j/jul-to-slf4j@2.0.20",
+            "UID": "16f3ef51a883c159",
+            "BOMRef": "pkg:maven/org.slf4j/jul-to-slf4j@2.0.20?package-id=f3b69a5cf0f831ab"
+          },
+          "Version": "2.0.20",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "org.slf4j:slf4j-api:2.0.20",
+          "Name": "org.slf4j:slf4j-api",
+          "Identifier": {
+            "PURL": "pkg:maven/org.slf4j/slf4j-api@2.0.20",
+            "UID": "f254f6c9dc8c17ae",
+            "BOMRef": "pkg:maven/org.slf4j/slf4j-api@2.0.20?package-id=ab987973da8f7e86"
+          },
+          "Version": "2.0.20",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "org.springframework.boot.loader.launch.JarLauncher:app:1.0.0",
+          "Name": "org.springframework.boot.loader.launch.JarLauncher:app",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot.loader.launch.JarLauncher/app@1.0.0",
+            "UID": "f437b23227f637a9",
+            "BOMRef": "pkg:maven/org.springframework.boot.loader.launch.JarLauncher/app@1.0.0?package-id=cb6dda617ff16990"
+          },
+          "Version": "1.0.0",
+          "DependsOn": [
+            "ch.qos.logback:logback-classic:1.6.8",
+            "ch.qos.logback:logback-core:1.6.8",
+            "com.fasterxml.jackson.core:jackson-annotations:2.21",
+            "com.fasterxml:classmate:1.8.0",
+            "com.h2database:h2:2.5.252",
+            "com.sun.istack:istack-commons-runtime:4.1.2",
+            "com.zaxxer:HikariCP:7.1.0",
+            "commons-logging:commons-logging:1.4.0",
+            "io.micrometer:micrometer-commons:1.18.1",
+            "io.micrometer:micrometer-core:1.18.1",
+            "io.micrometer:micrometer-jakarta9:1.18.1",
+            "io.micrometer:micrometer-observation:1.18.1",
+            "jakarta.activation:jakarta.activation-api:2.1.4",
+            "jakarta.annotation:jakarta.annotation-api:3.0.0",
+            "jakarta.inject:jakarta.inject-api:2.0.1",
+            "jakarta.persistence:jakarta.persistence-api:3.2.0",
+            "jakarta.transaction:jakarta.transaction-api:2.0.1",
+            "jakarta.validation:jakarta.validation-api:3.1.1",
+            "jakarta.xml.bind:jakarta.xml.bind-api:4.0.5",
+            "ma.enset:secure-tasks-api:1.0.0",
+            "net.bytebuddy:byte-buddy:1.18.17",
+            "org.antlr:antlr4-runtime:4.13.2",
+            "org.apache.logging.log4j:log4j-api:2.26.1",
+            "org.apache.logging.log4j:log4j-to-slf4j:2.26.1",
+            "org.apache.tomcat.embed:tomcat-embed-core:11.0.30",
+            "org.apache.tomcat.embed:tomcat-embed-el:11.0.30",
+            "org.apache.tomcat.embed:tomcat-embed-websocket:11.0.30",
+            "org.aspectj.weaver:aspectjweaver:1.9.27",
+            "org.eclipse.angus:angus-activation:2.0.3",
+            "org.glassfish.jaxb:jaxb-core:4.0.9",
+            "org.glassfish.jaxb:jaxb-runtime:4.0.9",
+            "org.glassfish.jaxb:txw2:4.0.9",
+            "org.hdrhistogram:HdrHistogram:2.2.2",
+            "org.hibernate.models:hibernate-models:1.1.2",
+            "org.hibernate.validator:hibernate-validator:9.1.6.Final",
+            "org.hibernate:hibernate-core:7.4.18.Final",
+            "org.jboss.logging:jboss-logging:3.6.3.Final",
+            "org.jspecify.jspecify:jspecify:1.0.1",
+            "org.slf4j:jul-to-slf4j:2.0.20",
+            "org.slf4j:slf4j-api:2.0.20",
+            "org.springframework.boot:spring-boot-actuator-autoconfigure:4.2.1",
+            "org.springframework.boot:spring-boot-actuator:4.2.1",
+            "org.springframework.boot:spring-boot-autoconfigure:4.2.1",
+            "org.springframework.boot:spring-boot:4.2.1",
+            "org.springframework.data:spring-data-commons:4.2.1",
+            "org.springframework.data:spring-data-jpa:4.2.1",
+            "org.springframework:spring-aop:7.1.1",
+            "org.springframework:spring-aspects:7.1.1",
+            "org.springframework:spring-beans:7.1.1",
+            "org.springframework:spring-context:7.1.1",
+            "org.springframework:spring-core:7.1.1",
+            "org.springframework:spring-expression:7.1.1",
+            "org.springframework:spring-jdbc:7.1.1",
+            "org.springframework:spring-orm:7.1.1",
+            "org.springframework:spring-tx:7.1.1",
+            "org.springframework:spring-web:7.1.1",
+            "org.springframework:spring-webmvc:7.1.1",
+            "org.yaml:snakeyaml:2.7",
+            "spring-boot-data-commons:spring-boot-data-commons:4.2.1",
+            "spring-boot-data-jpa:spring-boot-data-jpa:4.2.1",
+            "spring-boot-health:spring-boot-health:4.2.1",
+            "spring-boot-hibernate:spring-boot-hibernate:4.2.1",
+            "spring-boot-http-converter:spring-boot-http-converter:4.2.1",
+            "spring-boot-jackson:spring-boot-jackson:4.2.1",
+            "spring-boot-jarmode-tools:spring-boot-jarmode-tools:4.2.1",
+            "spring-boot-jdbc:spring-boot-jdbc:4.2.1",
+            "spring-boot-jpa:spring-boot-jpa:4.2.1",
+            "spring-boot-micrometer-metrics:spring-boot-micrometer-metrics:4.2.1",
+            "spring-boot-micrometer-observation:spring-boot-micrometer-observation:4.2.1",
+            "spring-boot-persistence:spring-boot-persistence:4.2.1",
+            "spring-boot-servlet:spring-boot-servlet:4.2.1",
+            "spring-boot-sql:spring-boot-sql:4.2.1",
+            "spring-boot-tomcat:spring-boot-tomcat:4.2.1",
+            "spring-boot-transaction:spring-boot-transaction:4.2.1",
+            "spring-boot-validation:spring-boot-validation:4.2.1",
+            "spring-boot-web-server:spring-boot-web-server:4.2.1",
+            "spring-boot-webmvc:spring-boot-webmvc:4.2.1",
+            "tools.jackson.core:jackson-core:3.1.9",
+            "tools.jackson.core:jackson-databind:3.1.9"
+          ]
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot:4.2.1",
+          "Name": "org.springframework.boot:spring-boot",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot@4.2.1",
+            "UID": "4e768c94e52c3742",
+            "BOMRef": "pkg:maven/org.springframework.boot/spring-boot@4.2.1?package-id=4af82ca325a8ec3d"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-actuator:4.2.1",
+          "Name": "org.springframework.boot:spring-boot-actuator",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-actuator@4.2.1",
+            "UID": "ad86d093115110a3",
+            "BOMRef": "pkg:maven/org.springframework.boot/spring-boot-actuator@4.2.1?package-id=954791cd55ab2908"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-actuator-autoconfigure:4.2.1",
+          "Name": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@4.2.1",
+            "UID": "169b244a4c96bf2c",
+            "BOMRef": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@4.2.1?package-id=2cd11ab57b07112b"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-autoconfigure:4.2.1",
+          "Name": "org.springframework.boot:spring-boot-autoconfigure",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.2.1",
+            "UID": "2fd25db74c653d3f",
+            "BOMRef": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.2.1?package-id=2b06ac5adb45a2cc"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "org.springframework.data:spring-data-commons:4.2.1",
+          "Name": "org.springframework.data:spring-data-commons",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.data/spring-data-commons@4.2.1",
+            "UID": "6daa13938f1b81c",
+            "BOMRef": "pkg:maven/org.springframework.data/spring-data-commons@4.2.1?package-id=12f00f76df42c55d"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework.data:spring-data-jpa:4.2.1",
+          "Name": "org.springframework.data:spring-data-jpa",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.data/spring-data-jpa@4.2.1",
+            "UID": "ea303b3b7c262229",
+            "BOMRef": "pkg:maven/org.springframework.data/spring-data-jpa@4.2.1?package-id=8e26321942cca6d7"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-aop:7.1.1",
+          "Name": "org.springframework:spring-aop",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-aop@7.1.1",
+            "UID": "6f8e08706d4aa8df",
+            "BOMRef": "pkg:maven/org.springframework/spring-aop@7.1.1?package-id=3c7600ac624771ec"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-aspects:7.1.1",
+          "Name": "org.springframework:spring-aspects",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-aspects@7.1.1",
+            "UID": "d9e3a6c415b938eb",
+            "BOMRef": "pkg:maven/org.springframework/spring-aspects@7.1.1?package-id=8dca80b137d53771"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-beans:7.1.1",
+          "Name": "org.springframework:spring-beans",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-beans@7.1.1",
+            "UID": "8ad4f7d96202015b",
+            "BOMRef": "pkg:maven/org.springframework/spring-beans@7.1.1?package-id=7d4e85e3d91b1d9b"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-context:7.1.1",
+          "Name": "org.springframework:spring-context",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-context@7.1.1",
+            "UID": "4190912b656bd92d",
+            "BOMRef": "pkg:maven/org.springframework/spring-context@7.1.1?package-id=4ba38e7dc3b71b10"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-core:7.1.1",
+          "Name": "org.springframework:spring-core",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-core@7.1.1",
+            "UID": "c612805e9c199b6a",
+            "BOMRef": "pkg:maven/org.springframework/spring-core@7.1.1?package-id=534e42a4ffabcef5"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-expression:7.1.1",
+          "Name": "org.springframework:spring-expression",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-expression@7.1.1",
+            "UID": "1dbc29567a5d804f",
+            "BOMRef": "pkg:maven/org.springframework/spring-expression@7.1.1?package-id=48879e73c50445df"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-jdbc:7.1.1",
+          "Name": "org.springframework:spring-jdbc",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-jdbc@7.1.1",
+            "UID": "5064cf602ccb5fa1",
+            "BOMRef": "pkg:maven/org.springframework/spring-jdbc@7.1.1?package-id=7fe6d6883ab25b6b"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-orm:7.1.1",
+          "Name": "org.springframework:spring-orm",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-orm@7.1.1",
+            "UID": "dd953689472f87",
+            "BOMRef": "pkg:maven/org.springframework/spring-orm@7.1.1?package-id=77d4b7ab7af60dfb"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-tx:7.1.1",
+          "Name": "org.springframework:spring-tx",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-tx@7.1.1",
+            "UID": "8591cd38b8c42fc5",
+            "BOMRef": "pkg:maven/org.springframework/spring-tx@7.1.1?package-id=f7922ccbaa0bd065"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-web:7.1.1",
+          "Name": "org.springframework:spring-web",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-web@7.1.1",
+            "UID": "52e42221d909bc31",
+            "BOMRef": "pkg:maven/org.springframework/spring-web@7.1.1?package-id=90c212a34901a8ad"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.springframework:spring-webmvc:7.1.1",
+          "Name": "org.springframework:spring-webmvc",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework/spring-webmvc@7.1.1",
+            "UID": "1fe8560e5a573d18",
+            "BOMRef": "pkg:maven/org.springframework/spring-webmvc@7.1.1?package-id=85b964be9babedfa"
+          },
+          "Version": "7.1.1",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "org.yaml:snakeyaml:2.7",
+          "Name": "org.yaml:snakeyaml",
+          "Identifier": {
+            "PURL": "pkg:maven/org.yaml/snakeyaml@2.7",
+            "UID": "acc56dfea5ef4fc4",
+            "BOMRef": "pkg:maven/org.yaml/snakeyaml@2.7?package-id=97cd2f03f5a3fece"
+          },
+          "Version": "2.7",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "spring-boot-data-commons:spring-boot-data-commons:4.2.1",
+          "Name": "spring-boot-data-commons:spring-boot-data-commons",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-data-commons/spring-boot-data-commons@4.2.1",
+            "UID": "710d25688f85e7a",
+            "BOMRef": "pkg:maven/spring-boot-data-commons/spring-boot-data-commons@4.2.1?package-id=5d037ba6e95d4073"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-data-jpa:spring-boot-data-jpa:4.2.1",
+          "Name": "spring-boot-data-jpa:spring-boot-data-jpa",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-data-jpa/spring-boot-data-jpa@4.2.1",
+            "UID": "b195eada323cfab6",
+            "BOMRef": "pkg:maven/spring-boot-data-jpa/spring-boot-data-jpa@4.2.1?package-id=bbc126d31e14423f"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-health:spring-boot-health:4.2.1",
+          "Name": "spring-boot-health:spring-boot-health",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-health/spring-boot-health@4.2.1",
+            "UID": "e14d1293d0f74a83",
+            "BOMRef": "pkg:maven/spring-boot-health/spring-boot-health@4.2.1?package-id=779bd938a0671ef6"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-hibernate:spring-boot-hibernate:4.2.1",
+          "Name": "spring-boot-hibernate:spring-boot-hibernate",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-hibernate/spring-boot-hibernate@4.2.1",
+            "UID": "3c5c64f22eb15609",
+            "BOMRef": "pkg:maven/spring-boot-hibernate/spring-boot-hibernate@4.2.1?package-id=0f75cc0385fbfebf"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-http-converter:spring-boot-http-converter:4.2.1",
+          "Name": "spring-boot-http-converter:spring-boot-http-converter",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-http-converter/spring-boot-http-converter@4.2.1",
+            "UID": "2eb8f2346b30747",
+            "BOMRef": "pkg:maven/spring-boot-http-converter/spring-boot-http-converter@4.2.1?package-id=43dfc42671395dea"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-jackson:spring-boot-jackson:4.2.1",
+          "Name": "spring-boot-jackson:spring-boot-jackson",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-jackson/spring-boot-jackson@4.2.1",
+            "UID": "a1a8c7095da1fc6f",
+            "BOMRef": "pkg:maven/spring-boot-jackson/spring-boot-jackson@4.2.1?package-id=804b61f546093d99"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-jarmode-tools:spring-boot-jarmode-tools:4.2.1",
+          "Name": "spring-boot-jarmode-tools:spring-boot-jarmode-tools",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-jarmode-tools/spring-boot-jarmode-tools@4.2.1",
+            "UID": "5078751840aa16ae",
+            "BOMRef": "pkg:maven/spring-boot-jarmode-tools/spring-boot-jarmode-tools@4.2.1?package-id=314e2ad26c11d011"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-jdbc:spring-boot-jdbc:4.2.1",
+          "Name": "spring-boot-jdbc:spring-boot-jdbc",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-jdbc/spring-boot-jdbc@4.2.1",
+            "UID": "b0b3a949938c4db1",
+            "BOMRef": "pkg:maven/spring-boot-jdbc/spring-boot-jdbc@4.2.1?package-id=7f2e684812284fc1"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-jpa:spring-boot-jpa:4.2.1",
+          "Name": "spring-boot-jpa:spring-boot-jpa",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-jpa/spring-boot-jpa@4.2.1",
+            "UID": "303fa7c61858db23",
+            "BOMRef": "pkg:maven/spring-boot-jpa/spring-boot-jpa@4.2.1?package-id=1f2ab6ff23da7668"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-micrometer-metrics:spring-boot-micrometer-metrics:4.2.1",
+          "Name": "spring-boot-micrometer-metrics:spring-boot-micrometer-metrics",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-micrometer-metrics/spring-boot-micrometer-metrics@4.2.1",
+            "UID": "eeed655a3379e858",
+            "BOMRef": "pkg:maven/spring-boot-micrometer-metrics/spring-boot-micrometer-metrics@4.2.1?package-id=8ec1dab56ba15d6a"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-micrometer-observation:spring-boot-micrometer-observation:4.2.1",
+          "Name": "spring-boot-micrometer-observation:spring-boot-micrometer-observation",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-micrometer-observation/spring-boot-micrometer-observation@4.2.1",
+            "UID": "a7ceb5a858ee882e",
+            "BOMRef": "pkg:maven/spring-boot-micrometer-observation/spring-boot-micrometer-observation@4.2.1?package-id=21992f1403bf0203"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-persistence:spring-boot-persistence:4.2.1",
+          "Name": "spring-boot-persistence:spring-boot-persistence",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-persistence/spring-boot-persistence@4.2.1",
+            "UID": "a7bdde59b8240fab",
+            "BOMRef": "pkg:maven/spring-boot-persistence/spring-boot-persistence@4.2.1?package-id=90c98a34bab4ae18"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-servlet:spring-boot-servlet:4.2.1",
+          "Name": "spring-boot-servlet:spring-boot-servlet",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-servlet/spring-boot-servlet@4.2.1",
+            "UID": "3e59df13d8646599",
+            "BOMRef": "pkg:maven/spring-boot-servlet/spring-boot-servlet@4.2.1?package-id=5989f74283bcfa73"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-sql:spring-boot-sql:4.2.1",
+          "Name": "spring-boot-sql:spring-boot-sql",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-sql/spring-boot-sql@4.2.1",
+            "UID": "a33eca1bd9ff0822",
+            "BOMRef": "pkg:maven/spring-boot-sql/spring-boot-sql@4.2.1?package-id=2749d9f905f458f9"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-tomcat:spring-boot-tomcat:4.2.1",
+          "Name": "spring-boot-tomcat:spring-boot-tomcat",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-tomcat/spring-boot-tomcat@4.2.1",
+            "UID": "4d027bd83a0a4526",
+            "BOMRef": "pkg:maven/spring-boot-tomcat/spring-boot-tomcat@4.2.1?package-id=478fee27c7932524"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-transaction:spring-boot-transaction:4.2.1",
+          "Name": "spring-boot-transaction:spring-boot-transaction",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-transaction/spring-boot-transaction@4.2.1",
+            "UID": "4c844a048bd4d864",
+            "BOMRef": "pkg:maven/spring-boot-transaction/spring-boot-transaction@4.2.1?package-id=3ea115703d6ad0da"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-validation:spring-boot-validation:4.2.1",
+          "Name": "spring-boot-validation:spring-boot-validation",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-validation/spring-boot-validation@4.2.1",
+            "UID": "dcdf5aeba32e0f21",
+            "BOMRef": "pkg:maven/spring-boot-validation/spring-boot-validation@4.2.1?package-id=417afe2742b0efd9"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-web-server:spring-boot-web-server:4.2.1",
+          "Name": "spring-boot-web-server:spring-boot-web-server",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-web-server/spring-boot-web-server@4.2.1",
+            "UID": "d70bbe6c4169f74",
+            "BOMRef": "pkg:maven/spring-boot-web-server/spring-boot-web-server@4.2.1?package-id=5b4cfd3b14cb75ae"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spring-boot-webmvc:spring-boot-webmvc:4.2.1",
+          "Name": "spring-boot-webmvc:spring-boot-webmvc",
+          "Identifier": {
+            "PURL": "pkg:maven/spring-boot-webmvc/spring-boot-webmvc@4.2.1",
+            "UID": "b44dce648c18b815",
+            "BOMRef": "pkg:maven/spring-boot-webmvc/spring-boot-webmvc@4.2.1?package-id=318a4f1805ef6845"
+          },
+          "Version": "4.2.1",
+          "Licenses": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "MIT"
+          ]
+        },
+        {
+          "ID": "tools.jackson.core:jackson-core:3.1.9",
+          "Name": "tools.jackson.core:jackson-core",
+          "Identifier": {
+            "PURL": "pkg:maven/tools.jackson.core/jackson-core@3.1.9",
+            "UID": "7f78ebb021eab97b",
+            "BOMRef": "pkg:maven/tools.jackson.core/jackson-core@3.1.9?package-id=269e8e7018cd4e6e"
+          },
+          "Version": "3.1.9",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "tools.jackson.core:jackson-databind:3.1.9",
+          "Name": "tools.jackson.core:jackson-databind",
+          "Identifier": {
+            "PURL": "pkg:maven/tools.jackson.core/jackson-databind@3.1.9",
+            "UID": "99bcf738b36d4f30",
+            "BOMRef": "pkg:maven/tools.jackson.core/jackson-databind@3.1.9?package-id=7b261e700f5f6130"
+          },
+          "Version": "3.1.9",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        }
+      ]
+    }
+  ]
+}
