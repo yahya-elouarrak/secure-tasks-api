@@ -1,0 +1,255 @@
+name: CI DevSecOps
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      simulate_tampering:
+        description: "Laboratoire : modifier un octet du JAR avant G6 (la livraison doit etre refusee)"
+        type: boolean
+        default: false
+
+# Droits minimaux par defaut ; seuls les jobs attest, delivery et release en demandent d'autres.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tests:
+    name: G1 Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compiler, tester et construire le JAR
+        run: ./mvnw -B -ntp verify
+      - name: Empreinte du JAR
+        run: sha256sum target/secure-tasks-api.jar | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rapports de tests
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapports-tests
+          path: target/surefire-reports/
+          retention-days: 30
+      # Le JAR d'une branche de laboratoire peut etre vulnerable : il n'est jamais publie.
+      - name: Publier le JAR
+        if: ${{ !startsWith(github.head_ref, 'lab/') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: application-jar
+          path: target/secure-tasks-api.jar
+          if-no-files-found: error
+          retention-days: 30
+
+  secrets:
+    name: G2 Secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: scripts/ci_install.sh gitleaks
+      - name: Analyser l'historique de la reference courante
+        run: OUT=out scripts/scan.sh secrets | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapport-secrets
+          path: out/
+          retention-days: 30
+
+  sast:
+    name: G3 SAST
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Semgrep
+        run: OUT=out scripts/scan.sh sast | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapport-sast
+          path: out/
+          retention-days: 30
+
+  sca:
+    name: G4 SCA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: scripts/ci_install.sh trivy
+      - name: Construire le JAR a analyser
+        run: ./mvnw -B -ntp -q package -Dmaven.test.skip=true
+      - name: Trivy sur le pom.xml et sur le JAR
+        run: OUT=out scripts/scan.sh sca | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapport-sca
+          path: out/
+          retention-days: 30
+
+  image:
+    name: G4 Image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: scripts/ci_install.sh trivy syft
+      - name: Construire l'image
+        run: docker build -t secure-tasks-api:ci .
+      - name: Trivy sur l'image
+        run: OUT=out scripts/scan.sh image secure-tasks-api:ci | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Verifier l'API dans le conteneur durci
+        run: |
+          docker run -d --name api --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges -p 127.0.0.1:8080:8080 secure-tasks-api:ci
+          scripts/smoke.sh http://127.0.0.1:8080
+      - name: Generer les SBOM CycloneDX
+        run: |
+          ./mvnw -B -ntp -q generate-resources
+          OUT=sbom scripts/scan.sh sbom secure-tasks-api:ci | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapport-image
+          path: out/
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom-cyclonedx
+          path: sbom/
+          if-no-files-found: error
+          retention-days: 90
+
+  docker-config:
+    name: G5 Configuration Docker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/ci_install.sh trivy
+      - run: OUT=out scripts/scan.sh config | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapport-configuration-docker
+          path: out/
+          retention-days: 30
+
+  attest:
+    name: Attestation de provenance
+    needs: [tests, secrets, sast, sca, image, docker-config]
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write      # identite OIDC du workflow, pour le certificat Sigstore
+      attestations: write  # enregistrement de l'attestation
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: application-jar
+      - run: sha256sum secure-tasks-api.jar | tee secure-tasks-api.jar.sha256 >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: secure-tasks-api.jar
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: application-sha256
+          path: secure-tasks-api.jar.sha256
+          retention-days: 90
+
+  delivery:
+    name: G6 Provenance et livraison
+    needs: [attest]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/ci_install.sh gh
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: application-jar
+          path: livraison
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: application-sha256
+          path: livraison
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbom-cyclonedx
+          path: livraison
+      - name: "Laboratoire : alterer le JAR"
+        if: ${{ inputs.simulate_tampering }}
+        run: scripts/tamper.sh livraison/secure-tasks-api.jar livraison/secure-tasks-api.jar
+      - name: Verifier la provenance avant livraison
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/verify_provenance.sh livraison/secure-tasks-api.jar "$GITHUB_REPOSITORY" "$GITHUB_REF" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Livrer le paquet verifie
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: livraison
+          path: livraison/
+          retention-days: 90
+
+  release:
+    name: Publication de la version
+    needs: [delivery]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write  # creation de la release, uniquement sur un tag
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: livraison
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes "JAR atteste, empreinte SHA-256 et SBOM CycloneDX." ./*.jar ./*.sha256 ./*.json
