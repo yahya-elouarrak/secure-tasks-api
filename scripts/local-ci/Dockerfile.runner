@@ -4,5 +4,6 @@ FROM catthehacker/ubuntu@sha256:95b885da040e3b855ae90d548590c3d09d16d36f899f82fd
 RUN python3 -m venv /opt/semgrep && /opt/semgrep/bin/pip install --no-cache-dir semgrep==1.190.0 \
   && ln -s /opt/semgrep/bin/semgrep /usr/local/bin/semgrep
 # Compte non root, UID 1001 comme sur un runner GitHub. Le groupe 0 donne acces au socket Docker de Docker Desktop.
-RUN useradd --uid 1001 --gid 0 --create-home runner && install -d -o 1001 -g 0 /home/runner/.cache/trivy
+RUN useradd --uid 1001 --gid 0 --create-home runner
 USER runner
+RUN mkdir -p /home/runner/.cache/trivy
