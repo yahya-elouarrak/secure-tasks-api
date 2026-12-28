@@ -1,0 +1,13 @@
+# commande : git push origin docs/livrables:main
+# date     : 2026-12-28T13:01:12Z
+# commit   : 7f97f56ab566e799cf189bc764638c991ab45b1b
+# retour   : 1
+# ----------------------------------------
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/yahya-elouarrak/secure-tasks-api/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+To https://github.com/yahya-elouarrak/secure-tasks-api.git
+ ! [remote rejected] docs/livrables -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/yahya-elouarrak/secure-tasks-api.git'

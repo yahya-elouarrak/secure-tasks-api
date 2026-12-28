@@ -33,6 +33,8 @@ Le job `G2` reste bloqué sur `lab/secrets` après le retrait du secret, à caus
 6. **Correction.** Paramètre lié `:title` avec `setParameter`, et `@Valid`.
 7. **Nouveau test.** 0 résultat bloquant. L'injection renvoie une liste vide et le titre vide est refusé (HTTP 400).
 
+L'attaque se rejoue avec `scripts/exploit.sh` sur l'application de la branche.
+
 Preuves : `S01_sast_avant.log`, `S01_sast_exploitation_locale.log`, `S01_sast_apres.log`, `S01_sast_exploitation_apres.log`, `reports/sast/`.
 
 ## S02 : secret dans le code
