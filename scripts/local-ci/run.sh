@@ -19,7 +19,7 @@ sed -i -E 's|actions/upload-artifact@[0-9a-f]{40}.*|actions/upload-artifact@ea16
 printf '{"pull_request":{"head":{"ref":"%s"},"base":{"ref":"main"}}}' "$head" > "$work/event.json"
 echo "Reference testee : $ref ($(git rev-parse --short "$sha")), fusionnee dans main $(git rev-parse --short origin/publish 2>/dev/null || git rev-parse --short HEAD)"
 "${ACT:-$HOME/.local/devsecops/act/act.exe}" pull_request -e "$work/event.json" -W .github/workflows/ci.yml ${job:+-j "$job"} \
-  -P ubuntu-24.04=secure-tasks-runner:local --pull=false --rm --concurrent-jobs 3 --no-cache-server --artifact-server-path "$art" 2>&1 \
+  -P ubuntu-24.04=secure-tasks-runner:local --pull=false --rm --concurrent-jobs "${ACT_JOBS:-1}" --no-cache-server ${ACT_TRIVY_VOLUME:+--container-options "-v $ACT_TRIVY_VOLUME:/root/.cache/trivy"} --artifact-server-path "$art" 2>&1 \
   | grep -vE '🐳|☁|level=info|git clone|^\s*$' | sed -E 's/\x1b\[[0-9;]*m//g; s/[0-9]{1,3}(\.[0-9]{1,3}){3}:34567/<ip-locale>/g'
 rc=${PIPESTATUS[0]}
 echo "Code de retour du pipeline : $rc ($([ "$rc" = 0 ] && echo 'tous les gates ont reussi' || echo 'pipeline bloque'))"; exit "$rc"
