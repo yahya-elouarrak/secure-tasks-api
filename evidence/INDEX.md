@@ -24,6 +24,7 @@ Chaque journal de `evidence/logs/` commence par la commande, la date UTC, le com
 | `S06_cosign_local.log` | 11, 13 | premier essai : original accepté, copie modifiée refusée |
 | `S06_provenance.log` | 11, 13 | JAR du pipeline accepté, copie modifiée et mauvais commit refusés |
 | `CI_main_complet.log` | 3, 12, 13 | pipeline complet réussi sur `main`, exécuté en local avec `act` |
+| `P3_protection_main.log` | 3 | un push direct sur `main` est refusé par GitHub |
 | `CI_S01_*.log` à `CI_S05_*.log` | 12, 13 | job du workflow bloqué avec le défaut, réussi après correction |
 
 Rapports bruts : `reports/<domaine>/before` (défaut), `after` (corrigé) et `initial` (première campagne sur `main`).

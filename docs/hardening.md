@@ -38,4 +38,20 @@ Un délai de 7 jours laisse le temps de repérer une version compromise. Dès le
 
 ## Limite de l'approbation obligatoire
 
-GitHub interdit d'approuver sa propre PR. Avec un seul compte actif sur le dépôt, exiger une approbation bloquerait toute fusion. La règle prévue impose donc une PR et la réussite des gates, sans approbation. Dans une équipe réelle, il faudrait au moins une approbation par une autre personne et la revue des CODEOWNERS.
+GitHub interdit d'approuver sa propre PR. Avec un seul compte actif sur le dépôt, exiger une approbation bloquerait toute fusion. Dans une équipe réelle, il faudrait au moins une approbation par une autre personne et la revue des CODEOWNERS.
+
+## Protection de `main`
+
+Règle GitHub « Protection de main », active depuis le 28/12/2026 :
+
+| Protection | État |
+|---|---|
+| Pull request obligatoire avant fusion | active, sans approbation requise |
+| Conversations résolues avant fusion | active |
+| Force push | interdit |
+| Suppression de la branche | interdite |
+| Réussite des gates G1 à G5 obligatoire | **non activée** |
+
+La dernière protection est la plus importante, mais aucun job ne démarre sur GitHub : l'exiger rendrait toute fusion impossible. Elle devra être ajoutée dès que le compte pourra lancer des jobs. En attendant, les gates sont vérifiés en local avant la fusion avec `scripts/local-ci/run.sh`.
+
+Preuves : `P3_ruleset.png`, et `P3_protection_main.log`, où un push direct sur `main` est refusé.
