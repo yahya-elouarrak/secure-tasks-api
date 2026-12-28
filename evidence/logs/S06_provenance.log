@@ -1,0 +1,25 @@
+# commande : bash scripts/demo_provenance.sh
+# date     : 2026-12-28T12:59:18Z
+# commit   : 4b69494d1a6602ce0bcc3b0c290fffc27569be2b
+# retour   : 0
+# ----------------------------------------
+--- 1. JAR construit par le pipeline
+SHA-256 du fichier : f809a55b66824a752df26766ed32c17d0ba885c32d88ed63dae989158378cb1c
+Sujet    : f809a55b66824a752df26766ed32c17d0ba885c32d88ed63dae989158378cb1c
+Depot    : https://github.com/yahya-elouarrak/secure-tasks-api
+Commit   : 4b69494d1a6602ce0bcc3b0c290fffc27569be2b
+Workflow : .github/workflows/ci.yml refs/heads/main
+Builder  : https://github.com/nektos/act (execution locale)
+G6 : OK (provenance verifiee)
+code 0
+--- 2. copie avec un octet modifie
+octet 28471351 : 0xce -> 0xcf
+SHA-256 du fichier : f3525c59bbd5b9bf4e3b9abd64b1b9ae76f294b9c4b1ffc84bfce62669dd5698
+Error: failed to verify signature: provided artifact digests do not match digests in statement
+G6 : BLOQUE (signature ou empreinte invalide, livraison refusee)
+code 1
+--- 3. JAR original, mais autre commit attendu
+SHA-256 du fichier : f809a55b66824a752df26766ed32c17d0ba885c32d88ed63dae989158378cb1c
+Commit   : 4b69494d1a6602ce0bcc3b0c290fffc27569be2b
+G6 : BLOQUE (origine inattendue, livraison refusee)
+code 1

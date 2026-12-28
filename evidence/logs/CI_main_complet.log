@@ -1,0 +1,614 @@
+# commande : bash scripts/local-ci/run.sh main publish
+# date     : 2026-12-28T12:58:53Z
+# commit   : 4b69494d1a6602ce0bcc3b0c290fffc27569be2b
+# retour   : 0
+# ----------------------------------------
+Reference testee : publish (4b69494), fusionnee dans main 4b69494
+[CI DevSecOps/G1 Tests               ] ⭐ Run Set up job
+[CI DevSecOps/G1 Tests               ] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G1 Tests               ]   ✅  Success - Set up job
+[CI DevSecOps/G1 Tests               ] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G1 Tests               ]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [2.0899237s]
+[CI DevSecOps/G1 Tests               ] ⭐ Run Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G1 Tests               ]   ❓  ::group::Installed distributions
+[CI DevSecOps/G1 Tests               ]   | Resolved Java 21.0.13+100000002.0.LTS from tool-cache
+[CI DevSecOps/G1 Tests               ]   | Setting Java 21.0.13+100000002.0.LTS as the default
+[CI DevSecOps/G1 Tests               ]   | 
+[CI DevSecOps/G1 Tests               ]   | Java configuration:
+[CI DevSecOps/G1 Tests               ]   |   Distribution: temurin
+[CI DevSecOps/G1 Tests               ]   |   Version: 21.0.13+100000002.0.LTS
+[CI DevSecOps/G1 Tests               ]   |   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G1 Tests               ]   | 
+[CI DevSecOps/G1 Tests               ]   ❓  ::endgroup::
+[CI DevSecOps/G1 Tests               ]   | Creating settings.xml with server-id: github
+[CI DevSecOps/G1 Tests               ]   | Creating toolchains.xml for JDK version 21 from temurin
+[CI DevSecOps/G1 Tests               ]   | Writing to /home/runner/.m2/settings.xml
+[CI DevSecOps/G1 Tests               ]   | Writing to /home/runner/.m2/toolchains.xml
+[CI DevSecOps/G1 Tests               ]   | Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+[CI DevSecOps/G1 Tests               ]   ✅  Success - Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [8.3980917s]
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-env:: MAVEN_ARGS=-ntp
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-env:: JAVA_HOME=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-env:: JAVA_HOME_21_X64=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-output:: distribution=Temurin-Hotspot
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-output:: path=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-output:: version=21.0.13+100000002.0.LTS
+[CI DevSecOps/G1 Tests               ]   ⚙  ::add-path:: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64/bin
+[CI DevSecOps/G1 Tests               ] ⭐ Run Main Compiler, tester et construire le JAR
+[CI DevSecOps/G1 Tests               ]   | [INFO] Scanning for projects...
+[CI DevSecOps/G1 Tests               ]   | [INFO] Loaded 25099 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] ---------------------< ma.enset:secure-tasks-api >----------------------
+[CI DevSecOps/G1 Tests               ]   | [INFO] Building secure-tasks-api 1.0.0
+[CI DevSecOps/G1 Tests               ]   | [INFO]   from pom.xml
+[CI DevSecOps/G1 Tests               ]   | [INFO] --------------------------------[ jar ]---------------------------------
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] --- cyclonedx:2.9.3:makeAggregateBom (default) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests               ]   | [INFO] Loaded 25099 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[CI DevSecOps/G1 Tests               ]   | [INFO] CycloneDX: Resolving Dependencies
+[CI DevSecOps/G1 Tests               ]   | [INFO] CycloneDX: Creating BOM version 1.6 with 88 component(s)
+[CI DevSecOps/G1 Tests               ]   | [INFO] CycloneDX: Writing and validating BOM (JSON): <dossier-temporaire>/actw/run-tYnyN3/repo/target/classes/META-INF/sbom/application.cdx.json
+[CI DevSecOps/G1 Tests               ]   | [WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[CI DevSecOps/G1 Tests               ]   | [WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[CI DevSecOps/G1 Tests               ]   | [INFO]            attaching as secure-tasks-api-1.0.0-cyclonedx.json
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] --- resources:3.5.0:resources (default-resources) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests               ]   | [INFO] Copying 1 resource from src/main/resources to target/classes
+[CI DevSecOps/G1 Tests               ]   | [INFO] Copying 0 resource from src/main/resources to target/classes
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] --- compiler:3.16.0:compile (default-compile) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests               ]   | [INFO] Recompiling the module because of changed source code.
+[CI DevSecOps/G1 Tests               ]   | [INFO] Compiling 10 source files with javac [debug parameters release 21] to target/classes
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] --- resources:3.5.0:testResources (default-testResources) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests               ]   | [INFO] skip non existing resourceDirectory <dossier-temporaire>/actw/run-tYnyN3/repo/src/test/resources
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests               ]   | [INFO] Recompiling the module because of changed dependency.
+[CI DevSecOps/G1 Tests               ]   | [INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] --- surefire:3.6.1:test (default-test) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests               ]   | [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] -------------------------------------------------------
+[CI DevSecOps/G1 Tests               ]   | [INFO]  T E S T S
+[CI DevSecOps/G1 Tests               ]   | [INFO] -------------------------------------------------------
+[CI DevSecOps/G1 Tests               ]   | [INFO] Running ma.enset.securetasks.TaskApiTest
+[CI DevSecOps/G1 Tests               ]   | 12:51:45.956 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ma.enset.securetasks.TaskApiTest]: TaskApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[CI DevSecOps/G1 Tests               ]   | 12:51:46.101 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ma.enset.securetasks.SecureTasksApiApplication for test class ma.enset.securetasks.TaskApiTest
+[CI DevSecOps/G1 Tests               ]   | 
+[CI DevSecOps/G1 Tests               ]   |   .   ____          _            __ _ _
+[CI DevSecOps/G1 Tests               ]   |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[CI DevSecOps/G1 Tests               ]   | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[CI DevSecOps/G1 Tests               ]   |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[CI DevSecOps/G1 Tests               ]   |   '  |____| .__|_| |_|_| |_\__, | / / / /
+[CI DevSecOps/G1 Tests               ]   |  =========|_|==============|___/=/_/_/_/
+[CI DevSecOps/G1 Tests               ]   | 
+[CI DevSecOps/G1 Tests               ]   |  :: Spring Boot ::                (v4.2.1)
+[CI DevSecOps/G1 Tests               ]   | 
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:46.866Z  INFO 257 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Starting TaskApiTest using Java 21.0.13.1 with PID 257 (started by runner in <dossier-temporaire>/actw/run-tYnyN3/repo)
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:46.868Z  INFO 257 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : No active profile set, falling back to 1 default profile: "default"
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:47.629Z  INFO 257 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:47.673Z  INFO 257 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 35 ms. Found 1 JPA repository interface.
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:48.206Z  INFO 257 --- [secure-tasks-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:48.247Z  INFO 257 --- [secure-tasks-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:48.740Z  INFO 257 --- [secure-tasks-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:48.779Z  INFO 257 --- [secure-tasks-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:49.067Z  INFO 257 --- [secure-tasks-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:tasks user=SA
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:49.074Z  INFO 257 --- [secure-tasks-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:49.177Z  INFO 257 --- [secure-tasks-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+[CI DevSecOps/G1 Tests               ]   | 	Database JDBC URL [jdbc:h2:mem:tasks]
+[CI DevSecOps/G1 Tests               ]   | 	Database driver: H2 JDBC Driver
+[CI DevSecOps/G1 Tests               ]   | 	Database dialect: H2Dialect
+[CI DevSecOps/G1 Tests               ]   | 	Database version: 2.5.252
+[CI DevSecOps/G1 Tests               ]   | 	Default catalog/schema: TASKS/PUBLIC
+[CI DevSecOps/G1 Tests               ]   | 	Autocommit mode: undefined/unknown
+[CI DevSecOps/G1 Tests               ]   | 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+[CI DevSecOps/G1 Tests               ]   | 	JDBC fetch size: 100
+[CI DevSecOps/G1 Tests               ]   | 	Pool: DataSourceConnectionProvider
+[CI DevSecOps/G1 Tests               ]   | 	Minimum pool size: undefined/unknown
+[CI DevSecOps/G1 Tests               ]   | 	Maximum pool size: undefined/unknown
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:50.331Z  INFO 257 --- [secure-tasks-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:50.394Z  INFO 257 --- [secure-tasks-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:50.498Z  INFO 257 --- [secure-tasks-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:52.156Z  INFO 257 --- [secure-tasks-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:52.157Z  INFO 257 --- [secure-tasks-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:52.183Z  INFO 257 --- [secure-tasks-api] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:52.233Z  INFO 257 --- [secure-tasks-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 73 ms
+[CI DevSecOps/G1 Tests               ]   | 2026-12-28T12:51:52.454Z  INFO 257 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Started TaskApiTest in 6.119 seconds (process running for 7.591)
+[CI DevSecOps/G1 Tests               ]   | Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+[CI DevSecOps/G1 Tests               ]   | WARNING: A Java agent has been loaded dynamically (/home/runner/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+[CI DevSecOps/G1 Tests               ]   | WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+[CI DevSecOps/G1 Tests               ]   | WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+[CI DevSecOps/G1 Tests               ]   | WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[CI DevSecOps/G1 Tests               ]   | OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[CI DevSecOps/G1 Tests               ]   | [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.054 s -- in ma.enset.securetasks.TaskApiTest
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] Results:
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] --- jar:3.5.1:jar (default-jar) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests               ]   | [INFO] Building jar: <dossier-temporaire>/actw/run-tYnyN3/repo/target/secure-tasks-api.jar
+[CI DevSecOps/G1 Tests               ]   | [INFO] 
+[CI DevSecOps/G1 Tests               ]   | [INFO] --- spring-boot:4.2.1:repackage (repackage) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests               ]   | [INFO] Replacing main artifact <dossier-temporaire>/actw/run-tYnyN3/repo/target/secure-tasks-api.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[CI DevSecOps/G1 Tests               ]   | [INFO] The original artifact has been renamed to <dossier-temporaire>/actw/run-tYnyN3/repo/target/secure-tasks-api.jar.original
+[CI DevSecOps/G1 Tests               ]   | [INFO] ------------------------------------------------------------------------
+[CI DevSecOps/G1 Tests               ]   | [INFO] BUILD SUCCESS
+[CI DevSecOps/G1 Tests               ]   | [INFO] ------------------------------------------------------------------------
+[CI DevSecOps/G1 Tests               ]   | [INFO] Total time:  57.058 s
+[CI DevSecOps/G1 Tests               ]   | [INFO] Finished at: 2026-12-28T12:52:03Z
+[CI DevSecOps/G1 Tests               ]   | [INFO] ------------------------------------------------------------------------
+[CI DevSecOps/G1 Tests               ]   ✅  Success - Main Compiler, tester et construire le JAR [1m7.4343728s]
+[CI DevSecOps/G1 Tests               ] ⭐ Run Main Empreinte du JAR
+[CI DevSecOps/G1 Tests               ]   | f809a55b66824a752df26766ed32c17d0ba885c32d88ed63dae989158378cb1c  target/secure-tasks-api.jar
+[CI DevSecOps/G1 Tests               ]   ✅  Success - Main Empreinte du JAR [267.3224ms]
+[CI DevSecOps/G1 Tests               ]   ⚙  Summary - f809a55b66824a752df26766ed32c17d0ba885c32d88ed63dae989158378cb1c  target/secure-tasks-api.jar
+[CI DevSecOps/G1 Tests               ] ⭐ Run Main Rapports de tests
+[CI DevSecOps/G1 Tests               ]   | (node:344) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G1 Tests               ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G1 Tests               ]   | With the provided path, there will be 2 files uploaded
+[CI DevSecOps/G1 Tests               ]   | Artifact name is valid!
+[CI DevSecOps/G1 Tests               ]   | Root directory input is valid!
+[CI DevSecOps/G1 Tests               ]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G1 Tests               ]   | (node:344) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G1 Tests               ]   | Uploaded bytes 5930
+[CI DevSecOps/G1 Tests               ]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G1 Tests               ]   | SHA256 digest of uploaded artifact zip is 54f255adacd1c813746fb1d6b3868583267d66b1f4ac594e0973da2d40591968
+[CI DevSecOps/G1 Tests               ]   | Finalizing artifact upload
+[CI DevSecOps/G1 Tests               ]   | Artifact rapports-tests.zip successfully finalized. Artifact ID 3296076148
+[CI DevSecOps/G1 Tests               ]   | Artifact rapports-tests has been successfully uploaded! Final size is 5930 bytes. Artifact ID is 3296076148
+[CI DevSecOps/G1 Tests               ]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/3296076148
+[CI DevSecOps/G1 Tests               ]   ✅  Success - Main Rapports de tests [3.3091922s]
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-output:: artifact-id=3296076148
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-output:: artifact-digest=54f255adacd1c813746fb1d6b3868583267d66b1f4ac594e0973da2d40591968
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/3296076148
+[CI DevSecOps/G1 Tests               ] ⭐ Run Main Publier le JAR
+[CI DevSecOps/G1 Tests               ]   | (node:367) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G1 Tests               ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G1 Tests               ]   | With the provided path, there will be 1 file uploaded
+[CI DevSecOps/G1 Tests               ]   | Artifact name is valid!
+[CI DevSecOps/G1 Tests               ]   | Root directory input is valid!
+[CI DevSecOps/G1 Tests               ]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G1 Tests               ]   | (node:367) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G1 Tests               ]   | Uploaded bytes 8388608
+[CI DevSecOps/G1 Tests               ]   | Uploaded bytes 16777216
+[CI DevSecOps/G1 Tests               ]   | Uploaded bytes 25165824
+[CI DevSecOps/G1 Tests               ]   | Uploaded bytes 33554432
+[CI DevSecOps/G1 Tests               ]   | Uploaded bytes 41943040
+[CI DevSecOps/G1 Tests               ]   | Uploaded bytes 50331648
+[CI DevSecOps/G1 Tests               ]   | Uploaded bytes 51221748
+[CI DevSecOps/G1 Tests               ]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G1 Tests               ]   | SHA256 digest of uploaded artifact zip is c92ed2621024e146e834534af5f6c34ac5a5b71e609b73a10606e203e58f3a2f
+[CI DevSecOps/G1 Tests               ]   | Finalizing artifact upload
+[CI DevSecOps/G1 Tests               ]   | Artifact application-jar.zip successfully finalized. Artifact ID 3136794597
+[CI DevSecOps/G1 Tests               ]   | Artifact application-jar has been successfully uploaded! Final size is 51221748 bytes. Artifact ID is 3136794597
+[CI DevSecOps/G1 Tests               ]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/3136794597
+[CI DevSecOps/G1 Tests               ]   ✅  Success - Main Publier le JAR [6.1342583s]
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-output:: artifact-id=3136794597
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-output:: artifact-digest=c92ed2621024e146e834534af5f6c34ac5a5b71e609b73a10606e203e58f3a2f
+[CI DevSecOps/G1 Tests               ]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/3136794597
+[CI DevSecOps/G1 Tests               ] ⭐ Run Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G1 Tests               ]   ✅  Success - Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [277.3859ms]
+[CI DevSecOps/G1 Tests               ] ⭐ Run Complete job
+[CI DevSecOps/G1 Tests               ] Cleaning up container for job G1 Tests
+[CI DevSecOps/G1 Tests               ]   ✅  Success - Complete job
+[CI DevSecOps/G1 Tests               ] 🏁  Job succeeded
+[CI DevSecOps/G2 Secrets             ] ⭐ Run Set up job
+[CI DevSecOps/G2 Secrets             ] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G2 Secrets             ]   ✅  Success - Set up job
+[CI DevSecOps/G2 Secrets             ] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G2 Secrets             ]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [1.1220592s]
+[CI DevSecOps/G2 Secrets             ] ⭐ Run Main bash scripts/ci_install.sh gitleaks
+[CI DevSecOps/G2 Secrets             ]   | /tmp/tmp.q88zp1cH0n/a.tgz: OK
+[CI DevSecOps/G2 Secrets             ]   ✅  Success - Main bash scripts/ci_install.sh gitleaks [4.5789898s]
+[CI DevSecOps/G2 Secrets             ]   ⚙  ::add-path:: /tmp/tools
+[CI DevSecOps/G2 Secrets             ] ⭐ Run Main Analyser l'historique de la reference courante
+[CI DevSecOps/G2 Secrets             ]   | 12:52PM INF Unknown SCM platform. Use --platform to include links in findings. host=
+[CI DevSecOps/G2 Secrets             ]   | 12:52PM INF 18 commits scanned.
+[CI DevSecOps/G2 Secrets             ]   | 12:52PM INF scanned ~12196833 bytes (12.20 MB) in 3.07s
+[CI DevSecOps/G2 Secrets             ]   | 12:52PM INF no leaks found
+[CI DevSecOps/G2 Secrets             ]   | G2 : OK
+[CI DevSecOps/G2 Secrets             ]   ✅  Success - Main Analyser l'historique de la reference courante [4.0436015s]
+[CI DevSecOps/G2 Secrets             ]   ⚙  Summary - G2 : OK
+[CI DevSecOps/G2 Secrets             ] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G2 Secrets             ]   | (node:97) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G2 Secrets             ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G2 Secrets             ]   | With the provided path, there will be 1 file uploaded
+[CI DevSecOps/G2 Secrets             ]   | Artifact name is valid!
+[CI DevSecOps/G2 Secrets             ]   | Root directory input is valid!
+[CI DevSecOps/G2 Secrets             ]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G2 Secrets             ]   | (node:97) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G2 Secrets             ]   | Uploaded bytes 145
+[CI DevSecOps/G2 Secrets             ]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G2 Secrets             ]   | SHA256 digest of uploaded artifact zip is e18bbdc352d23f1d728f3247e1692bb71f4b240cfc5ad294beaf750da5aefd6e
+[CI DevSecOps/G2 Secrets             ]   | Finalizing artifact upload
+[CI DevSecOps/G2 Secrets             ]   | Artifact rapport-secrets.zip successfully finalized. Artifact ID 2919551895
+[CI DevSecOps/G2 Secrets             ]   | Artifact rapport-secrets has been successfully uploaded! Final size is 145 bytes. Artifact ID is 2919551895
+[CI DevSecOps/G2 Secrets             ]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/2919551895
+[CI DevSecOps/G2 Secrets             ]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [3.5292976s]
+[CI DevSecOps/G2 Secrets             ]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/2919551895
+[CI DevSecOps/G2 Secrets             ]   ⚙  ::set-output:: artifact-id=2919551895
+[CI DevSecOps/G2 Secrets             ]   ⚙  ::set-output:: artifact-digest=e18bbdc352d23f1d728f3247e1692bb71f4b240cfc5ad294beaf750da5aefd6e
+[CI DevSecOps/G2 Secrets             ] ⭐ Run Complete job
+[CI DevSecOps/G2 Secrets             ] Cleaning up container for job G2 Secrets
+[CI DevSecOps/G2 Secrets             ]   ✅  Success - Complete job
+[CI DevSecOps/G2 Secrets             ] 🏁  Job succeeded
+[CI DevSecOps/G3 SAST                ] ⭐ Run Set up job
+[CI DevSecOps/G3 SAST                ] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G3 SAST                ]   ✅  Success - Set up job
+[CI DevSecOps/G3 SAST                ] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G3 SAST                ]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [1.1265632s]
+[CI DevSecOps/G3 SAST                ] ⭐ Run Main Semgrep
+[CI DevSecOps/G3 SAST                ]   | Fichiers analyses : 58
+[CI DevSecOps/G3 SAST                ]   | Resultats par gravite : {'WARNING': 1}
+[CI DevSecOps/G3 SAST                ]   | WARNING  scripts/fetch_tools.py:16 python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+[CI DevSecOps/G3 SAST                ]   | G3 : OK (0 resultat(s) bloquant(s))
+[CI DevSecOps/G3 SAST                ]   ✅  Success - Main Semgrep [11.2424436s]
+[CI DevSecOps/G3 SAST                ]   ⚙  Summary - Fichiers analyses : 58
+Resultats par gravite : {'WARNING': 1}
+WARNING  scripts/fetch_tools.py:16 python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+G3 : OK (0 resultat(s) bloquant(s))
+[CI DevSecOps/G3 SAST                ] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G3 SAST                ]   | (node:188) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G3 SAST                ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G3 SAST                ]   | With the provided path, there will be 2 files uploaded
+[CI DevSecOps/G3 SAST                ]   | Artifact name is valid!
+[CI DevSecOps/G3 SAST                ]   | Root directory input is valid!
+[CI DevSecOps/G3 SAST                ]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G3 SAST                ]   | (node:188) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G3 SAST                ]   | Uploaded bytes 138399
+[CI DevSecOps/G3 SAST                ]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G3 SAST                ]   | SHA256 digest of uploaded artifact zip is 2d530022250515417e4d6f9bc89c89efb6ba65de7d5a6dc4230dab3ba5595ab2
+[CI DevSecOps/G3 SAST                ]   | Finalizing artifact upload
+[CI DevSecOps/G3 SAST                ]   | Artifact rapport-sast.zip successfully finalized. Artifact ID 2536217501
+[CI DevSecOps/G3 SAST                ]   | Artifact rapport-sast has been successfully uploaded! Final size is 138399 bytes. Artifact ID is 2536217501
+[CI DevSecOps/G3 SAST                ]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/2536217501
+[CI DevSecOps/G3 SAST                ]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [3.1560292s]
+[CI DevSecOps/G3 SAST                ]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/2536217501
+[CI DevSecOps/G3 SAST                ]   ⚙  ::set-output:: artifact-id=2536217501
+[CI DevSecOps/G3 SAST                ]   ⚙  ::set-output:: artifact-digest=2d530022250515417e4d6f9bc89c89efb6ba65de7d5a6dc4230dab3ba5595ab2
+[CI DevSecOps/G3 SAST                ] ⭐ Run Complete job
+[CI DevSecOps/G3 SAST                ] Cleaning up container for job G3 SAST
+[CI DevSecOps/G3 SAST                ]   ✅  Success - Complete job
+[CI DevSecOps/G3 SAST                ] 🏁  Job succeeded
+[CI DevSecOps/G4 SCA                 ] ⭐ Run Set up job
+[CI DevSecOps/G4 SCA                 ] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G4 SCA                 ]   ✅  Success - Set up job
+[CI DevSecOps/G4 SCA                 ] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G4 SCA                 ]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [2.3403976s]
+[CI DevSecOps/G4 SCA                 ] ⭐ Run Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G4 SCA                 ]   ❓  ::group::Installed distributions
+[CI DevSecOps/G4 SCA                 ]   | Resolved Java 21.0.13+100000002.0.LTS from tool-cache
+[CI DevSecOps/G4 SCA                 ]   | Setting Java 21.0.13+100000002.0.LTS as the default
+[CI DevSecOps/G4 SCA                 ]   | 
+[CI DevSecOps/G4 SCA                 ]   | Java configuration:
+[CI DevSecOps/G4 SCA                 ]   |   Distribution: temurin
+[CI DevSecOps/G4 SCA                 ]   |   Version: 21.0.13+100000002.0.LTS
+[CI DevSecOps/G4 SCA                 ]   |   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 SCA                 ]   | 
+[CI DevSecOps/G4 SCA                 ]   ❓  ::endgroup::
+[CI DevSecOps/G4 SCA                 ]   | Creating settings.xml with server-id: github
+[CI DevSecOps/G4 SCA                 ]   | Creating toolchains.xml for JDK version 21 from temurin
+[CI DevSecOps/G4 SCA                 ]   | Writing to /home/runner/.m2/settings.xml
+[CI DevSecOps/G4 SCA                 ]   | Writing to /home/runner/.m2/toolchains.xml
+[CI DevSecOps/G4 SCA                 ]   | Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+[CI DevSecOps/G4 SCA                 ]   ✅  Success - Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [9.97117s]
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::set-env:: JAVA_HOME=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::set-env:: JAVA_HOME_21_X64=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::set-env:: MAVEN_ARGS=-ntp
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::set-output:: distribution=Temurin-Hotspot
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::set-output:: path=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::set-output:: version=21.0.13+100000002.0.LTS
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::add-path:: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64/bin
+[CI DevSecOps/G4 SCA                 ] ⭐ Run Main bash scripts/ci_install.sh trivy
+[CI DevSecOps/G4 SCA                 ]   | /tmp/tmp.zxchaNOy4s/a.tgz: OK
+[CI DevSecOps/G4 SCA                 ]   ✅  Success - Main bash scripts/ci_install.sh trivy [8.1427011s]
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::add-path:: /tmp/tools
+[CI DevSecOps/G4 SCA                 ] ⭐ Run Main Construire le JAR a analyser
+[CI DevSecOps/G4 SCA                 ]   ✅  Success - Main Construire le JAR a analyser [1m37.2512728s]
+[CI DevSecOps/G4 SCA                 ] ⭐ Run Main Trivy sur le pom.xml et sur le JAR
+[CI DevSecOps/G4 SCA                 ]   | CVE par gravite : aucune
+[CI DevSecOps/G4 SCA                 ]   | G4 : OK (0 resultat(s) bloquant(s))
+[CI DevSecOps/G4 SCA                 ]   ✅  Success - Main Trivy sur le pom.xml et sur le JAR [4.6252278s]
+[CI DevSecOps/G4 SCA                 ]   ⚙  Summary - CVE par gravite : aucune
+G4 : OK (0 resultat(s) bloquant(s))
+[CI DevSecOps/G4 SCA                 ] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G4 SCA                 ]   | (node:322) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G4 SCA                 ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G4 SCA                 ]   | With the provided path, there will be 2 files uploaded
+[CI DevSecOps/G4 SCA                 ]   | Artifact name is valid!
+[CI DevSecOps/G4 SCA                 ]   | Root directory input is valid!
+[CI DevSecOps/G4 SCA                 ]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G4 SCA                 ]   | (node:322) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G4 SCA                 ]   | Uploaded bytes 9349
+[CI DevSecOps/G4 SCA                 ]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G4 SCA                 ]   | SHA256 digest of uploaded artifact zip is dfbedd7ebf9266adfc457ed2a46862b25fedebf0430eb32ba625cff1beaba831
+[CI DevSecOps/G4 SCA                 ]   | Finalizing artifact upload
+[CI DevSecOps/G4 SCA                 ]   | Artifact rapport-sca.zip successfully finalized. Artifact ID 1466086239
+[CI DevSecOps/G4 SCA                 ]   | Artifact rapport-sca has been successfully uploaded! Final size is 9349 bytes. Artifact ID is 1466086239
+[CI DevSecOps/G4 SCA                 ]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/1466086239
+[CI DevSecOps/G4 SCA                 ]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [4.6801631s]
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::set-output:: artifact-id=1466086239
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::set-output:: artifact-digest=dfbedd7ebf9266adfc457ed2a46862b25fedebf0430eb32ba625cff1beaba831
+[CI DevSecOps/G4 SCA                 ]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/1466086239
+[CI DevSecOps/G4 SCA                 ] ⭐ Run Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G4 SCA                 ]   ✅  Success - Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [237.6648ms]
+[CI DevSecOps/G4 SCA                 ] ⭐ Run Complete job
+[CI DevSecOps/G4 SCA                 ] Cleaning up container for job G4 SCA
+[CI DevSecOps/G4 SCA                 ]   ✅  Success - Complete job
+[CI DevSecOps/G4 SCA                 ] 🏁  Job succeeded
+[CI DevSecOps/G4 Image               ] ⭐ Run Set up job
+[CI DevSecOps/G4 Image               ] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G4 Image               ]   ✅  Success - Set up job
+[CI DevSecOps/G4 Image               ] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G4 Image               ]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [2.2393175s]
+[CI DevSecOps/G4 Image               ] ⭐ Run Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G4 Image               ]   ❓  ::group::Installed distributions
+[CI DevSecOps/G4 Image               ]   | Resolved Java 21.0.13+100000002.0.LTS from tool-cache
+[CI DevSecOps/G4 Image               ]   | Setting Java 21.0.13+100000002.0.LTS as the default
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | Java configuration:
+[CI DevSecOps/G4 Image               ]   |   Distribution: temurin
+[CI DevSecOps/G4 Image               ]   |   Version: 21.0.13+100000002.0.LTS
+[CI DevSecOps/G4 Image               ]   |   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   ❓  ::endgroup::
+[CI DevSecOps/G4 Image               ]   | Creating settings.xml with server-id: github
+[CI DevSecOps/G4 Image               ]   | Creating toolchains.xml for JDK version 21 from temurin
+[CI DevSecOps/G4 Image               ]   | Writing to /home/runner/.m2/settings.xml
+[CI DevSecOps/G4 Image               ]   | Writing to /home/runner/.m2/toolchains.xml
+[CI DevSecOps/G4 Image               ]   | Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+[CI DevSecOps/G4 Image               ]   ✅  Success - Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [15.2949692s]
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-env:: JAVA_HOME=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-env:: JAVA_HOME_21_X64=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-env:: MAVEN_ARGS=-ntp
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-output:: version=21.0.13+100000002.0.LTS
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-output:: distribution=Temurin-Hotspot
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-output:: path=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 Image               ]   ⚙  ::add-path:: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64/bin
+[CI DevSecOps/G4 Image               ] ⭐ Run Main bash scripts/ci_install.sh trivy syft
+[CI DevSecOps/G4 Image               ]   | /tmp/tmp.2qeH0KrbVw/a.tgz: OK
+[CI DevSecOps/G4 Image               ]   | /tmp/tmp.cEMDSUJ1OL/a.tgz: OK
+[CI DevSecOps/G4 Image               ]   ✅  Success - Main bash scripts/ci_install.sh trivy syft [24.1265732s]
+[CI DevSecOps/G4 Image               ]   ⚙  ::add-path:: /tmp/tools
+[CI DevSecOps/G4 Image               ] ⭐ Run Main Construire l'image
+[CI DevSecOps/G4 Image               ]   | #0 building with "default" instance using docker driver
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #1 [internal] load build definition from Dockerfile
+[CI DevSecOps/G4 Image               ]   | #1 transferring dockerfile: 1.30kB 0.0s done
+[CI DevSecOps/G4 Image               ]   | #1 DONE 0.1s
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13.1_2-jdk-alpine-3.23@sha256:28122dc4b448e4ab15633fc8b7c10e52841015ffe4272fe70bc1a7404053a579
+[CI DevSecOps/G4 Image               ]   | #2 ...
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #3 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13.1_2-jre-alpine-3.23@sha256:ede6cb5d82663c549e1656c160d25c63c3607085ea5a78005af81a72e6f62d0e
+[CI DevSecOps/G4 Image               ]   | #3 DONE 2.2s
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13.1_2-jdk-alpine-3.23@sha256:28122dc4b448e4ab15633fc8b7c10e52841015ffe4272fe70bc1a7404053a579
+[CI DevSecOps/G4 Image               ]   | #2 DONE 2.2s
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #4 [internal] load .dockerignore
+[CI DevSecOps/G4 Image               ]   | #4 transferring context: 136B done
+[CI DevSecOps/G4 Image               ]   | #4 DONE 0.1s
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #5 [internal] load build context
+[CI DevSecOps/G4 Image               ]   | #5 DONE 0.0s
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #6 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.13.1_2-jre-alpine-3.23@sha256:ede6cb5d82663c549e1656c160d25c63c3607085ea5a78005af81a72e6f62d0e
+[CI DevSecOps/G4 Image               ]   | #6 resolve docker.io/library/eclipse-temurin:21.0.13.1_2-jre-alpine-3.23@sha256:ede6cb5d82663c549e1656c160d25c63c3607085ea5a78005af81a72e6f62d0e
+[CI DevSecOps/G4 Image               ]   | #6 resolve docker.io/library/eclipse-temurin:21.0.13.1_2-jre-alpine-3.23@sha256:ede6cb5d82663c549e1656c160d25c63c3607085ea5a78005af81a72e6f62d0e 0.1s done
+[CI DevSecOps/G4 Image               ]   | #6 DONE 0.1s
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #7 [build 1/6] FROM docker.io/library/eclipse-temurin:21.0.13.1_2-jdk-alpine-3.23@sha256:28122dc4b448e4ab15633fc8b7c10e52841015ffe4272fe70bc1a7404053a579
+[CI DevSecOps/G4 Image               ]   | #7 resolve docker.io/library/eclipse-temurin:21.0.13.1_2-jdk-alpine-3.23@sha256:28122dc4b448e4ab15633fc8b7c10e52841015ffe4272fe70bc1a7404053a579 0.1s done
+[CI DevSecOps/G4 Image               ]   | #7 DONE 0.1s
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #5 [internal] load build context
+[CI DevSecOps/G4 Image               ]   | #5 transferring context: 25.28kB 0.0s done
+[CI DevSecOps/G4 Image               ]   | #5 DONE 0.1s
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #8 [stage-1 2/4] RUN apk upgrade --no-cache   && addgroup -S -g 10001 app && adduser -S -D -H -u 10001 -G app app
+[CI DevSecOps/G4 Image               ]   | #8 CACHED
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #9 [build 5/6] COPY src/main/ src/main/
+[CI DevSecOps/G4 Image               ]   | #9 CACHED
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #10 [stage-1 3/4] WORKDIR /app
+[CI DevSecOps/G4 Image               ]   | #10 CACHED
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #11 [build 2/6] WORKDIR /src
+[CI DevSecOps/G4 Image               ]   | #11 CACHED
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #12 [build 3/6] COPY .mvn/ .mvn/
+[CI DevSecOps/G4 Image               ]   | #12 CACHED
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #13 [build 4/6] COPY mvnw pom.xml ./
+[CI DevSecOps/G4 Image               ]   | #13 CACHED
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #14 [build 6/6] RUN --mount=type=cache,target=/root/.m2 sh mvnw -B -ntp package -Dmaven.test.skip=true
+[CI DevSecOps/G4 Image               ]   | #14 CACHED
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #15 [stage-1 4/4] COPY --from=build --chown=root:root --chmod=0444 /src/target/secure-tasks-api.jar app.jar
+[CI DevSecOps/G4 Image               ]   | #15 CACHED
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | #16 exporting to image
+[CI DevSecOps/G4 Image               ]   | #16 exporting layers done
+[CI DevSecOps/G4 Image               ]   | #16 exporting manifest sha256:1ac1e99aa5b7e77e3b471738761eb62b371cc576ec798b392d11af55dde114ca done
+[CI DevSecOps/G4 Image               ]   | #16 exporting config sha256:c5e8431be50a9f51f8c50063330b67e2f1693c3ce7bcc8cf768640f97e42d4b0 done
+[CI DevSecOps/G4 Image               ]   | #16 exporting attestation manifest sha256:4c0100d3ad0f406d56a68fd9c4cdc9e3b3ea0889e5358a808b2e7eb09db55141
+[CI DevSecOps/G4 Image               ]   | #16 exporting attestation manifest sha256:4c0100d3ad0f406d56a68fd9c4cdc9e3b3ea0889e5358a808b2e7eb09db55141 0.1s done
+[CI DevSecOps/G4 Image               ]   | #16 exporting manifest list sha256:e926652861bb2e42aad73e8e30eb08f60a780b883141e2103fa1615ac1886553 0.0s done
+[CI DevSecOps/G4 Image               ]   | #16 naming to docker.io/library/secure-tasks-api:ci done
+[CI DevSecOps/G4 Image               ]   | #16 unpacking to docker.io/library/secure-tasks-api:ci 0.0s done
+[CI DevSecOps/G4 Image               ]   | #16 DONE 0.2s
+[CI DevSecOps/G4 Image               ]   ✅  Success - Main Construire l'image [4.9888356s]
+[CI DevSecOps/G4 Image               ] ⭐ Run Main Trivy sur l'image
+[CI DevSecOps/G4 Image               ]   | CVE par gravite : aucune
+[CI DevSecOps/G4 Image               ]   | G4 : OK (0 resultat(s) bloquant(s))
+[CI DevSecOps/G4 Image               ]   ✅  Success - Main Trivy sur l'image [16.8683549s]
+[CI DevSecOps/G4 Image               ]   ⚙  Summary - CVE par gravite : aucune
+G4 : OK (0 resultat(s) bloquant(s))
+[CI DevSecOps/G4 Image               ] ⭐ Run Main Verifier l'API dans le conteneur durci
+[CI DevSecOps/G4 Image               ]   | 2597c0b074698c1996fd14eaad742f255a56a8fe1e0ea4cd99cc53e55f6bef4e
+[CI DevSecOps/G4 Image               ]   | --- etat de sante
+[CI DevSecOps/G4 Image               ]   | {"groups":["liveness","readiness"],"status":"UP"}
+[CI DevSecOps/G4 Image               ]   | HTTP 200 (attendu 200)
+[CI DevSecOps/G4 Image               ]   | --- POST creation
+[CI DevSecOps/G4 Image               ]   | {"id":1,"title":"Rediger le rapport","description":"17 sections","status":"TODO"}
+[CI DevSecOps/G4 Image               ]   | HTTP 201 (attendu 201)
+[CI DevSecOps/G4 Image               ]   | --- GET liste
+[CI DevSecOps/G4 Image               ]   | [{"id":1,"title":"Rediger le rapport","description":"17 sections","status":"TODO"}]
+[CI DevSecOps/G4 Image               ]   | HTTP 200 (attendu 200)
+[CI DevSecOps/G4 Image               ]   | --- GET detail
+[CI DevSecOps/G4 Image               ]   | {"id":1,"title":"Rediger le rapport","description":"17 sections","status":"TODO"}
+[CI DevSecOps/G4 Image               ]   | HTTP 200 (attendu 200)
+[CI DevSecOps/G4 Image               ]   | --- PUT modification
+[CI DevSecOps/G4 Image               ]   | {"id":1,"title":"Rediger le rapport","description":"termine","status":"DONE"}
+[CI DevSecOps/G4 Image               ]   | HTTP 200 (attendu 200)
+[CI DevSecOps/G4 Image               ]   | --- POST titre vide
+[CI DevSecOps/G4 Image               ]   | {"detail":"Donnees invalides","status":400,"title":"Bad Request","errors":{"title":"must not be blank"}}
+[CI DevSecOps/G4 Image               ]   | HTTP 400 (attendu 400)
+[CI DevSecOps/G4 Image               ]   | --- GET recherche avec injection SQL (resultat attendu : liste vide)
+[CI DevSecOps/G4 Image               ]   | []
+[CI DevSecOps/G4 Image               ]   | HTTP 200 (attendu 200)
+[CI DevSecOps/G4 Image               ]   | --- DELETE suppression
+[CI DevSecOps/G4 Image               ]   | 
+[CI DevSecOps/G4 Image               ]   | HTTP 204 (attendu 204)
+[CI DevSecOps/G4 Image               ]   | --- GET apres suppression
+[CI DevSecOps/G4 Image               ]   | {"detail":"Tache introuvable : 1","status":404,"title":"Not Found"}
+[CI DevSecOps/G4 Image               ]   | HTTP 404 (attendu 404)
+[CI DevSecOps/G4 Image               ]   | RESULTAT : OK
+[CI DevSecOps/G4 Image               ]   ✅  Success - Main Verifier l'API dans le conteneur durci [22.1657937s]
+[CI DevSecOps/G4 Image               ] ⭐ Run Main Generer les SBOM CycloneDX
+[CI DevSecOps/G4 Image               ]   | == sbom-application.cdx.json : CycloneDX 1.6, 88 composants
+[CI DevSecOps/G4 Image               ]   |    types : {'pkg:maven': 88}
+[CI DevSecOps/G4 Image               ]   |    directes : 5, transitives : 83
+[CI DevSecOps/G4 Image               ]   |    - directe : h2 2.5.252
+[CI DevSecOps/G4 Image               ]   |    - directe : spring-boot-starter-actuator 4.2.1
+[CI DevSecOps/G4 Image               ]   |    - directe : spring-boot-starter-data-jpa 4.2.1
+[CI DevSecOps/G4 Image               ]   |    - directe : spring-boot-starter-validation 4.2.1
+[CI DevSecOps/G4 Image               ]   |    - directe : spring-boot-starter-webmvc 4.2.1
+[CI DevSecOps/G4 Image               ]   | == sbom-image.cdx.json : CycloneDX 1.7, 1377 composants
+[CI DevSecOps/G4 Image               ]   |    types : {'pkg:maven': 81, 'pkg:apk': 73, 'pkg:generic': 1, 'operating-system': 1, 'file': 1221}
+[CI DevSecOps/G4 Image               ]   |    pas de graphe exploitable depuis la racine : directes et transitives non distinguables ici
+[CI DevSecOps/G4 Image               ]   ✅  Success - Main Generer les SBOM CycloneDX [1m11.9568816s]
+[CI DevSecOps/G4 Image               ]   ⚙  Summary - == sbom-application.cdx.json : CycloneDX 1.6, 88 composants
+   types : {'pkg:maven': 88}
+   directes : 5, transitives : 83
+   - directe : h2 2.5.252
+   - directe : spring-boot-starter-actuator 4.2.1
+   - directe : spring-boot-starter-data-jpa 4.2.1
+   - directe : spring-boot-starter-validation 4.2.1
+   - directe : spring-boot-starter-webmvc 4.2.1
+== sbom-image.cdx.json : CycloneDX 1.7, 1377 composants
+   types : {'pkg:maven': 81, 'pkg:apk': 73, 'pkg:generic': 1, 'operating-system': 1, 'file': 1221}
+   pas de graphe exploitable depuis la racine : directes et transitives non distinguables ici
+[CI DevSecOps/G4 Image               ] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G4 Image               ]   | (node:474) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G4 Image               ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G4 Image               ]   | With the provided path, there will be 1 file uploaded
+[CI DevSecOps/G4 Image               ]   | Artifact name is valid!
+[CI DevSecOps/G4 Image               ]   | Root directory input is valid!
+[CI DevSecOps/G4 Image               ]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G4 Image               ]   | (node:474) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G4 Image               ]   | Uploaded bytes 24550
+[CI DevSecOps/G4 Image               ]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G4 Image               ]   | SHA256 digest of uploaded artifact zip is ef05fc3969b122ccccda486b6ddd09d965bf7ced29cae1680280644c291d2243
+[CI DevSecOps/G4 Image               ]   | Finalizing artifact upload
+[CI DevSecOps/G4 Image               ]   | Artifact rapport-image.zip successfully finalized. Artifact ID 257433131
+[CI DevSecOps/G4 Image               ]   | Artifact rapport-image has been successfully uploaded! Final size is 24550 bytes. Artifact ID is 257433131
+[CI DevSecOps/G4 Image               ]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/257433131
+[CI DevSecOps/G4 Image               ]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [8.3359556s]
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-output:: artifact-id=257433131
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-output:: artifact-digest=ef05fc3969b122ccccda486b6ddd09d965bf7ced29cae1680280644c291d2243
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/257433131
+[CI DevSecOps/G4 Image               ] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G4 Image               ]   | (node:497) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G4 Image               ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G4 Image               ]   | With the provided path, there will be 3 files uploaded
+[CI DevSecOps/G4 Image               ]   | Artifact name is valid!
+[CI DevSecOps/G4 Image               ]   | Root directory input is valid!
+[CI DevSecOps/G4 Image               ]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G4 Image               ]   | (node:497) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G4 Image               ]   | Uploaded bytes 183642
+[CI DevSecOps/G4 Image               ]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G4 Image               ]   | SHA256 digest of uploaded artifact zip is 2cb0fe79848703e359f70dbde2f0cb5890cdf9132ab551d044761512d4df8424
+[CI DevSecOps/G4 Image               ]   | Finalizing artifact upload
+[CI DevSecOps/G4 Image               ]   | Artifact sbom-cyclonedx.zip successfully finalized. Artifact ID 2859756832
+[CI DevSecOps/G4 Image               ]   | Artifact sbom-cyclonedx has been successfully uploaded! Final size is 183642 bytes. Artifact ID is 2859756832
+[CI DevSecOps/G4 Image               ]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/2859756832
+[CI DevSecOps/G4 Image               ]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [5.3305829s]
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-output:: artifact-id=2859756832
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-output:: artifact-digest=2cb0fe79848703e359f70dbde2f0cb5890cdf9132ab551d044761512d4df8424
+[CI DevSecOps/G4 Image               ]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/2859756832
+[CI DevSecOps/G4 Image               ] ⭐ Run Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G4 Image               ]   ✅  Success - Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [340.3714ms]
+[CI DevSecOps/G4 Image               ] ⭐ Run Complete job
+[CI DevSecOps/G4 Image               ] Cleaning up container for job G4 Image
+[CI DevSecOps/G4 Image               ]   ✅  Success - Complete job
+[CI DevSecOps/G4 Image               ] 🏁  Job succeeded
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Set up job
+[CI DevSecOps/G5 Configuration Docker] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Set up job
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [2.0466542s]
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Main bash scripts/ci_install.sh trivy
+[CI DevSecOps/G5 Configuration Docker]   | /tmp/tmp.9xhrVmHEFX/a.tgz: OK
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Main bash scripts/ci_install.sh trivy [15.8883711s]
+[CI DevSecOps/G5 Configuration Docker]   ⚙  ::add-path:: /tmp/tools
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Main OUT=out bash scripts/scan.sh config | tee -a "$GITHUB_STEP_SUMMARY"
+[CI DevSecOps/G5 Configuration Docker]   | 
+[CI DevSecOps/G5 Configuration Docker]   | Report Summary
+[CI DevSecOps/G5 Configuration Docker]   | 
+[CI DevSecOps/G5 Configuration Docker]   | ┌────────────────────────────────────┬────────────┬───────────────────┐
+[CI DevSecOps/G5 Configuration Docker]   | │               Target               │    Type    │ Misconfigurations │
+[CI DevSecOps/G5 Configuration Docker]   | ├────────────────────────────────────┼────────────┼───────────────────┤
+[CI DevSecOps/G5 Configuration Docker]   | │ Dockerfile                         │ dockerfile │         0         │
+[CI DevSecOps/G5 Configuration Docker]   | ├────────────────────────────────────┼────────────┼───────────────────┤
+[CI DevSecOps/G5 Configuration Docker]   | │ scripts/local-ci/Dockerfile.runner │ dockerfile │         0         │
+[CI DevSecOps/G5 Configuration Docker]   | └────────────────────────────────────┴────────────┴───────────────────┘
+[CI DevSecOps/G5 Configuration Docker]   | Legend:
+[CI DevSecOps/G5 Configuration Docker]   | - '-': Not scanned
+[CI DevSecOps/G5 Configuration Docker]   | - '0': Clean (no security findings detected)
+[CI DevSecOps/G5 Configuration Docker]   | 
+[CI DevSecOps/G5 Configuration Docker]   | G5 : OK
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Main OUT=out bash scripts/scan.sh config | tee -a "$GITHUB_STEP_SUMMARY" [4.9313342s]
+[CI DevSecOps/G5 Configuration Docker]   ⚙  Summary - 
+Report Summary
+┌────────────────────────────────────┬────────────┬───────────────────┐
+│               Target               │    Type    │ Misconfigurations │
+├────────────────────────────────────┼────────────┼───────────────────┤
+│ Dockerfile                         │ dockerfile │         0         │
+├────────────────────────────────────┼────────────┼───────────────────┤
+│ scripts/local-ci/Dockerfile.runner │ dockerfile │         0         │
+└────────────────────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+G5 : OK
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G5 Configuration Docker]   | (node:110) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G5 Configuration Docker]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G5 Configuration Docker]   | With the provided path, there will be 1 file uploaded
+[CI DevSecOps/G5 Configuration Docker]   | Artifact name is valid!
+[CI DevSecOps/G5 Configuration Docker]   | Root directory input is valid!
+[CI DevSecOps/G5 Configuration Docker]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G5 Configuration Docker]   | (node:110) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G5 Configuration Docker]   | Uploaded bytes 1053
+[CI DevSecOps/G5 Configuration Docker]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G5 Configuration Docker]   | SHA256 digest of uploaded artifact zip is 310e171fe7d9453353dd23bd34090b3334ba1e60128318e25413c9c41a06a620
+[CI DevSecOps/G5 Configuration Docker]   | Finalizing artifact upload
+[CI DevSecOps/G5 Configuration Docker]   | Artifact rapport-configuration-docker.zip successfully finalized. Artifact ID 212154787
+[CI DevSecOps/G5 Configuration Docker]   | Artifact rapport-configuration-docker has been successfully uploaded! Final size is 1053 bytes. Artifact ID is 212154787
+[CI DevSecOps/G5 Configuration Docker]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/212154787
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [5.5385916s]
+[CI DevSecOps/G5 Configuration Docker]   ⚙  ::set-output:: artifact-id=212154787
+[CI DevSecOps/G5 Configuration Docker]   ⚙  ::set-output:: artifact-digest=310e171fe7d9453353dd23bd34090b3334ba1e60128318e25413c9c41a06a620
+[CI DevSecOps/G5 Configuration Docker]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/212154787
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Complete job
+[CI DevSecOps/G5 Configuration Docker] Cleaning up container for job G5 Configuration Docker
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Complete job
+[CI DevSecOps/G5 Configuration Docker] 🏁  Job succeeded
+Code de retour du pipeline : 0 (tous les gates ont reussi)

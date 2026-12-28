@@ -1,0 +1,69 @@
+# commande : bash scripts/local-ci/run.sh S04_docker_apres lab/docker docker-config
+# date     : 2026-12-28T12:49:55Z
+# commit   : 01a7a16af884fe075585117f749a3e3b311cad96
+# retour   : 0
+# ----------------------------------------
+Reference testee : lab/docker (ffde5b6), fusionnee dans main 01a7a16
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Set up job
+[CI DevSecOps/G5 Configuration Docker] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Set up job
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [1.9911197s]
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Main bash scripts/ci_install.sh trivy
+[CI DevSecOps/G5 Configuration Docker]   | /tmp/tmp.8s3We4kIMP/a.tgz: OK
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Main bash scripts/ci_install.sh trivy [8.7432079s]
+[CI DevSecOps/G5 Configuration Docker]   ⚙  ::add-path:: /tmp/tools
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Main OUT=out bash scripts/scan.sh config | tee -a "$GITHUB_STEP_SUMMARY"
+[CI DevSecOps/G5 Configuration Docker]   | 
+[CI DevSecOps/G5 Configuration Docker]   | Report Summary
+[CI DevSecOps/G5 Configuration Docker]   | 
+[CI DevSecOps/G5 Configuration Docker]   | ┌────────────────────────────────────┬────────────┬───────────────────┐
+[CI DevSecOps/G5 Configuration Docker]   | │               Target               │    Type    │ Misconfigurations │
+[CI DevSecOps/G5 Configuration Docker]   | ├────────────────────────────────────┼────────────┼───────────────────┤
+[CI DevSecOps/G5 Configuration Docker]   | │ Dockerfile                         │ dockerfile │         0         │
+[CI DevSecOps/G5 Configuration Docker]   | ├────────────────────────────────────┼────────────┼───────────────────┤
+[CI DevSecOps/G5 Configuration Docker]   | │ scripts/local-ci/Dockerfile.runner │ dockerfile │         0         │
+[CI DevSecOps/G5 Configuration Docker]   | └────────────────────────────────────┴────────────┴───────────────────┘
+[CI DevSecOps/G5 Configuration Docker]   | Legend:
+[CI DevSecOps/G5 Configuration Docker]   | - '-': Not scanned
+[CI DevSecOps/G5 Configuration Docker]   | - '0': Clean (no security findings detected)
+[CI DevSecOps/G5 Configuration Docker]   | 
+[CI DevSecOps/G5 Configuration Docker]   | G5 : OK
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Main OUT=out bash scripts/scan.sh config | tee -a "$GITHUB_STEP_SUMMARY" [4.0843293s]
+[CI DevSecOps/G5 Configuration Docker]   ⚙  Summary - 
+Report Summary
+┌────────────────────────────────────┬────────────┬───────────────────┐
+│               Target               │    Type    │ Misconfigurations │
+├────────────────────────────────────┼────────────┼───────────────────┤
+│ Dockerfile                         │ dockerfile │         0         │
+├────────────────────────────────────┼────────────┼───────────────────┤
+│ scripts/local-ci/Dockerfile.runner │ dockerfile │         0         │
+└────────────────────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+G5 : OK
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G5 Configuration Docker]   | (node:109) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G5 Configuration Docker]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G5 Configuration Docker]   | With the provided path, there will be 1 file uploaded
+[CI DevSecOps/G5 Configuration Docker]   | Artifact name is valid!
+[CI DevSecOps/G5 Configuration Docker]   | Root directory input is valid!
+[CI DevSecOps/G5 Configuration Docker]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G5 Configuration Docker]   | (node:109) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G5 Configuration Docker]   | Uploaded bytes 1002
+[CI DevSecOps/G5 Configuration Docker]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G5 Configuration Docker]   | SHA256 digest of uploaded artifact zip is 46a1dc5aa76c5007acf68232a2fc558075b8742560ba4aff1f80852552efb982
+[CI DevSecOps/G5 Configuration Docker]   | Finalizing artifact upload
+[CI DevSecOps/G5 Configuration Docker]   | Artifact rapport-configuration-docker.zip successfully finalized. Artifact ID 212154787
+[CI DevSecOps/G5 Configuration Docker]   | Artifact rapport-configuration-docker has been successfully uploaded! Final size is 1002 bytes. Artifact ID is 212154787
+[CI DevSecOps/G5 Configuration Docker]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/212154787
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [4.2939615s]
+[CI DevSecOps/G5 Configuration Docker]   ⚙  ::set-output:: artifact-id=212154787
+[CI DevSecOps/G5 Configuration Docker]   ⚙  ::set-output:: artifact-digest=46a1dc5aa76c5007acf68232a2fc558075b8742560ba4aff1f80852552efb982
+[CI DevSecOps/G5 Configuration Docker]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/212154787
+[CI DevSecOps/G5 Configuration Docker] ⭐ Run Complete job
+[CI DevSecOps/G5 Configuration Docker] Cleaning up container for job G5 Configuration Docker
+[CI DevSecOps/G5 Configuration Docker]   ✅  Success - Complete job
+[CI DevSecOps/G5 Configuration Docker] 🏁  Job succeeded
+Code de retour du pipeline : 0 (tous les gates ont reussi)

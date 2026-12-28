@@ -14,7 +14,7 @@
 [INFO] --- cyclonedx:2.9.3:makeAggregateBom (default) @ secure-tasks-api ---
 [INFO] CycloneDX: Resolving Dependencies
 [INFO] CycloneDX: Creating BOM version 1.6 with 88 component(s)
-[INFO] CycloneDX: Writing and validating BOM (JSON): ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\classes\META-INF\sbom\application.cdx.json
+[INFO] CycloneDX: Writing and validating BOM (JSON): <dossier-temporaire>\wt\tests\target\classes\META-INF\sbom\application.cdx.json
 [WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
 [WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
 [INFO]            attaching as secure-tasks-api-1.0.0-cyclonedx.json
@@ -28,7 +28,7 @@
 [INFO] Compiling 10 source files with javac [debug parameters release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ secure-tasks-api ---
-[INFO] skip non existing resourceDirectory ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\src\test\resources
+[INFO] skip non existing resourceDirectory <dossier-temporaire>\wt\tests\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ secure-tasks-api ---
 [INFO] Recompiling the module because of changed dependency.
@@ -53,7 +53,7 @@
 
  :: Spring Boot ::                (v4.2.1)
 
-2026-12-27T19:07:12.862Z  INFO 5528 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Starting TaskApiTest using Java 21.0.13.1 with PID 5528 (started by utilisateur in ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests)
+2026-12-27T19:07:12.862Z  INFO 5528 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Starting TaskApiTest using Java 21.0.13.1 with PID 5528 (started by utilisateur in <dossier-temporaire>\wt\tests)
 2026-12-27T19:07:12.864Z  INFO 5528 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : No active profile set, falling back to 1 default profile: "default"
 2026-12-27T19:07:13.721Z  INFO 5528 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
 2026-12-27T19:07:13.780Z  INFO 5528 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 43 ms. Found 1 JPA repository interface.
@@ -97,11 +97,11 @@ OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader clas
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.5.1:jar (default-jar) @ secure-tasks-api ---
-[INFO] Building jar: ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\secure-tasks-api.jar
+[INFO] Building jar: <dossier-temporaire>\wt\tests\target\secure-tasks-api.jar
 [INFO] 
 [INFO] --- spring-boot:4.2.1:repackage (repackage) @ secure-tasks-api ---
-[INFO] Replacing main artifact ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\secure-tasks-api.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
-[INFO] The original artifact has been renamed to ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\secure-tasks-api.jar.original
+[INFO] Replacing main artifact <dossier-temporaire>\wt\tests\target\secure-tasks-api.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <dossier-temporaire>\wt\tests\target\secure-tasks-api.jar.original
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------

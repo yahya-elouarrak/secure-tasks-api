@@ -1,0 +1,55 @@
+# commande : bash scripts/local-ci/run.sh S01_sast_avant lab/sast~1 sast
+# date     : 2026-12-28T12:42:31Z
+# commit   : 342bbfd686423e429bc0d890317463941a307ced
+# retour   : 1
+# ----------------------------------------
+Reference testee : lab/sast~1 (7167fbd), fusionnee dans main 342bbfd
+[CI DevSecOps/G3 SAST] ⭐ Run Set up job
+[CI DevSecOps/G3 SAST] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G3 SAST]   ✅  Success - Set up job
+[CI DevSecOps/G3 SAST] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G3 SAST]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [1.4773315s]
+[CI DevSecOps/G3 SAST] ⭐ Run Main Semgrep
+[CI DevSecOps/G3 SAST]   | Fichiers analyses : 59
+[CI DevSecOps/G3 SAST]   | Resultats par gravite : {'WARNING': 1, 'ERROR': 4}
+[CI DevSecOps/G3 SAST]   | WARNING  scripts/fetch_tools.py:16 python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+[CI DevSecOps/G3 SAST]   | ERROR    src/main/java/ma/enset/securetasks/LabSearchController.java:28 java.lang.security.audit.formatted-sql-string.formatted-sql-string
+[CI DevSecOps/G3 SAST]   | ERROR    src/main/java/ma/enset/securetasks/LabSearchController.java:28 semgrep.lab-sql-string-concatenation
+[CI DevSecOps/G3 SAST]   | ERROR    src/main/java/ma/enset/securetasks/LabSearchController.java:29 java.spring.security.injection.tainted-sql-string.tainted-sql-string
+[CI DevSecOps/G3 SAST]   | ERROR    src/main/java/ma/enset/securetasks/LabSearchController.java:33 semgrep.lab-request-body-without-valid
+[CI DevSecOps/G3 SAST]   | G3 : BLOQUE (4 resultat(s) bloquant(s))
+[CI DevSecOps/G3 SAST]   ❌  Failure - Main Semgrep [10.380654s]
+[CI DevSecOps/G3 SAST]   ⚙  Summary - Fichiers analyses : 59
+Resultats par gravite : {'WARNING': 1, 'ERROR': 4}
+WARNING  scripts/fetch_tools.py:16 python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+ERROR    src/main/java/ma/enset/securetasks/LabSearchController.java:28 java.lang.security.audit.formatted-sql-string.formatted-sql-string
+ERROR    src/main/java/ma/enset/securetasks/LabSearchController.java:28 semgrep.lab-sql-string-concatenation
+ERROR    src/main/java/ma/enset/securetasks/LabSearchController.java:29 java.spring.security.injection.tainted-sql-string.tainted-sql-string
+ERROR    src/main/java/ma/enset/securetasks/LabSearchController.java:33 semgrep.lab-request-body-without-valid
+G3 : BLOQUE (4 resultat(s) bloquant(s))
+[CI DevSecOps/G3 SAST] exitcode '1': failure
+[CI DevSecOps/G3 SAST] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G3 SAST]   | (node:171) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G3 SAST]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G3 SAST]   | With the provided path, there will be 2 files uploaded
+[CI DevSecOps/G3 SAST]   | Artifact name is valid!
+[CI DevSecOps/G3 SAST]   | Root directory input is valid!
+[CI DevSecOps/G3 SAST]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G3 SAST]   | (node:171) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G3 SAST]   | Uploaded bytes 140210
+[CI DevSecOps/G3 SAST]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G3 SAST]   | SHA256 digest of uploaded artifact zip is d57daa2c8e7cec5b583422ddb39775562ba47b84e6b521c466358bc434095ab1
+[CI DevSecOps/G3 SAST]   | Finalizing artifact upload
+[CI DevSecOps/G3 SAST]   | Artifact rapport-sast.zip successfully finalized. Artifact ID 2536217501
+[CI DevSecOps/G3 SAST]   | Artifact rapport-sast has been successfully uploaded! Final size is 140210 bytes. Artifact ID is 2536217501
+[CI DevSecOps/G3 SAST]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/2536217501
+[CI DevSecOps/G3 SAST]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [3.4624187s]
+[CI DevSecOps/G3 SAST]   ⚙  ::set-output:: artifact-id=2536217501
+[CI DevSecOps/G3 SAST]   ⚙  ::set-output:: artifact-digest=d57daa2c8e7cec5b583422ddb39775562ba47b84e6b521c466358bc434095ab1
+[CI DevSecOps/G3 SAST]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/2536217501
+[CI DevSecOps/G3 SAST] ⭐ Run Complete job
+[CI DevSecOps/G3 SAST] Cleaning up container for job G3 SAST
+[CI DevSecOps/G3 SAST]   ✅  Success - Complete job
+[CI DevSecOps/G3 SAST] 🏁  Job failed
+Error: Job 'G3 SAST' failed
+Code de retour du pipeline : 1 (pipeline bloque)

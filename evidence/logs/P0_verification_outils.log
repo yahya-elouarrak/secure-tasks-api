@@ -1,4 +1,4 @@
-# commande : bash scripts/verify_tools.sh ~/AppData/Local/Temp/claude/s/785984147279/scratchpad/dl
+# commande : bash scripts/verify_tools.sh <dossier-temporaire>/dl
 # date     : 2026-12-27T17:05:47Z
 # commit   : aucun (avant le premier commit)
 # retour   : 0

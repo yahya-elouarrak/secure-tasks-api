@@ -1,0 +1,81 @@
+# commande : bash scripts/local-ci/run.sh S03_sca_avant lab/sca~1 sca
+# date     : 2026-12-28T12:44:41Z
+# commit   : 342bbfd686423e429bc0d890317463941a307ced
+# retour   : 1
+# ----------------------------------------
+Reference testee : lab/sca~1 (dfc6b4c), fusionnee dans main 342bbfd
+[CI DevSecOps/G4 SCA] ⭐ Run Set up job
+[CI DevSecOps/G4 SCA] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G4 SCA]   ✅  Success - Set up job
+[CI DevSecOps/G4 SCA] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G4 SCA]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [1.2006312s]
+[CI DevSecOps/G4 SCA] ⭐ Run Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G4 SCA]   ❓  ::group::Installed distributions
+[CI DevSecOps/G4 SCA]   | Resolved Java 21.0.13+100000002.0.LTS from tool-cache
+[CI DevSecOps/G4 SCA]   | Setting Java 21.0.13+100000002.0.LTS as the default
+[CI DevSecOps/G4 SCA]   | 
+[CI DevSecOps/G4 SCA]   | Java configuration:
+[CI DevSecOps/G4 SCA]   |   Distribution: temurin
+[CI DevSecOps/G4 SCA]   |   Version: 21.0.13+100000002.0.LTS
+[CI DevSecOps/G4 SCA]   |   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 SCA]   | 
+[CI DevSecOps/G4 SCA]   ❓  ::endgroup::
+[CI DevSecOps/G4 SCA]   | Creating settings.xml with server-id: github
+[CI DevSecOps/G4 SCA]   | Creating toolchains.xml for JDK version 21 from temurin
+[CI DevSecOps/G4 SCA]   | Writing to /root/.m2/settings.xml
+[CI DevSecOps/G4 SCA]   | Writing to /root/.m2/toolchains.xml
+[CI DevSecOps/G4 SCA]   | Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+[CI DevSecOps/G4 SCA]   ✅  Success - Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [8.3603442s]
+[CI DevSecOps/G4 SCA]   ⚙  ::set-env:: JAVA_HOME=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 SCA]   ⚙  ::set-env:: JAVA_HOME_21_X64=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 SCA]   ⚙  ::set-env:: MAVEN_ARGS=-ntp
+[CI DevSecOps/G4 SCA]   ⚙  ::set-output:: distribution=Temurin-Hotspot
+[CI DevSecOps/G4 SCA]   ⚙  ::set-output:: path=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G4 SCA]   ⚙  ::set-output:: version=21.0.13+100000002.0.LTS
+[CI DevSecOps/G4 SCA]   ⚙  ::add-path:: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64/bin
+[CI DevSecOps/G4 SCA] ⭐ Run Main bash scripts/ci_install.sh trivy
+[CI DevSecOps/G4 SCA]   | /tmp/tmp.hHPAMY6IuM/a.tgz: OK
+[CI DevSecOps/G4 SCA]   ✅  Success - Main bash scripts/ci_install.sh trivy [10.5859438s]
+[CI DevSecOps/G4 SCA]   ⚙  ::add-path:: /tmp/tools
+[CI DevSecOps/G4 SCA] ⭐ Run Main Construire le JAR a analyser
+[CI DevSecOps/G4 SCA]   ✅  Success - Main Construire le JAR a analyser [1m0.2736424s]
+[CI DevSecOps/G4 SCA] ⭐ Run Main Trivy sur le pom.xml et sur le JAR
+[CI DevSecOps/G4 SCA]   | CVE par gravite : {'CRITICAL': 2, 'HIGH': 1, 'MEDIUM': 5}
+[CI DevSecOps/G4 SCA]   | BLOQUE  CRITICAL CVE-2021-44228       org.apache.logging.log4j:log4j-core 2.14.1 -> 2.15.0, 2.3.1, 2.12.2 CRITICAL avec correctif
+[CI DevSecOps/G4 SCA]   | BLOQUE  CRITICAL CVE-2021-45046       org.apache.logging.log4j:log4j-core 2.14.1 -> 2.16.0, 2.12.2, 2.3.1 CRITICAL avec correctif
+[CI DevSecOps/G4 SCA]   | visible HIGH     CVE-2021-45105       org.apache.logging.log4j:log4j-core 2.14.1 -> 2.12.3, 2.17.0, 2.3.1 
+[CI DevSecOps/G4 SCA]   | G4 : BLOQUE (2 resultat(s) bloquant(s))
+[CI DevSecOps/G4 SCA]   ❌  Failure - Main Trivy sur le pom.xml et sur le JAR [2.6947139s]
+[CI DevSecOps/G4 SCA]   ⚙  Summary - CVE par gravite : {'CRITICAL': 2, 'HIGH': 1, 'MEDIUM': 5}
+BLOQUE  CRITICAL CVE-2021-44228       org.apache.logging.log4j:log4j-core 2.14.1 -> 2.15.0, 2.3.1, 2.12.2 CRITICAL avec correctif
+BLOQUE  CRITICAL CVE-2021-45046       org.apache.logging.log4j:log4j-core 2.14.1 -> 2.16.0, 2.12.2, 2.3.1 CRITICAL avec correctif
+visible HIGH     CVE-2021-45105       org.apache.logging.log4j:log4j-core 2.14.1 -> 2.12.3, 2.17.0, 2.3.1 
+G4 : BLOQUE (2 resultat(s) bloquant(s))
+[CI DevSecOps/G4 SCA] exitcode '1': failure
+[CI DevSecOps/G4 SCA] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G4 SCA]   | (node:297) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G4 SCA]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G4 SCA]   | With the provided path, there will be 2 files uploaded
+[CI DevSecOps/G4 SCA]   | Artifact name is valid!
+[CI DevSecOps/G4 SCA]   | Root directory input is valid!
+[CI DevSecOps/G4 SCA]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G4 SCA]   | (node:297) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G4 SCA]   | Uploaded bytes 23957
+[CI DevSecOps/G4 SCA]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G4 SCA]   | SHA256 digest of uploaded artifact zip is e4e66e0c827074930c12018c8c8a0094fc0fe1887d23fab18222fb81855b08f9
+[CI DevSecOps/G4 SCA]   | Finalizing artifact upload
+[CI DevSecOps/G4 SCA]   | Artifact rapport-sca.zip successfully finalized. Artifact ID 1466086239
+[CI DevSecOps/G4 SCA]   | Artifact rapport-sca has been successfully uploaded! Final size is 23957 bytes. Artifact ID is 1466086239
+[CI DevSecOps/G4 SCA]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/1466086239
+[CI DevSecOps/G4 SCA]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [3.2631689s]
+[CI DevSecOps/G4 SCA]   ⚙  ::set-output:: artifact-id=1466086239
+[CI DevSecOps/G4 SCA]   ⚙  ::set-output:: artifact-digest=e4e66e0c827074930c12018c8c8a0094fc0fe1887d23fab18222fb81855b08f9
+[CI DevSecOps/G4 SCA]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/1466086239
+[CI DevSecOps/G4 SCA] ⭐ Run Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G4 SCA]   ✅  Success - Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [191.997ms]
+[CI DevSecOps/G4 SCA] ⭐ Run Complete job
+[CI DevSecOps/G4 SCA] Cleaning up container for job G4 SCA
+[CI DevSecOps/G4 SCA]   ✅  Success - Complete job
+[CI DevSecOps/G4 SCA] 🏁  Job failed
+Error: Job 'G4 SCA' failed
+Code de retour du pipeline : 1 (pipeline bloque)

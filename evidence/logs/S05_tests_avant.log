@@ -14,7 +14,7 @@
 [INFO] --- cyclonedx:2.9.3:makeAggregateBom (default) @ secure-tasks-api ---
 [INFO] CycloneDX: Resolving Dependencies
 [INFO] CycloneDX: Creating BOM version 1.6 with 88 component(s)
-[INFO] CycloneDX: Writing and validating BOM (JSON): ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\classes\META-INF\sbom\application.cdx.json
+[INFO] CycloneDX: Writing and validating BOM (JSON): <dossier-temporaire>\wt\tests\target\classes\META-INF\sbom\application.cdx.json
 [WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
 [WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
 [INFO]            attaching as secure-tasks-api-1.0.0-cyclonedx.json
@@ -28,7 +28,7 @@
 [INFO] Compiling 10 source files with javac [debug parameters release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ secure-tasks-api ---
-[INFO] skip non existing resourceDirectory ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\src\test\resources
+[INFO] skip non existing resourceDirectory <dossier-temporaire>\wt\tests\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ secure-tasks-api ---
 [INFO] Recompiling the module because of changed dependency.
@@ -53,7 +53,7 @@
 
  :: Spring Boot ::                (v4.2.1)
 
-2026-12-27T19:06:53.771Z  INFO 2992 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Starting TaskApiTest using Java 21.0.13.1 with PID 2992 (started by utilisateur in ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests)
+2026-12-27T19:06:53.771Z  INFO 2992 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Starting TaskApiTest using Java 21.0.13.1 with PID 2992 (started by utilisateur in <dossier-temporaire>\wt\tests)
 2026-12-27T19:06:53.774Z  INFO 2992 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : No active profile set, falling back to 1 default profile: "default"
 2026-12-27T19:06:54.655Z  INFO 2992 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
 2026-12-27T19:06:54.716Z  INFO 2992 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
@@ -197,7 +197,7 @@ java.lang.AssertionError: Status expected:<201> but was:<200>
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project secure-tasks-api: There are test failures.
 [ERROR] 
-[ERROR] See ~\AppData\Local\Temp\claude\s\785984147279\scratchpad\wt\tests\target\surefire-reports for the individual test results.
+[ERROR] See <dossier-temporaire>\wt\tests\target\surefire-reports for the individual test results.
 [ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
 [ERROR] -> [Help 1]
 [ERROR] 

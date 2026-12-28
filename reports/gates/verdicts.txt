@@ -1,0 +1,12 @@
+JOURNAL                     JOB                      PIPELINE  VERDICT
+CI_S01_sast_apres           G3 SAST                  reussi    G3 : OK (0 resultat(s) bloquant(s))
+CI_S01_sast_avant           G3 SAST                  bloque    G3 : BLOQUE (4 resultat(s) bloquant(s))
+CI_S02_secrets_apres        G2 Secrets               reussi    G2 : OK
+CI_S02_secrets_avant        G2 Secrets               bloque    G2 : BLOQUE
+CI_S02_secrets_historique   G2 Secrets               bloque    G2 : BLOQUE
+CI_S03_sca_apres            G4 SCA                   reussi    G4 : OK (0 resultat(s) bloquant(s))
+CI_S03_sca_avant            G4 SCA                   bloque    G4 : BLOQUE (2 resultat(s) bloquant(s))
+CI_S04_docker_apres         G5 Configuration Docker  reussi    G5 : OK
+CI_S04_docker_avant         G5 Configuration Docker  bloque    G5 : BLOQUE
+CI_S05_tests_apres          G1 Tests                 reussi    Tests run: 13, Failures: 0
+CI_S05_tests_avant          G1 Tests                 bloque    Tests run: 13, Failures: 2

@@ -1,4 +1,4 @@
-# commande : cat ~/AppData/Local/Temp/claude/s/785984147279/scratchpad/app.log
+# commande : cat <dossier-temporaire>/app.log
 # date     : 2026-12-27T18:52:13Z
 # commit   : 05c7f06b7abd2d7e0b050c96b77545cc9a773e20
 # retour   : 0

@@ -1,0 +1,45 @@
+# commande : bash scripts/local-ci/run.sh S01_sast_apres lab/sast sast
+# date     : 2026-12-28T12:42:54Z
+# commit   : 342bbfd686423e429bc0d890317463941a307ced
+# retour   : 0
+# ----------------------------------------
+Reference testee : lab/sast (24f514b), fusionnee dans main 342bbfd
+[CI DevSecOps/G3 SAST] ⭐ Run Set up job
+[CI DevSecOps/G3 SAST] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G3 SAST]   ✅  Success - Set up job
+[CI DevSecOps/G3 SAST] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G3 SAST]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [1.0537807s]
+[CI DevSecOps/G3 SAST] ⭐ Run Main Semgrep
+[CI DevSecOps/G3 SAST]   | Fichiers analyses : 59
+[CI DevSecOps/G3 SAST]   | Resultats par gravite : {'WARNING': 1}
+[CI DevSecOps/G3 SAST]   | WARNING  scripts/fetch_tools.py:16 python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+[CI DevSecOps/G3 SAST]   | G3 : OK (0 resultat(s) bloquant(s))
+[CI DevSecOps/G3 SAST]   ✅  Success - Main Semgrep [7.8296659s]
+[CI DevSecOps/G3 SAST]   ⚙  Summary - Fichiers analyses : 59
+Resultats par gravite : {'WARNING': 1}
+WARNING  scripts/fetch_tools.py:16 python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
+G3 : OK (0 resultat(s) bloquant(s))
+[CI DevSecOps/G3 SAST] ⭐ Run Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+[CI DevSecOps/G3 SAST]   | (node:171) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G3 SAST]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G3 SAST]   | With the provided path, there will be 2 files uploaded
+[CI DevSecOps/G3 SAST]   | Artifact name is valid!
+[CI DevSecOps/G3 SAST]   | Root directory input is valid!
+[CI DevSecOps/G3 SAST]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G3 SAST]   | (node:171) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G3 SAST]   | Uploaded bytes 138597
+[CI DevSecOps/G3 SAST]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G3 SAST]   | SHA256 digest of uploaded artifact zip is 1e31fc3629b992d46b885a36fecee0ed1a533437ccc29a0d1057554b52e740d1
+[CI DevSecOps/G3 SAST]   | Finalizing artifact upload
+[CI DevSecOps/G3 SAST]   | Artifact rapport-sast.zip successfully finalized. Artifact ID 2536217501
+[CI DevSecOps/G3 SAST]   | Artifact rapport-sast has been successfully uploaded! Final size is 138597 bytes. Artifact ID is 2536217501
+[CI DevSecOps/G3 SAST]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/2536217501
+[CI DevSecOps/G3 SAST]   ✅  Success - Main actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 [5.3096642s]
+[CI DevSecOps/G3 SAST]   ⚙  ::set-output:: artifact-id=2536217501
+[CI DevSecOps/G3 SAST]   ⚙  ::set-output:: artifact-digest=1e31fc3629b992d46b885a36fecee0ed1a533437ccc29a0d1057554b52e740d1
+[CI DevSecOps/G3 SAST]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/2536217501
+[CI DevSecOps/G3 SAST] ⭐ Run Complete job
+[CI DevSecOps/G3 SAST] Cleaning up container for job G3 SAST
+[CI DevSecOps/G3 SAST]   ✅  Success - Complete job
+[CI DevSecOps/G3 SAST] 🏁  Job succeeded
+Code de retour du pipeline : 0 (tous les gates ont reussi)

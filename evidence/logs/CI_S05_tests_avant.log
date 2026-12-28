@@ -1,0 +1,269 @@
+# commande : bash scripts/local-ci/run.sh S05_tests_avant lab/tests~1 tests
+# date     : 2026-12-28T12:38:42Z
+# commit   : 342bbfd686423e429bc0d890317463941a307ced
+# retour   : 1
+# ----------------------------------------
+Reference testee : lab/tests~1 (d7c92d1), fusionnee dans main 342bbfd
+[CI DevSecOps/G1 Tests] ⭐ Run Set up job
+[CI DevSecOps/G1 Tests] 🚀  Start image=secure-tasks-runner:local
+[CI DevSecOps/G1 Tests]   ✅  Success - Set up job
+[CI DevSecOps/G1 Tests] ⭐ Run Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+[CI DevSecOps/G1 Tests]   ✅  Success - Main actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 [907.4512ms]
+[CI DevSecOps/G1 Tests] ⭐ Run Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G1 Tests]   ❓  ::group::Installed distributions
+[CI DevSecOps/G1 Tests]   | Resolved Java 21.0.13+100000002.0.LTS from tool-cache
+[CI DevSecOps/G1 Tests]   | Setting Java 21.0.13+100000002.0.LTS as the default
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | Java configuration:
+[CI DevSecOps/G1 Tests]   |   Distribution: temurin
+[CI DevSecOps/G1 Tests]   |   Version: 21.0.13+100000002.0.LTS
+[CI DevSecOps/G1 Tests]   |   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   ❓  ::endgroup::
+[CI DevSecOps/G1 Tests]   | Creating settings.xml with server-id: github
+[CI DevSecOps/G1 Tests]   | Creating toolchains.xml for JDK version 21 from temurin
+[CI DevSecOps/G1 Tests]   | Writing to /root/.m2/settings.xml
+[CI DevSecOps/G1 Tests]   | Writing to /root/.m2/toolchains.xml
+[CI DevSecOps/G1 Tests]   | Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+[CI DevSecOps/G1 Tests]   ✅  Success - Main actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [10.0478348s]
+[CI DevSecOps/G1 Tests]   ⚙  ::set-env:: JAVA_HOME=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G1 Tests]   ⚙  ::set-env:: JAVA_HOME_21_X64=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G1 Tests]   ⚙  ::set-env:: MAVEN_ARGS=-ntp
+[CI DevSecOps/G1 Tests]   ⚙  ::set-output:: path=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64
+[CI DevSecOps/G1 Tests]   ⚙  ::set-output:: version=21.0.13+100000002.0.LTS
+[CI DevSecOps/G1 Tests]   ⚙  ::set-output:: distribution=Temurin-Hotspot
+[CI DevSecOps/G1 Tests]   ⚙  ::add-path:: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/x64/bin
+[CI DevSecOps/G1 Tests] ⭐ Run Main Compiler, tester et construire le JAR
+[CI DevSecOps/G1 Tests]   | [INFO] Scanning for projects...
+[CI DevSecOps/G1 Tests]   | [INFO] Loaded 25097 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] ---------------------< ma.enset:secure-tasks-api >----------------------
+[CI DevSecOps/G1 Tests]   | [INFO] Building secure-tasks-api 1.0.0
+[CI DevSecOps/G1 Tests]   | [INFO]   from pom.xml
+[CI DevSecOps/G1 Tests]   | [INFO] --------------------------------[ jar ]---------------------------------
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] --- cyclonedx:2.9.3:makeAggregateBom (default) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests]   | [INFO] Loaded 25097 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[CI DevSecOps/G1 Tests]   | [INFO] CycloneDX: Resolving Dependencies
+[CI DevSecOps/G1 Tests]   | [INFO] CycloneDX: Creating BOM version 1.6 with 88 component(s)
+[CI DevSecOps/G1 Tests]   | [INFO] CycloneDX: Writing and validating BOM (JSON): <dossier-temporaire>/actw/run-2yATep/repo/target/classes/META-INF/sbom/application.cdx.json
+[CI DevSecOps/G1 Tests]   | [WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[CI DevSecOps/G1 Tests]   | [WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[CI DevSecOps/G1 Tests]   | [INFO]            attaching as secure-tasks-api-1.0.0-cyclonedx.json
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] --- resources:3.5.0:resources (default-resources) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests]   | [INFO] Copying 1 resource from src/main/resources to target/classes
+[CI DevSecOps/G1 Tests]   | [INFO] Copying 0 resource from src/main/resources to target/classes
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] --- compiler:3.16.0:compile (default-compile) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests]   | [INFO] Recompiling the module because of changed source code.
+[CI DevSecOps/G1 Tests]   | [INFO] Compiling 10 source files with javac [debug parameters release 21] to target/classes
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] --- resources:3.5.0:testResources (default-testResources) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests]   | [INFO] skip non existing resourceDirectory <dossier-temporaire>/actw/run-2yATep/repo/src/test/resources
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests]   | [INFO] Recompiling the module because of changed dependency.
+[CI DevSecOps/G1 Tests]   | [INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] --- surefire:3.6.1:test (default-test) @ secure-tasks-api ---
+[CI DevSecOps/G1 Tests]   | [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] -------------------------------------------------------
+[CI DevSecOps/G1 Tests]   | [INFO]  T E S T S
+[CI DevSecOps/G1 Tests]   | [INFO] -------------------------------------------------------
+[CI DevSecOps/G1 Tests]   | [INFO] Running ma.enset.securetasks.TaskApiTest
+[CI DevSecOps/G1 Tests]   | 12:38:00.619 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ma.enset.securetasks.TaskApiTest]: TaskApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[CI DevSecOps/G1 Tests]   | 12:38:00.876 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ma.enset.securetasks.SecureTasksApiApplication for test class ma.enset.securetasks.TaskApiTest
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   |   .   ____          _            __ _ _
+[CI DevSecOps/G1 Tests]   |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[CI DevSecOps/G1 Tests]   | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[CI DevSecOps/G1 Tests]   |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[CI DevSecOps/G1 Tests]   |   '  |____| .__|_| |_|_| |_\__, | / / / /
+[CI DevSecOps/G1 Tests]   |  =========|_|==============|___/=/_/_/_/
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   |  :: Spring Boot ::                (v4.2.1)
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:01.611Z  INFO 233 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Starting TaskApiTest using Java 21.0.13.1 with PID 233 (started by root in <dossier-temporaire>/actw/run-2yATep/repo)
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:01.615Z  INFO 233 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : No active profile set, falling back to 1 default profile: "default"
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:03.207Z  INFO 233 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:03.378Z  INFO 233 --- [secure-tasks-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 146 ms. Found 1 JPA repository interface.
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:07.026Z  INFO 233 --- [secure-tasks-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:07.998Z  INFO 233 --- [secure-tasks-api] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:10.393Z  INFO 233 --- [secure-tasks-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:10.527Z  INFO 233 --- [secure-tasks-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:11.657Z  INFO 233 --- [secure-tasks-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:tasks user=SA
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:11.668Z  INFO 233 --- [secure-tasks-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:12.041Z  INFO 233 --- [secure-tasks-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+[CI DevSecOps/G1 Tests]   | 	Database JDBC URL [jdbc:h2:mem:tasks]
+[CI DevSecOps/G1 Tests]   | 	Database driver: H2 JDBC Driver
+[CI DevSecOps/G1 Tests]   | 	Database dialect: H2Dialect
+[CI DevSecOps/G1 Tests]   | 	Database version: 2.5.252
+[CI DevSecOps/G1 Tests]   | 	Default catalog/schema: TASKS/PUBLIC
+[CI DevSecOps/G1 Tests]   | 	Autocommit mode: undefined/unknown
+[CI DevSecOps/G1 Tests]   | 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+[CI DevSecOps/G1 Tests]   | 	JDBC fetch size: 100
+[CI DevSecOps/G1 Tests]   | 	Pool: DataSourceConnectionProvider
+[CI DevSecOps/G1 Tests]   | 	Minimum pool size: undefined/unknown
+[CI DevSecOps/G1 Tests]   | 	Maximum pool size: undefined/unknown
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:15.010Z  INFO 233 --- [secure-tasks-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:15.100Z  INFO 233 --- [secure-tasks-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:15.614Z  INFO 233 --- [secure-tasks-api] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:20.730Z  INFO 233 --- [secure-tasks-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:20.741Z  INFO 233 --- [secure-tasks-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:20.796Z  INFO 233 --- [secure-tasks-api] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:20.873Z  INFO 233 --- [secure-tasks-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 113 ms
+[CI DevSecOps/G1 Tests]   | 2026-12-28T12:38:21.233Z  INFO 233 --- [secure-tasks-api] [           main] ma.enset.securetasks.TaskApiTest         : Started TaskApiTest in 20.082 seconds (process running for 22.37)
+[CI DevSecOps/G1 Tests]   | Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+[CI DevSecOps/G1 Tests]   | OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[CI DevSecOps/G1 Tests]   | WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+[CI DevSecOps/G1 Tests]   | WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+[CI DevSecOps/G1 Tests]   | WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+[CI DevSecOps/G1 Tests]   | WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | MockHttpServletRequest:
+[CI DevSecOps/G1 Tests]   |       HTTP Method = POST
+[CI DevSecOps/G1 Tests]   |       Request URI = /api/tasks
+[CI DevSecOps/G1 Tests]   |        Parameters = {}
+[CI DevSecOps/G1 Tests]   |           Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"53"]
+[CI DevSecOps/G1 Tests]   |              Body = {"title":"Rapport","description":"d","status":"TODO"}
+[CI DevSecOps/G1 Tests]   |     Session Attrs = {}
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | Handler:
+[CI DevSecOps/G1 Tests]   |              Type = ma.enset.securetasks.TaskController
+[CI DevSecOps/G1 Tests]   |            Method = ma.enset.securetasks.TaskController#create(TaskRequest)
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | Async:
+[CI DevSecOps/G1 Tests]   |     Async started = false
+[CI DevSecOps/G1 Tests]   |      Async result = null
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | Resolved Exception:
+[CI DevSecOps/G1 Tests]   |              Type = null
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | ModelAndView:
+[CI DevSecOps/G1 Tests]   |         View name = null
+[CI DevSecOps/G1 Tests]   |              View = null
+[CI DevSecOps/G1 Tests]   |             Model = null
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | FlashMap:
+[CI DevSecOps/G1 Tests]   |        Attributes = null
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | MockHttpServletResponse:
+[CI DevSecOps/G1 Tests]   |            Status = 200
+[CI DevSecOps/G1 Tests]   |     Error message = null
+[CI DevSecOps/G1 Tests]   |           Headers = [Content-Type:"application/json"]
+[CI DevSecOps/G1 Tests]   |      Content type = application/json
+[CI DevSecOps/G1 Tests]   |              Body = {"id":4,"title":"Rapport","description":"d","status":"TODO"}
+[CI DevSecOps/G1 Tests]   |     Forwarded URL = null
+[CI DevSecOps/G1 Tests]   |    Redirected URL = null
+[CI DevSecOps/G1 Tests]   |           Cookies = []
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | MockHttpServletRequest:
+[CI DevSecOps/G1 Tests]   |       HTTP Method = POST
+[CI DevSecOps/G1 Tests]   |       Request URI = /api/tasks
+[CI DevSecOps/G1 Tests]   |        Parameters = {}
+[CI DevSecOps/G1 Tests]   |           Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"71"]
+[CI DevSecOps/G1 Tests]   |              Body = {"title":"x'); DROP TABLE tasks; --","description":"d","status":"TODO"}
+[CI DevSecOps/G1 Tests]   |     Session Attrs = {}
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | Handler:
+[CI DevSecOps/G1 Tests]   |              Type = ma.enset.securetasks.TaskController
+[CI DevSecOps/G1 Tests]   |            Method = ma.enset.securetasks.TaskController#create(TaskRequest)
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | Async:
+[CI DevSecOps/G1 Tests]   |     Async started = false
+[CI DevSecOps/G1 Tests]   |      Async result = null
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | Resolved Exception:
+[CI DevSecOps/G1 Tests]   |              Type = null
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | ModelAndView:
+[CI DevSecOps/G1 Tests]   |         View name = null
+[CI DevSecOps/G1 Tests]   |              View = null
+[CI DevSecOps/G1 Tests]   |             Model = null
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | FlashMap:
+[CI DevSecOps/G1 Tests]   |        Attributes = null
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | MockHttpServletResponse:
+[CI DevSecOps/G1 Tests]   |            Status = 200
+[CI DevSecOps/G1 Tests]   |     Error message = null
+[CI DevSecOps/G1 Tests]   |           Headers = [Content-Type:"application/json"]
+[CI DevSecOps/G1 Tests]   |      Content type = application/json
+[CI DevSecOps/G1 Tests]   |              Body = {"id":5,"title":"x'); DROP TABLE tasks; --","description":"d","status":"TODO"}
+[CI DevSecOps/G1 Tests]   |     Forwarded URL = null
+[CI DevSecOps/G1 Tests]   |    Redirected URL = null
+[CI DevSecOps/G1 Tests]   |           Cookies = []
+[CI DevSecOps/G1 Tests]   | [ERROR] Tests run: 13, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 27.64 s <<< FAILURE! -- in ma.enset.securetasks.TaskApiTest
+[CI DevSecOps/G1 Tests]   | [ERROR] ma.enset.securetasks.TaskApiTest.createReturns201WithLocation -- Time elapsed: 0.146 s <<< FAILURE!
+[CI DevSecOps/G1 Tests]   | java.lang.AssertionError: Status expected:<201> but was:<200>
+[CI DevSecOps/G1 Tests]   | 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+[CI DevSecOps/G1 Tests]   | 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+[CI DevSecOps/G1 Tests]   | 	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+[CI DevSecOps/G1 Tests]   | 	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+[CI DevSecOps/G1 Tests]   | 	at ma.enset.securetasks.TaskApiTest.createReturns201WithLocation(TaskApiTest.java:49)
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | [ERROR] ma.enset.securetasks.TaskApiTest.sqlInjectionInBodyIsStoredAsPlainText -- Time elapsed: 0.101 s <<< FAILURE!
+[CI DevSecOps/G1 Tests]   | java.lang.AssertionError: Status expected:<201> but was:<200>
+[CI DevSecOps/G1 Tests]   | 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:51)
+[CI DevSecOps/G1 Tests]   | 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:118)
+[CI DevSecOps/G1 Tests]   | 	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:589)
+[CI DevSecOps/G1 Tests]   | 	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:205)
+[CI DevSecOps/G1 Tests]   | 	at ma.enset.securetasks.TaskApiTest.sqlInjectionInBodyIsStoredAsPlainText(TaskApiTest.java:133)
+[CI DevSecOps/G1 Tests]   | 
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] Results:
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [ERROR] Failures: 
+[CI DevSecOps/G1 Tests]   | [ERROR]   TaskApiTest.createReturns201WithLocation:49 Status expected:<201> but was:<200>
+[CI DevSecOps/G1 Tests]   | [ERROR]   TaskApiTest.sqlInjectionInBodyIsStoredAsPlainText:133 Status expected:<201> but was:<200>
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [ERROR] Tests run: 13, Failures: 2, Errors: 0, Skipped: 0
+[CI DevSecOps/G1 Tests]   | [INFO] 
+[CI DevSecOps/G1 Tests]   | [INFO] ------------------------------------------------------------------------
+[CI DevSecOps/G1 Tests]   | [ERROR] BUILD FAILURE
+[CI DevSecOps/G1 Tests]   | [INFO] ------------------------------------------------------------------------
+[CI DevSecOps/G1 Tests]   | [INFO] Total time:  01:17 min
+[CI DevSecOps/G1 Tests]   | [INFO] Finished at: 2026-12-28T12:38:28Z
+[CI DevSecOps/G1 Tests]   | [INFO] ------------------------------------------------------------------------
+[CI DevSecOps/G1 Tests]   | [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project secure-tasks-api: There are test failures.
+[CI DevSecOps/G1 Tests]   | [ERROR] 
+[CI DevSecOps/G1 Tests]   | [ERROR] See <dossier-temporaire>/actw/run-2yATep/repo/target/surefire-reports for the individual test results.
+[CI DevSecOps/G1 Tests]   | [ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[CI DevSecOps/G1 Tests]   | [ERROR] -> [Help 1]
+[CI DevSecOps/G1 Tests]   | [ERROR] 
+[CI DevSecOps/G1 Tests]   | [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[CI DevSecOps/G1 Tests]   | [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[CI DevSecOps/G1 Tests]   | [ERROR] 
+[CI DevSecOps/G1 Tests]   | [ERROR] For more information about the errors and possible solutions, please read the following articles:
+[CI DevSecOps/G1 Tests]   | [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[CI DevSecOps/G1 Tests]   ❌  Failure - Main Compiler, tester et construire le JAR [1m30.3514955s]
+[CI DevSecOps/G1 Tests] exitcode '1': failure
+[CI DevSecOps/G1 Tests] ⭐ Run Main Rapports de tests
+[CI DevSecOps/G1 Tests]   | (node:321) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[CI DevSecOps/G1 Tests]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[CI DevSecOps/G1 Tests]   | With the provided path, there will be 2 files uploaded
+[CI DevSecOps/G1 Tests]   | Artifact name is valid!
+[CI DevSecOps/G1 Tests]   | Root directory input is valid!
+[CI DevSecOps/G1 Tests]   | Beginning upload of artifact content to blob storage
+[CI DevSecOps/G1 Tests]   | (node:321) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[CI DevSecOps/G1 Tests]   | Uploaded bytes 6835
+[CI DevSecOps/G1 Tests]   | Finished uploading artifact content to blob storage!
+[CI DevSecOps/G1 Tests]   | SHA256 digest of uploaded artifact zip is 56e16b347023b213a39407da1b8cc3d53ea154a9f2834a18a8e8ea735f8c9f66
+[CI DevSecOps/G1 Tests]   | Finalizing artifact upload
+[CI DevSecOps/G1 Tests]   | Artifact rapports-tests.zip successfully finalized. Artifact ID 3296076148
+[CI DevSecOps/G1 Tests]   | Artifact rapports-tests has been successfully uploaded! Final size is 6835 bytes. Artifact ID is 3296076148
+[CI DevSecOps/G1 Tests]   | Artifact download URL: https://github.com/C:/Users/actions/runs/1/artifacts/3296076148
+[CI DevSecOps/G1 Tests]   ✅  Success - Main Rapports de tests [9.8154513s]
+[CI DevSecOps/G1 Tests]   ⚙  ::set-output:: artifact-digest=56e16b347023b213a39407da1b8cc3d53ea154a9f2834a18a8e8ea735f8c9f66
+[CI DevSecOps/G1 Tests]   ⚙  ::set-output:: artifact-url=https://github.com/C:/Users/actions/runs/1/artifacts/3296076148
+[CI DevSecOps/G1 Tests]   ⚙  ::set-output:: artifact-id=3296076148
+[CI DevSecOps/G1 Tests] ⭐ Run Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+[CI DevSecOps/G1 Tests]   ✅  Success - Post actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 [617.0507ms]
+[CI DevSecOps/G1 Tests] ⭐ Run Complete job
+[CI DevSecOps/G1 Tests] Cleaning up container for job G1 Tests
+[CI DevSecOps/G1 Tests]   ✅  Success - Complete job
+[CI DevSecOps/G1 Tests] 🏁  Job failed
+Error: Job 'G1 Tests' failed
+Code de retour du pipeline : 1 (pipeline bloque)
