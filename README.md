@@ -6,6 +6,17 @@ API REST de gestion de tâches, volontairement minimale, qui sert de support au 
 
 Auteurs : Yahya EL OUARRAK et Oussama ESSADEKI.
 
+## Livrables
+
+| Livrable | Emplacement |
+|---|---|
+| Rapport technique, 17 sections | [docs/rapport/](docs/rapport) |
+| Diapositives et guide de soutenance | [docs/soutenance/](docs/soutenance), [docs/guide-soutenance.md](docs/guide-soutenance.md) |
+| Conformité au sujet, point par point | [docs/conformite.md](docs/conformite.md) |
+| Scénarios expérimentaux | [docs/scenarios.md](docs/scenarios.md) |
+| Rapports SAST, secrets, SCA, Docker, SBOM et provenance | [reports/](reports) |
+| Journaux et captures d'écran | [evidence/INDEX.md](evidence/INDEX.md) |
+
 ## Prérequis
 
 - JDK 21
@@ -51,6 +62,19 @@ curl -X DELETE http://localhost:8080/api/tasks/1
 `status` vaut `TODO`, `IN_PROGRESS` ou `DONE`. `scripts/smoke.sh http://localhost:8080` exécute tout le parcours.
 
 L'API n'a pas d'authentification : elle sert de support au laboratoire et ne doit pas être exposée publiquement.
+
+## Exécuter le pipeline gratuitement en local
+
+`act` lance le vrai fichier `.github/workflows/ci.yml` dans Docker, sans utiliser les machines de GitHub :
+
+```bash
+docker build -t secure-tasks-runner:local - < scripts/local-ci/Dockerfile.runner
+scripts/local-ci/run.sh main main                           # tout le pipeline
+scripts/local-ci/run.sh S04 origin/lab/docker~1 docker-config   # un seul gate, bloqué
+scripts/local-ci/run.sh S04 origin/lab/docker docker-config     # le même, réussi
+```
+
+`act` 0.2.99 ou plus récent est nécessaire (variable `ACT` pour indiquer son chemin). Avec `ACT_TRIVY_VOLUME=<nom>`, les jobs partagent la base Trivy (environ 3,5 Go) au lieu de la télécharger à chaque fois. Aucun job ne démarre sur GitHub, car le compte est bloqué pour un problème de facturation : le badge ci-dessus est donc rouge.
 
 ## Refaire les contrôles de sécurité
 

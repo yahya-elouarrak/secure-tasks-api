@@ -3,7 +3,7 @@
 ## Lire dans cet ordre
 
 1. `README.md`, puis lancer l'application.
-2. `docs/rapport/` : rapport en 17 sections.
+2. `docs/rapport/` : rapport en 17 sections, et `docs/soutenance/` : diapositives avec notes.
 3. `docs/scenarios.md` et `evidence/INDEX.md`.
 4. `docs/guide-soutenance.md` : démonstrations et 30 questions.
 
@@ -20,11 +20,9 @@
 
 ## Reste à faire
 
-- Débloquer la facturation du compte GitHub, puis relancer la CI.
-- Ouvrir les PR de laboratoire, activer la protection de `main`, produire l'attestation.
-- Compléter le rapport avec les runs, puis faire les captures de `docs/captures-a-faire.md`.
-- S'entraîner : chacun doit réussir seul chaque démonstration.
+- S'entraîner : chacun doit réussir seul chaque démonstration de `docs/guide-soutenance.md`.
+- Facultatif : si le compte GitHub est débloqué, relancer la CI pour obtenir l'attestation certifiée par GitHub. Les runners standards sont gratuits pour un dépôt public.
 
 ## Limites et risques résiduels
 
-Pas d'authentification sur l'API, commits non signés, une seule personne active sur le dépôt, `apk upgrade` moins reproductible, règles officielles Semgrep téléchargées à chaque scan et donc non figées, zéro CVE valable seulement à la date du scan.
+Pipeline exécuté en local avec `act` et non sur GitHub, provenance signée par une clé locale (SLSA Build L1), pas d'authentification sur l'API, commits non signés, une seule personne active sur le dépôt, `apk upgrade` moins reproductible, règles officielles Semgrep téléchargées à chaque scan et donc non figées, zéro CVE valable seulement à la date du scan.

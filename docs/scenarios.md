@@ -1,8 +1,18 @@
 # Scénarios expérimentaux
 
-Chaque défaut volontaire vit dans une branche `lab/*`, jamais fusionnée dans `main` ni déployée. Les résultats ci-dessous viennent d'exécutions **locales** du 27/12/2026, avec `scripts/scan.sh`, le script que la CI utilise aussi.
+Chaque défaut volontaire vit dans une branche `lab/*`, jamais fusionnée dans `main` ni déployée. Les résultats viennent d'exécutions des 27 et 28/12/2026, d'abord avec `scripts/scan.sh`, puis dans le pipeline.
 
-> **Exécution dans GitHub Actions : en attente.** Le compte GitHub est bloqué pour un problème de facturation et aucun job ne démarre. Les pull requests de laboratoire et les URL des runs seront ajoutées après le déblocage.
+> **Exécution dans le pipeline.** GitHub refuse de démarrer les jobs du compte (problème de facturation). Le vrai fichier `ci.yml` a donc été exécuté sur notre poste avec `act`, par `scripts/local-ci/run.sh`, qui fusionne la branche testée dans `main` comme le ferait une pull request. Aucune pull request de laboratoire n'a été ouverte sur GitHub.
+
+| Scénario | Job du workflow | Avec le défaut | Après correction | Journaux |
+|---|---|---|---|---|
+| S01 Injection SQL | G3 SAST | bloqué : 4 résultats ERROR | réussi | `CI_S01_sast_avant.log`, `CI_S01_sast_apres.log` |
+| S02 Secret dans le code | G2 Secrets | bloqué : 1 secret | réussi | `CI_S02_secrets_avant.log`, `CI_S02_secrets_apres.log` |
+| S03 Dépendance vulnérable | G4 SCA | bloqué : 2 CVE CRITICAL | réussi | `CI_S03_sca_avant.log`, `CI_S03_sca_apres.log` |
+| S04 Dockerfile faible | G5 Dockerfile | bloqué : 2 défauts HIGH | réussi | `CI_S04_docker_avant.log`, `CI_S04_docker_apres.log` |
+| S05 Test en échec | G1 Tests | bloqué : 2 tests en échec | réussi | `CI_S05_tests_avant.log`, `CI_S05_tests_apres.log` |
+
+Le job `G2` reste bloqué sur `lab/secrets` après le retrait du secret, à cause de l'historique (`CI_S02_secrets_historique.log`).
 
 | Scénario | Gate | Branche | Commit du défaut | Commit de correction | Avant | Après |
 |---|---|---|---|---|---|---|
@@ -56,7 +66,7 @@ Preuves : `S03_*.log`, `reports/sca/`.
 1. **Risque.** Un conteneur root et trop fourni aide un attaquant qui a déjà un premier accès.
 2. **Outil et configuration.** Trivy 0.77.0, `config` pour le Dockerfile et `image` pour le contenu.
 3. **Procédure.** `Dockerfile.initial` : JDK complet, tag non figé, contexte entier copié, aucun `USER`.
-4. **Résultat observé.** DS-0002 (HIGH, absence d'utilisateur non root) : G5 bloque. Aucune CVE CRITICAL, donc G4 seul n'aurait pas bloqué.
+4. **Résultat observé.** Deux règles HIGH : DS-0002 (absence d'utilisateur non root) et DS-0029 (`apt-get` sans `--no-install-recommends`). G5 bloque. Aucune CVE CRITICAL, donc G4 seul n'aurait pas bloqué.
 5. **Impact.** Processus en `uid=0`, dossiers `.git`, `reports` et `evidence` embarqués, compilateur et `apt-get` disponibles.
 6. **Correction.** Retour au Dockerfile durci.
 7. **Nouveau test.** G5 OK et API fonctionnelle.
@@ -69,9 +79,11 @@ Preuves : `S03_*.log`, `reports/sca/`.
 | CVE HIGH | 22 | 0 |
 | CVE MEDIUM | 314 | 0 |
 | CVE LOW | 12 | 0 |
-| Mauvaise configuration HIGH ou CRITICAL | 1 | 0 |
+| Mauvaises configurations HIGH ou CRITICAL | 2 (DS-0002, DS-0029) | 0 |
 
 Observation : sans `unzip` dans l'image, le wrapper Maven télécharge un `.tar.gz` au lieu du `.zip` attendu. Le contrôle SHA-256 a alors refusé la construction. Nous avons installé `unzip` au lieu de retirer le contrôle.
+
+**Défaut réel trouvé par le gate.** Lors de la première exécution dans le pipeline, G5 a aussi bloqué la branche corrigée : le Dockerfile de notre runner local (`scripts/local-ci/Dockerfile.runner`) s'exécutait en root. Nous l'avons corrigé avec un compte non root (commits 01a7a16 et 4b69494) au lieu d'ajouter une exception, puis relancé le contrôle.
 
 Preuves : `S04_*.log`, `P7_*.log`, `reports/docker/`.
 
@@ -90,11 +102,11 @@ Preuves : `S05_tests_avant.log`, `S05_tests_apres.log`.
 ## S06 : artefact modifié
 
 1. **Risque.** Le JAR est remplacé entre la construction et l'installation.
-2. **Outil et configuration.** Cosign 3.1.7, signature locale par clé temporaire. L'attestation GitHub est configurée mais pas encore exécutée.
-3. **Procédure.** Signature du JAR, copie, modification d'un octet avec `scripts/tamper.sh`, puis vérification des deux fichiers.
-4. **Résultat observé.** Original : `Verified OK`. Copie : `invalid signature`, code 1. Les deux SHA-256 diffèrent.
+2. **Outil et configuration.** Cosign 3.1.7 avec `scripts/provenance_local.sh`, déclaration SLSA v1 signée par une clé temporaire. L'attestation GitHub est configurée mais n'est pas accessible.
+3. **Procédure.** Signature du JAR construit par le pipeline, copie, modification d'un octet avec `scripts/tamper.sh`, puis vérification des deux fichiers et d'un commit inattendu.
+4. **Résultat observé.** Original : G6 OK, code 0. Copie modifiée : empreinte différente de celle qui est signée, code 1. Bon fichier mais mauvais commit attendu : refusé, code 1.
 5. **Impact.** Sans vérification, l'utilisateur exécuterait le code de l'attaquant.
 6. **Mesure préventive.** Gate G6 : livraison refusée si la provenance n'est pas vérifiée.
 7. **Nouveau test.** Le fichier original reste accepté.
 
-Preuve : `S06_cosign_local.log`. Détails : [provenance.md](provenance.md).
+Preuves : `S06_provenance.log`, `S06_cosign_local.log`, `reports/provenance/after/`. Détails : [provenance.md](provenance.md).

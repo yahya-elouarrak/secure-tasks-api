@@ -12,6 +12,7 @@ Versions relevées aux sources officielles le 27/12/2026. Preuves : `evidence/lo
 | Trivy | 0.77.0 | github.com/aquasecurity/trivy | SHA-256 et signature Sigstore (workflow et tag exacts) |
 | Syft | 1.58.0 | github.com/anchore/syft | signature Sigstore du fichier de checksums, puis SHA-256 |
 | Gitleaks | 8.30.1 | github.com/gitleaks/gitleaks | SHA-256 |
+| act | 0.2.99 | github.com/nektos/act | SHA-256 |
 | Semgrep | 1.190.0 | pypi.org/project/semgrep | téléchargement par pip depuis PyPI, sans vérification de signature |
 
 ## Limites de ces vérifications

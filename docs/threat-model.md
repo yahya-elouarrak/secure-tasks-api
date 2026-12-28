@@ -60,7 +60,7 @@ Probabilité (P) et impact (I) vont de 1 à 3. Risque = P × I, avant contrôle 
 
 | ID | Composant | Menace | STRIDE | P | I | Risque | Contrôle | Testé par | Risque résiduel |
 |---|---|---|---|---|---|---|---|---|---|
-| T1 | Dépôt Git | Modification non autorisée du code | Tampering | 2 | 3 | 6 | PR obligatoire, checks requis, pas de force push | ruleset | Compte du propriétaire compromis |
+| T1 | Dépôt Git | Modification non autorisée du code | Tampering | 2 | 3 | 6 | PR obligatoire, pas de force push | ruleset | Compte du propriétaire compromis |
 | T2 | Dépôt Git | Auteur d'un commit contesté ou usurpé | Repudiation, Spoofing | 2 | 2 | 4 | Historique GitHub des PR et des runs | revue | Commits non signés |
 | T3 | Code source | Injection SQL | Tampering, Information disclosure | 2 | 3 | 6 | Requêtes dérivées, gate G3 | S01 | Défaut inconnu des règles Semgrep |
 | T4 | Code source | Entrée non validée ou erreur trop bavarde | Information disclosure | 2 | 2 | 4 | Bean Validation, ProblemDetail, règle dédiée | S01, tests | Logique métier non couverte |

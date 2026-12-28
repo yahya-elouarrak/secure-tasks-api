@@ -9,12 +9,12 @@ L'évaluation est individuelle : chacun doit savoir présenter toutes les partie
 | 1 | Application : 5 points d'accès, H2, 13 tests | 2 min |
 | 2 | Pipeline : schéma, gates, permissions | 3 min |
 | 3 | Scan : `scripts/scan.sh sast` sur `lab/sast` | 3 min |
-| 4 | Gate : code de retour 1, puis PR bloquée | 2 min |
+| 4 | Gate : le pipeline s'arrête sur `lab/docker~1`, puis réussit | 2 min |
 | 5 | SBOM : directes et transitives | 2 min |
 | 6 | Provenance : original accepté, copie modifiée refusée | 3 min |
 | 7 | Correction : injection avant et après | 3 min |
 
-Les durées sont à ajuster selon le temps accordé. Répéter chaque démonstration avant le jour J et garder les journaux de `evidence/logs/` en secours si le réseau manque.
+Support : `docs/soutenance/Soutenance_DevSecOps.pptx`. Les notes de chaque diapositive donnent le texte, la commande et la durée. Les durées sont à ajuster selon le temps accordé. Répéter chaque démonstration avant le jour J et garder les journaux de `evidence/logs/` en secours si le réseau manque.
 
 ## Démonstrations
 
@@ -33,10 +33,11 @@ git switch main
 # SBOM (image à construire avant : docker build -t secure-tasks-api:hardened .)
 scripts/scan.sh sbom
 
-# Provenance, une fois l'attestation produite par la CI
-scripts/verify_provenance.sh secure-tasks-api.jar yahya-elouarrak/secure-tasks-api
-scripts/tamper.sh secure-tasks-api.jar modifie.jar
-scripts/verify_provenance.sh modifie.jar yahya-elouarrak/secure-tasks-api       # G6 BLOQUE
+# Gate dans le vrai workflow, avec act (Docker démarré ; relancer sans ~1 : succès)
+scripts/local-ci/run.sh demo origin/lab/docker~1 docker-config                  # G5 BLOQUE
+
+# Provenance : JAR construit par le pipeline, conservé dans livraison/ (hors Git)
+scripts/demo_provenance.sh      # original accepté, copie modifiée et mauvais commit refusés
 ```
 
 ## 30 questions probables
@@ -81,4 +82,9 @@ scripts/verify_provenance.sh modifie.jar yahya-elouarrak/secure-tasks-api       
 27. **Différence entre SBOM et attestation ?** Le SBOM dit ce que contient le logiciel. L'attestation dit qui l'a construit et à partir de quel code.
 28. **Un hash suffit-il ?** Non. Il prouve qu'un fichier est identique à une référence, mais pas l'origine de cette référence. La signature lie le hash à une identité.
 29. **Une attestation valide signifie-t-elle que le logiciel est sûr ?** Non. Un logiciel vulnérable peut avoir une provenance parfaite.
-30. **Quel niveau SLSA ?** Build L2 est visé avec l'attestation GitHub. L3 n'est pas revendiqué, faute de workflow de build isolé.
+30. **Quel niveau SLSA ?** Build L1 : la provenance existe, mais nous l'avons déclarée et signée nous-mêmes. L2 demande une plateforme de construction hébergée qui signe la provenance.
+
+**Questions sur l'exécution locale**
+
+31. **Pourquoi le pipeline n'a-t-il pas tourné sur GitHub ?** GitHub refuse de démarrer les jobs du compte pour un problème de facturation. Le projet devait rester gratuit, donc nous avons lancé le même `ci.yml` avec `act`.
+32. **Pourquoi Cosign et pas l'attestation GitHub ?** L'attestation a besoin de l'identité OIDC d'un job GitHub Actions. Le sujet accepte Cosign quand elle n'est pas accessible.

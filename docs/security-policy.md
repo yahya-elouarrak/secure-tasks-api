@@ -9,7 +9,7 @@
 | G3 SAST | Semgrep | un résultat de gravité ERROR, HIGH ou CRITICAL, ou une analyse incomplète |
 | G4 SCA et image | Trivy, `scripts/gate_trivy.py` | une CVE CRITICAL a un correctif, ou une CVE HIGH ou CRITICAL figure dans `security/exploitable-cves.json` |
 | G5 Configuration Docker | Trivy | une mauvaise configuration HIGH ou CRITICAL |
-| G6 Provenance | GitHub CLI | l'attestation ne correspond pas au dépôt, au workflow et à la référence attendus |
+| G6 Provenance | GitHub CLI sur GitHub, Cosign en local | la signature, l'empreinte, le dépôt, le workflow, la référence ou le commit ne correspondent pas |
 
 L'attestation et la livraison dépendent de G1 à G5 (`needs`). Aucun contrôle bloquant n'utilise `continue-on-error`. Les rapports sont publiés même en cas d'échec.
 
