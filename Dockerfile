@@ -1,5 +1,5 @@
 # Etape 1 : construction. Rien de cette etape (JDK, Maven, sources) n'arrive dans l'image finale.
-FROM eclipse-temurin:21.0.13.1_2-jdk-alpine-3.23@sha256:28122dc4b448e4ab15633fc8b7c10e52841015ffe4272fe70bc1a7404053a579 AS build
+FROM eclipse-temurin:21-jdk-alpine-3.24@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13 AS build
 WORKDIR /src
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
@@ -8,7 +8,7 @@ COPY src/main/ src/main/
 RUN --mount=type=cache,target=/root/.m2 sh mvnw -B -ntp package -Dmaven.test.skip=true
 
 # Etape 2 : execution. JRE seul, version exacte et digest fixes.
-FROM eclipse-temurin:21.0.13.1_2-jre-alpine-3.23@sha256:ede6cb5d82663c549e1656c160d25c63c3607085ea5a78005af81a72e6f62d0e
+FROM eclipse-temurin:21-jre-alpine-3.24@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
 # Applique les correctifs Alpine parus depuis la publication de l'image de base.
 RUN apk upgrade --no-cache \
   && addgroup -S -g 10001 app && adduser -S -D -H -u 10001 -G app app
