@@ -18,6 +18,28 @@ Support : `docs/soutenance/Soutenance_DevSecOps.pptx`. Les notes de chaque diapo
 
 ## Démonstrations
 
+### Version guidée
+
+```bash
+scripts/demo.sh preparer   # la veille, Docker démarré : construit les JAR du laboratoire et vérifie les images
+scripts/demo.sh            # le jour J : 7 étapes, Entrée pour passer à la suivante
+scripts/demo.sh 2 7        # version courte, sans Docker : scan bloqué, puis provenance
+```
+
+| Étape | Ce que l'on montre | Résultat attendu | Durée mesurée |
+|---|---|---|---|
+| 1 | Application et validation | RESULTAT : OK | 45 s |
+| 2 | Semgrep sur le code vulnérable | G3 BLOQUE, code 1 | 25 s |
+| 3 | Injection SQL réelle | toutes les tâches renvoyées | 20 s |
+| 4 | Code corrigé | G3 OK, injection sans effet | 50 s |
+| 5 | Vrai `ci.yml` avec act (Docker) | G5 BLOQUE, code 1 | 80 s |
+| 6 | SBOM (Docker) | 5 directes, 83 transitives | 30 s |
+| 7 | Provenance | 1 accepté, 2 refusés | 15 s |
+
+Le script travaille dans un clone jetable : le dépôt ne change pas de branche. Les étapes 2, 4 et 5 demandent Internet (règles Semgrep, installation de Trivy). L'étape 7 demande `livraison/secure-tasks-api.jar`, présent seulement sur le poste de construction.
+
+### Commandes séparées
+
 Préparation : `source scripts/env.sh`, puis `./mvnw package`.
 
 ```bash
