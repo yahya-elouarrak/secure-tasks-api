@@ -2,19 +2,18 @@
 
 L'évaluation est individuelle : chacun doit savoir présenter toutes les parties et refaire chaque démonstration.
 
-## Déroulé proposé (§14.4)
+## Déroulé proposé (§14.4) : 10 minutes
 
-| Étape | Contenu | Durée |
-|---|---|---|
-| 1 | Application : 5 points d'accès, H2, 13 tests | 2 min |
-| 2 | Pipeline : schéma, gates, permissions | 3 min |
-| 3 | Scan : `scripts/scan.sh sast` sur `lab/sast` | 3 min |
-| 4 | Gate : le pipeline s'arrête sur `lab/docker~1`, puis réussit | 2 min |
-| 5 | SBOM : directes et transitives | 2 min |
-| 6 | Provenance : original accepté, copie modifiée refusée | 3 min |
-| 7 | Correction : injection avant et après | 3 min |
+| Diapositives | Qui | Contenu | Durée |
+|---|---|---|---|
+| 1 à 5 | Yahya | contexte, application, gates, pipeline | 3 min 10 |
+| 6 à 9 | Oussama | menaces, injection SQL, secret, dépendance | 2 min 25 |
+| 10 à 12 | Yahya | image Docker, bilan des scénarios, SBOM | 1 min 55 |
+| 13 à 15 | Oussama | provenance, limites, conclusion | 1 min 45 |
 
-Support : `docs/soutenance/Soutenance_DevSecOps.pptx`. Les notes de chaque diapositive donnent le texte, la commande et la durée. Les durées sont à ajuster selon le temps accordé. Répéter chaque démonstration avant le jour J et garder les journaux de `evidence/logs/` en secours si le réseau manque.
+Total lu : environ 9 min 15, soit 10 minutes avec les pauses. Les démonstrations viennent après : vidéo de 3 minutes, ou `scripts/demo.sh` en direct.
+
+Support : `docs/soutenance/Soutenance_DevSecOps.pptx`. Les notes de chaque diapositive donnent le texte à dire, qui parle et le temps écoulé. Répéter les démonstrations avant le jour J et garder les journaux de `evidence/logs/` en secours si le réseau manque.
 
 ## Démonstrations
 
